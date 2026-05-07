@@ -1,0 +1,6 @@
+{
+  "name": "daily",
+  "description": "Daily workflow — standup generation and initiative status tracking",
+  "version": "1.0.0",
+  "author": { "name": "Subrat Shah" }
+}

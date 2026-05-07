@@ -1,0 +1,6 @@
+{
+  "name": "subrat",
+  "description": "Setup and configuration for the subrat plugin suite",
+  "version": "1.0.0",
+  "author": { "name": "Subrat Shah" }
+}
