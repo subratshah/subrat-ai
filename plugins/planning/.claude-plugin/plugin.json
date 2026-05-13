@@ -1,6 +1,6 @@
 {
   "name": "planning",
-  "description": "Feature planning — interview-to-spec and requirements-to-LLD workflows",
-  "version": "1.0.0",
+  "description": "Feature planning — interview-to-spec, requirements-to-LLD, and structured session handoffs",
+  "version": "1.1.0",
   "author": { "name": "Subrat Shah" }
 }
