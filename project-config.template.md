@@ -1,3 +1,14 @@
+---
+title: Project Configuration Template
+description: Template for .claude/project-config.md with all available configuration fields for the subrat plugin suite
+type: template
+category: configuration
+tags: [config, template, jira, slack, github, figma]
+usage: Copy to .claude/project-config.md in your project
+auto_configured: true
+fields: [jira_project_key, jira_epic, slack_standup_channel_id, github_org, github_repo, github_reviewer, branch_prefix, figma_file_key, ios_path, android_path]
+---
+
 ### Copy to .claude/project-config.md — all fields optional, filled in automatically on first use
 
 ### jira_project_key: YOUR-PROJECT-KEY

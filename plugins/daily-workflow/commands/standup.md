@@ -2,6 +2,13 @@
 description: Generate your daily standup from Jira, GitHub, Slack, and Confluence. Shows a formatted draft — then offers to post it to your standup channel or copy it for you to paste.
 argument-hint: "[--post] [--dry-run]"
 allowed-tools: [Bash, Read, Task]
+category: daily-workflow
+tags: [standup, daily, status, jira, github, slack, confluence]
+keywords: [daily standup, status update, team communication, progress report]
+workflow_stage: daily-reporting
+integrations: [jira, github, slack, confluence]
+output_options: [post, copy, preview]
+interactive: true
 ---
 
 - Today: !`date "+%A %B %-d, %Y"`

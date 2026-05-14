@@ -3,6 +3,12 @@ name: setup
 description: Initializes .claude/project-config.md for the subrat plugin suite. When run explicitly, walks through all fields one by one with context on where each is used. If you skip setup, each command will ask for only the fields it needs when it needs them.
 argument-hint: "[--reset]"
 allowed-tools: [Bash, Write, Read]
+category: configuration
+tags: [setup, initialization, config, onboarding, first-run]
+keywords: [project setup, configuration, jira, slack, github, figma]
+workflow_stage: initialization
+interactive: true
+creates: .claude/project-config.md
 ---
 
 - Project root: !`git rev-parse --show-toplevel 2>/dev/null || pwd`

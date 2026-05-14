@@ -12,6 +12,13 @@ description: >
   At session start, if .claude/handoff.md exists, read it automatically for prior context.
 version: 1.0.0
 allowed-tools: [Bash, Read, Write, Glob]
+category: session-management
+tags: [handoff, session-context, progress-tracking, team-communication, context-preservation]
+keywords: [session handoff, context transfer, progress capture, structured documentation]
+workflow_stage: session-end
+creates: [.claude/handoff.md, .claude/handoffs/archive]
+archival: true
+auto_triggers: [session end, compact, agent transition]
 ---
 
 # handoff: Structured Session Handoff
