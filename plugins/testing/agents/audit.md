@@ -1,7 +1,7 @@
 ---
 name: audit
 description: "Analyze test suites for gaps, failure scenarios, and missing coverage."
-tools: Glob, Grep, Read, WebFetch, TodoWrite, WebSearch, Bash, mcp__ide__getDiagnostics
+tools: Glob, Grep, Read, WebFetch, TodoWrite, WebSearch, Bash
 model: sonnet
 color: yellow
 ---

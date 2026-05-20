@@ -1,7 +1,7 @@
 ---
 description: Analyze test suites for gaps, failure scenarios, and missing coverage. Identifies untested paths, boundary conditions, and risk areas — without writing any code.
 argument-hint: "[file|module|--all]"
-allowed-tools: [Bash, Glob, Grep, Read, Task]
+allowed-tools: [Bash, Glob, Grep, Read, Agent]
 ---
 
 - Changed files: !`git diff --name-only $(git merge-base HEAD origin/main 2>/dev/null) 2>/dev/null | grep -E '\.(kt|swift)$'`

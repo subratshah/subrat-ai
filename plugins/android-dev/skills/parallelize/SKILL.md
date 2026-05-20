@@ -1,17 +1,13 @@
 ---
 name: parallelize
 description: >
-  Use when the user asks Claude to parallelize work, speed up a multi-part task, or maximize
-  throughput across independent workstreams. Also trigger proactively when given 3+ clearly
-  independent tasks that have no ordering dependency between them.
-version: 1.0.0
+  Parallelize work across independent agents for maximum throughput. This skill should be
+  used when the user asks to "parallelize", "speed up", "run in parallel", "do these
+  simultaneously", or gives 3+ clearly independent tasks. Also trigger proactively when
+  the user pastes a task list, says "split this up", "fan out", "multi-agent", or asks
+  to "maximize throughput" across workstreams.
 argument-hint: "[task description or paste your task list]"
 allowed-tools: [Read, Bash, Glob, Grep, Agent]
-category: orchestration
-tags: [parallel, agents, orchestration, throughput, workstreams, concurrent]
-keywords: [parallelize, parallel agents, orchestrate, concurrent, multi-agent, workstreams, speed up, simultaneously]
-workflow_stage: execution
-interactive: false
 ---
 
 ## Goal

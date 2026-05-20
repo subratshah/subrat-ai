@@ -1,9 +1,16 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "subrat",
+  "name": "subrat-claude-plugins",
   "description": "Claude Code plugin suite for Android engineers",
   "owner": { "name": "Subrat Shah" },
   "plugins": [
+    {
+      "name": "base",
+      "description": "Base utilities — setup, restore, and parallel agent orchestration",
+      "author": { "name": "Subrat Shah" },
+      "category": "development",
+      "source": "."
+    },
     {
       "name": "pr",
       "description": "Full PR pipeline — raise, review, CI fix, comment fix, stack rebase, status, Jira sync",

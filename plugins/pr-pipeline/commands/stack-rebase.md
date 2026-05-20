@@ -1,7 +1,7 @@
 ---
 description: Rebase a Graphite PR stack onto trunk using parallel worktree-isolated sub-agents per branch. Surfaces all conflicts for user review before touching the main repo. Does NOT push unless you pass --push.
 argument-hint: "[--push] [--dry-run] [--skip-verify]"
-allowed-tools: [Bash, Read, Glob, Grep, Edit, Task]
+allowed-tools: [Bash, Read, Glob, Grep, Edit, Agent]
 ---
 
 - Current stack: !`gt log --oneline 2>/dev/null || echo "Graphite not available"`

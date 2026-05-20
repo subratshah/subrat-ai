@@ -1,7 +1,7 @@
 ---
 description: Analyze a Jira ticket, find iOS reference tickets, run a codebase gap analysis, design a story breakdown, then create child Jira stories with AC, SP, and assignee — all set to Defined.
 argument-hint: "<jira-ticket-key-or-url>"
-allowed-tools: [Bash, Read, Task]
+allowed-tools: [Bash, Read, Agent]
 ---
 
 - Project config: !`cat .claude/project-config.md 2>/dev/null || echo "No project-config.md found"`

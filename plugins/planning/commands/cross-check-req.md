@@ -1,9 +1,8 @@
 ---
 description: Compare Android implementation against iOS, Figma, and Confluence for parity gaps. Launches 5 parallel reads, builds a verified gap table, fixes one gap at a time with individual commits. Pass --recheck to re-verify previously open gaps only.
-arguments:
-  - name: scope
-    description: "What to check — e.g. 'payment card', 'emoji', 'analytics'. Auto-detected from branch name if omitted. Pass --recheck to re-verify only previously open gaps."
-    required: false
+argument-hint: "[scope|--recheck] (e.g. 'payment card', 'emoji'. Auto-detected from branch if omitted)"
+arguments: [scope]
+allowed-tools: [Bash, Read, Glob, Grep, Edit, Write, Agent]
 ---
 
 # Cross-Check Requirements
@@ -51,7 +50,7 @@ Use `get_design_context` for relevant Figma nodes. Compare these specific proper
 - **Component variants:** which component variant is used
 
 **e) Confluence specs:**
-Search Confluence for the feature page and any related specs using `searchAtlassian`.
+Search Confluence for the feature page and any related specs using `mcp__plugin_atlassian_atlassian__search`.
 
 ### 3. Build parity table with inline verification
 

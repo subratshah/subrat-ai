@@ -1,6 +1,10 @@
 ---
 name: restore-claude-backup
-description: Use when the user wants to restore ~/.claude commands, agents, or skills from a backup archive — e.g. after a bad migration, symlink breakage, or accidental deletion.
+description: >
+  Restore ~/.claude commands, agents, or skills from a backup archive. This skill should
+  be used when the user says "restore my claude setup", "recover my commands", "my skills
+  are missing", "symlinks are broken", "restore from backup", or after a bad migration,
+  symlink breakage, or accidental deletion of .claude/ files.
 ---
 
 # Restore Claude Backup

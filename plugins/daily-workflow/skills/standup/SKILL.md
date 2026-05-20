@@ -6,8 +6,7 @@ description: >
   update, morning update, or pastes a standup thread link. Also trigger when the user
   says "what did I work on yesterday", "help me write my standup", or shares a standup
   channel URL.
-version: 1.0.0
-allowed-tools: [Bash, Read, Task]
+allowed-tools: [Bash, Read, Agent]
 argument-hint: "[--post] [--dry-run]"
 ---
 

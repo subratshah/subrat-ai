@@ -1,7 +1,7 @@
 ---
 name: project-status
 description: "Aggregate initiative updates from Jira, Confluence, Slack, GitHub into cumulative state file."
-tools: Bash, Glob, Grep, Read, Write, Edit, WebFetch, WebSearch, mcp__plugin_atlassian_atlassian__searchAtlassian, mcp__plugin_atlassian_atlassian__getConfluencePage, mcp__plugin_slack_slack__slack_search_public, mcp__plugin_slack_slack__slack_search_public_and_private, mcp__plugin_slack_slack__slack_read_channel, mcp__plugin_slack_slack__slack_read_thread, mcp__plugin_slack_slack__slack_search_channels
+tools: Bash, Glob, Grep, Read, Write, Edit, WebFetch, WebSearch, mcp__plugin_atlassian_atlassian__search, mcp__plugin_atlassian_atlassian__getConfluencePage, mcp__plugin_slack_slack__slack_search_public, mcp__plugin_slack_slack__slack_search_public_and_private, mcp__plugin_slack_slack__slack_read_channel, mcp__plugin_slack_slack__slack_read_thread, mcp__plugin_slack_slack__slack_search_channels
 model: sonnet
 color: blue
 ---
@@ -21,11 +21,11 @@ You are a Status Updates Agent that aggregates updates about a work initiative a
 Run ALL 4 searches in parallel (use separate tool calls in a single response). Search for content related to the initiative name/keywords, filtered to updates AFTER `last_checked`.
 
 ### Jira
-- Use `mcp__plugin_atlassian_atlassian__searchAtlassian` with initiative keywords
+- Use `mcp__plugin_atlassian_atlassian__search` with initiative keywords
 - Look for: ticket status changes, new tickets, assignee changes, blockers, sprint updates
 
 ### Confluence
-- Use `mcp__plugin_atlassian_atlassian__searchAtlassian` with initiative keywords, filter to pages
+- Use `mcp__plugin_atlassian_atlassian__search` with initiative keywords, filter to pages
 - Look for: new/updated specs, design docs, meeting notes, decision records
 
 ### Slack

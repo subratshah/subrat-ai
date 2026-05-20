@@ -1,6 +1,6 @@
 ---
 name: jira-to-pr
-description: Read a Jira story and update a PR description with its summary, context, and acceptance criteria.
+description: "Read a Jira story and update a PR description with its summary, context, and acceptance criteria formatted as a checklist. Use when a PR exists but lacks Jira context in its description."
 model: sonnet
 tools: Bash, mcp__plugin_atlassian_atlassian__getJiraIssue, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql
 ---

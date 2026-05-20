@@ -1,7 +1,7 @@
 ---
 description: Android code review — pass a PR URL/number to review a PR, or omit to review local branch changes. Also handles architecture questions, design reviews, and technical guidance.
 argument-hint: "[pr-url|pr-number|question]"
-allowed-tools: [Bash, Read, Glob, Grep, WebFetch, WebSearch, Task]
+allowed-tools: [Bash, Read, Glob, Grep, WebFetch, WebSearch, Agent]
 ---
 
 Use the staff-engineer agent.

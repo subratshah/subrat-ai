@@ -1,16 +1,13 @@
 ---
 name: feature-spec
-description: Interview the user to produce a complete feature spec before any coding begins. Use when starting a new feature, a significant change, or when requirements are unclear.
-version: 1.0.0
+description: >
+  Interview the user to produce a complete feature spec before any coding begins. This
+  skill should be used when the user says "let's spec this out", "write a spec", "what
+  are the requirements", "help me think through this feature", "I need to plan a feature",
+  or when starting a new feature, a significant change, or when requirements are unclear.
+  Also trigger when the user asks to "define acceptance criteria", "capture requirements",
+  or "interview me about this feature".
 allowed-tools: [Read, Write, Glob, Grep]
-category: planning
-tags: [feature-spec, requirements, interview, planning, specification]
-keywords: [feature planning, requirements gathering, user interview, spec writing]
-workflow_stage: pre-development
-interactive: true
-creates: .claude/specs/[feature-name].md
-output_format: markdown
-methodology: interview-driven
 ---
 
 # feature-spec: Interview → Spec → Fresh Session

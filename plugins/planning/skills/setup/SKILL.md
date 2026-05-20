@@ -1,14 +1,13 @@
 ---
 name: setup
-description: Initializes .claude/project-config.md for the subrat plugin suite. When run explicitly, walks through all fields one by one with context on where each is used. If you skip setup, each command will ask for only the fields it needs when it needs them.
+description: >
+  Initialize .claude/project-config.md for the plugin suite. This skill should be used
+  when the user says "set up this project", "configure plugins", "initialize project
+  config", "run setup", or when a command needs project-config.md and it doesn't exist.
+  Also trigger on "reset config" or when the user passes --reset. Walks through all
+  fields one by one with context on where each is used.
 argument-hint: "[--reset]"
 allowed-tools: [Bash, Write, Read]
-category: configuration
-tags: [setup, initialization, config, onboarding, first-run]
-keywords: [project setup, configuration, jira, slack, github, figma]
-workflow_stage: initialization
-interactive: true
-creates: .claude/project-config.md
 ---
 
 - Project root: !`git rev-parse --show-toplevel 2>/dev/null || pwd`

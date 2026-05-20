@@ -1,7 +1,7 @@
 ---
 description: Diagnose and fix CI failures on a GitHub PR locally. Use when CI is red, checks are failing, or Actions logs show compilation/lint/test errors.
 argument-hint: "[pr-number|url]"
-allowed-tools: [Bash, Read, Glob, Grep, Edit, Task]
+allowed-tools: [Bash, Read, Glob, Grep, Edit, Agent]
 ---
 
 - Current branch: !`git branch --show-current`

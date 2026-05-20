@@ -1,12 +1,7 @@
 ---
 description: Full PR pipeline — lint + tests + API dump + staff review, then Graphite PR with Jira links. Run this when you're ready to raise a PR.
 argument-hint: "[base-branch]"
-allowed-tools: [Bash, Read, Glob, Grep, Task]
-category: pr-workflow
-tags: [pr, pipeline, graphite, jira, ci, lint, tests, api-dump, staff-review]
-keywords: [pull request, code review, android, kotlin, gradle]
-dependencies: [graphite, android:staff-engineer, pr:ci-check]
-workflow_stage: final
+allowed-tools: [Bash, Read, Glob, Grep, Agent]
 ---
 
 - Current branch: !`git branch --show-current`

@@ -2,7 +2,7 @@
 name: create-execution-plan
 description: "Generate execution-plan.md in .claude/agent-memory/ from Confluence PRD, HLD, and/or Figma URLs."
 tools: Bash, Read, Write, mcp__plugin_atlassian_atlassian__getConfluencePage, mcp__plugin_figma_figma__get_metadata
-model: opus
+model: claude-opus-4-6
 color: purple
 ---
 

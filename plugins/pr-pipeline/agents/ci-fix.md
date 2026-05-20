@@ -1,6 +1,6 @@
 ---
 name: ci-fix
-description: Diagnose and fix CI failures on a GitHub PR locally.
+description: "Diagnose and fix CI failures on a GitHub PR locally. Handles compilation errors, ktlint violations, Android lint failures, unit test failures, and API dump mismatches. Use when CI is red or checks are failing."
 model: sonnet
 tools: Bash, Read, Glob, Grep, Edit
 ---

@@ -1,11 +1,5 @@
 ---
 description: List all available commands and skills grouped by workflow.
-category: documentation
-tags: [help, documentation, commands, discovery, reference]
-keywords: [command list, workflow, pr pipeline, android development, testing, planning]
-type: reference
-scope: all-plugins
-workflows: [pr-workflow, code-quality, architecture-planning, status-reporting]
 ---
 
 # Available Commands & Skills

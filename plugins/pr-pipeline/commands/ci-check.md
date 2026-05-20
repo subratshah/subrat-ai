@@ -2,13 +2,6 @@
 description: Run Android CI checks (ktlint + lint + test + apiDump) scoped to changed Gradle modules. Mirrors CI exactly. Reusable verification gate for PR pipelines.
 argument-hint: "[:module-a :module-b]"
 allowed-tools: [Bash, Read, Glob, Grep]
-category: ci-verification
-tags: [ci, lint, test, api-dump, gradle, android, verification]
-keywords: [continuous integration, ktlint, unit tests, android lint, api verification]
-workflow_stage: verification
-check_types: [ktlint, android-lint, unit-tests, api-dump]
-scope: gradle-modules
-used_by: [pr:raise, pr:comments-fix, pr:ci-fix]
 ---
 
 - Changed files: !`git diff --name-only $(git merge-base HEAD origin/main 2>/dev/null) 2>/dev/null`

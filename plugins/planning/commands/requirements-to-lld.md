@@ -1,8 +1,7 @@
 ---
 description: Gap analysis + Low-Level Design from requirements before coding. Reads requirements, maps to existing code, identifies gaps, produces an actionable LLD document engineers can implement directly.
 argument-hint: "[requirements-file|jira-ticket|--spec]"
-allowed-tools: [Bash, Glob, Grep, Read, Write, WebFetch, Task]
-model: opus
+allowed-tools: [Bash, Glob, Grep, Read, Write, WebFetch, Agent]
 ---
 
 - Current branch: !`git branch --show-current`

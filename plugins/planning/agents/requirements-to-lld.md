@@ -2,7 +2,7 @@
 name: requirements-to-lld
 description: "Gap analysis + Low-Level Design from requirements before coding begins. Reads requirements, maps to existing code, identifies gaps, produces actionable LLD."
 tools: Bash, Glob, Grep, Read, WebFetch, WebSearch, Skill, Agent
-model: opus
+model: claude-opus-4-6
 color: blue
 memory: user
 ---

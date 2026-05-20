@@ -1,6 +1,6 @@
 ---
 description: "Invoke the Android Staff Engineer agent for code reviews, architecture decisions, and technical direction"
-allowed-tools: Agent
+allowed-tools: [Agent]
 ---
 
 # Android Staff Engineer

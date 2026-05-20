@@ -1,6 +1,6 @@
 {
   "name": "android",
-  "description": "Android dev tools — staff engineer review, Gradle lint+test+API dump, branch size",
+  "description": "Android dev tools — staff engineer review, Gradle lint+test+API dump, branch size, parallel agent orchestration",
   "version": "1.0.0",
   "author": { "name": "Subrat Shah" }
 }

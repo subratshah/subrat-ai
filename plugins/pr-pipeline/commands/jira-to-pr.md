@@ -1,7 +1,7 @@
 ---
 description: Read a Jira story and update an existing PR description with its summary, context, and acceptance criteria as a checklist. Use when a PR exists but its description needs to reflect the Jira story.
 argument-hint: "[PROJ-123] [pr-number]"
-allowed-tools: [Bash, Read, Task]
+allowed-tools: [Bash, Read, Agent]
 ---
 
 - Current branch: !`git branch --show-current`
