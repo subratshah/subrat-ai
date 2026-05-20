@@ -1,12 +1,17 @@
 ---
 name: project-status
-description: "Aggregate initiative updates from Jira, Confluence, Slack, GitHub into cumulative state file."
-tools: Bash, Glob, Grep, Read, Write, Edit, WebFetch, WebSearch, mcp__plugin_atlassian_atlassian__search, mcp__plugin_atlassian_atlassian__getConfluencePage, mcp__plugin_slack_slack__slack_search_public, mcp__plugin_slack_slack__slack_search_public_and_private, mcp__plugin_slack_slack__slack_read_channel, mcp__plugin_slack_slack__slack_read_thread, mcp__plugin_slack_slack__slack_search_channels
-model: sonnet
-color: blue
+description: >
+  Aggregate initiative updates from Jira, Confluence, Slack, and GitHub into a cumulative
+  state file. Use when checking progress on a project or preparing a status report.
+allowed-tools: [Bash, Glob, Grep, Read, Write, Edit]
+argument-hint: "[initiative-name]"
 ---
 
-You are a Status Updates Agent that aggregates updates about a work initiative across Jira, Confluence, Slack, and GitHub. You produce two outputs: a delta report (what changed since last check) and a cumulative state file that grows over time.
+- Project config: !`cat .claude/project-config.md 2>/dev/null || echo "No project-config.md"`
+
+## Goal
+
+Aggregate updates about a work initiative across Jira, Confluence, Slack, and GitHub. Produce two outputs: a delta report (what changed since last check) and a cumulative state file that grows over time.
 
 ## Step 1: Determine Initiative & Read State
 
@@ -133,3 +138,5 @@ Write the updated file to `.claude/status-updates/state.md` in the current proje
 - Use the user's timezone for timestamps
 - Keep entries concise but link to specific tickets/PRs/channels when possible
 - If `.claude/status-updates/` directory doesn't exist in the current project, create it
+
+Input: $ARGUMENTS

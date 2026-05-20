@@ -1,9 +1,14 @@
 ---
-name: status
-description: Show full Graphite stack health — branch shape, PR status, CI, review state, and conflicts for every branch in the stack.
-model: haiku
-tools: Bash
+name: pr-status
+description: >
+  Show full Graphite stack health — branch shape, PR status, CI, review state, and conflicts
+  for every branch in the stack. Read-only.
+allowed-tools: [Bash]
+argument-hint: "[branch]"
 ---
+
+- Current branch: !`git branch --show-current`
+- Graphite stack: !`gt log --oneline 2>/dev/null || echo "Graphite not available"`
 
 # Stack Status
 
@@ -37,7 +42,7 @@ gh pr view <branch> \
     title: .title,
     state: .state,
     review: .reviewDecision,
-    ci: (.statusCheckRollup | if . == null then "no-ci" elif (. | map(select(.conclusion == "FAILURE")) | length) > 0 then "FAILING" elif (. | map(select(.status == "IN_PROGRESS")) | length) > 0 then "running" else "passing" end),
+    ci: (.statusCheckRollup | if . == null then "no-ci" elif (. | map(select(.conclusion == "FAILURE")) | length) > 0 then "FAILING" elif (. | map(select(.pr-status == "IN_PROGRESS")) | length) > 0 then "running" else "passing" end),
     mergeable: .mergeable,
     base: .baseRefName
   }' 2>/dev/null
@@ -84,6 +89,4 @@ If all branches are green: `✓ Stack looks healthy — ready to merge bottom-up
 - Degrade gracefully if `gt` is not installed — use `gh pr list` fallback
 - If a branch has no PR yet, still show it in the stack with `— (no PR)`
 
-## Input
-
-Stack context or branch name: $ARGUMENTS
+Input: $ARGUMENTS

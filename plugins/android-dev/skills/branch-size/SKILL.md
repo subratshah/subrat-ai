@@ -1,9 +1,15 @@
 ---
 name: branch-size
-description: Show diff stats for current branch vs base — files changed, lines added/removed, by module. Flags if branch is too large.
-model: haiku
-tools: Bash
+description: >
+  Show diff stats for current branch vs base — files changed, lines added/removed, by module.
+  Flags if branch is too large to review cleanly.
+allowed-tools: [Bash]
+argument-hint: "[base-branch]"
 ---
+
+- Current branch: !`git branch --show-current`
+- Diff stat: !`git diff --stat $(git merge-base HEAD origin/main 2>/dev/null) 2>/dev/null`
+- Line count: !`git diff --shortstat $(git merge-base HEAD origin/main 2>/dev/null) 2>/dev/null`
 
 # Branch Size
 
@@ -76,6 +82,4 @@ If no Gradle modules detected, skip the "By module" section and just show the to
 - If files changed > 20: print `⚠ Many files (>20) — review PR scope`
 - Otherwise: print `✓ Branch size looks reasonable`
 
-## Input
-
-Base branch: $ARGUMENTS
+Input: $ARGUMENTS

@@ -1,17 +1,19 @@
 ---
-name: jira-to-pr
-description: "Read a Jira story and update a PR description with its summary, context, and acceptance criteria formatted as a checklist. Use when a PR exists but lacks Jira context in its description."
-model: sonnet
-tools: Bash, mcp__plugin_atlassian_atlassian__getJiraIssue, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql
+name: jira-to-pr-desc
+description: >
+  Read a Jira story and update a PR description with its summary, context, and acceptance
+  criteria formatted as a checklist. Use when a PR exists but lacks Jira context in its description.
+allowed-tools: [Bash, Read]
+argument-hint: "[PROJ-123] [pr-number]"
 ---
 
-# Jira to PR
-
-Read a Jira story and propose an updated PR description that includes the story summary, context, and acceptance criteria formatted as a checklist.
+- Current branch: !`git branch --show-current`
+- Current PR: !`gh pr view --json number,title,url,body 2>/dev/null | head -5`
+- Git remote: !`git remote get-url origin 2>/dev/null`
 
 ## When to Use
 
-Use **this agent** (`jira-to-pr`) when a PR already exists but its description needs updating from a Jira story.
+Use **this skill** (`jira-to-pr`) when a PR already exists but its description needs updating from a Jira story.
 
 Use **`/pr:raise`** when you want to create a new PR from scratch with the full pipeline (lint, tests, API dump, staff review, Graphite submission).
 
@@ -36,7 +38,11 @@ Look for a pattern like `PROJ-123` in the branch name.
 
 If either is still missing after detection, ask the user: "I need both a Jira ticket and a PR number. Please provide them."
 
-### 2. Fetch data in parallel
+### 2. Detect repo + project key
+
+Run `git remote get-url origin` to extract org/repo for PR links. Read `jira_project_key` from `.claude/project-config.md`. If missing, ask "What is your Jira project key?" and save it to config before continuing.
+
+### 3. Fetch data in parallel
 
 Run both simultaneously:
 
@@ -58,7 +64,7 @@ Extract:
 gh pr view <pr-number> --json body,title --jq '{title: .title, body: .body}'
 ```
 
-### 3. Build proposed description
+### 4. Build proposed description
 
 Format the new PR description as:
 
@@ -83,7 +89,7 @@ For the AC section:
 - If empty, extract bullet points from the Jira description
 - If neither exists, use: `- [ ] See Jira story for acceptance criteria`
 
-### 4. Show diff to user
+### 5. Show diff to user
 
 Present:
 
@@ -104,7 +110,7 @@ Apply this update? (yes / no / edit)
 
 Wait for explicit user approval before making any changes.
 
-### 5. Apply update
+### 6. Apply update
 
 Once approved:
 ```bash
@@ -126,6 +132,4 @@ Print: `✓ PR #<number> description updated from <TICKET>`
 - cloudId for Jira is always `your-org.atlassian.net`
 - AC field is `customfield_12533`; story points is `customfield_10333`
 
-## Input
-
-Ticket and PR: $ARGUMENTS
+Input: $ARGUMENTS

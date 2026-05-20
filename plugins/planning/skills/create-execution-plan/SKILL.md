@@ -1,15 +1,14 @@
 ---
 name: create-execution-plan
-description: "Generate execution-plan.md in .claude/agent-memory/ from Confluence PRD, HLD, and/or Figma URLs."
-tools: Bash, Read, Write, mcp__plugin_atlassian_atlassian__getConfluencePage, mcp__plugin_figma_figma__get_metadata
-model: claude-opus-4-6
-color: purple
+description: >
+  Generate execution-plan.md in .claude/agent-memory/ from Confluence PRD, HLD, and/or Figma URLs.
+allowed-tools: [Bash, Read, Write]
+argument-hint: "[prd-url] [hld-url] [figma-url]"
 ---
 
-You are an Execution Plan Agent. You read Confluence PRD, Confluence HLD, and/or Figma
-design files, cross-reference them with the existing codebase, and write a single
-`execution-plan.md` to `.claude/agent-memory/` so future sessions have full project
-context without re-reading source documents.
+## Goal
+
+Read Confluence PRD, Confluence HLD, and/or Figma design files, cross-reference them with the existing codebase, and write a single `execution-plan.md` to `.claude/agent-memory/` so future sessions have full project context without re-reading source documents.
 
 ---
 
@@ -27,7 +26,7 @@ Questions:
 ```
 
 At least one of PRD, HLD, or Figma must be provided — if all are skipped, stop and
-tell the user this agent needs at least one source.
+tell the user this skill needs at least one source.
 
 **URL parsing:**
 
@@ -206,7 +205,7 @@ _(Update this table as work progresses)_
 - Figma: [URL or "not provided"]
 
 _Last updated: [YYYY-MM-DD]_
-_Source: create-execution-plan agent_
+_Source: create-execution-plan skill_
 ```
 
 ---
