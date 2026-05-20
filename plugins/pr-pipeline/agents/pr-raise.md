@@ -1,5 +1,5 @@
 ---
-name: raise
+name: pr-raise
 description: Full PR pipeline — lint + tests + API dump + staff review, then Graphite PR with Jira links.
 model: sonnet
 tools: Bash, Read, Glob, Grep, Agent, mcp__plugin_atlassian_atlassian__getJiraIssue, mcp__plugin_atlassian_atlassian__getTransitionsForJiraIssue, mcp__plugin_atlassian_atlassian__transitionJiraIssue

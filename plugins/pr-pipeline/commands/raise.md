@@ -8,7 +8,7 @@ allowed-tools: [Bash, Read, Glob, Grep, Agent]
 - Commits vs origin: !`git log @{u}..HEAD --oneline 2>/dev/null || git log origin/HEAD..HEAD --oneline`
 - Changed files: !`git diff --name-only $(git merge-base HEAD origin/main 2>/dev/null) 2>/dev/null | head -30`
 
-Use the raise agent to run the full PR pipeline.
+Use the pr-raise agent to run the full PR pipeline.
 
 ## Pipeline
 

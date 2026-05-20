@@ -37,13 +37,13 @@ Then install whichever plugins you need:
 
 ## Plugins
 
-| Plugin | Install | Commands |
-|--------|---------|----------|
-| **pr** | `/plugin install pr@subrat` | `/pr:pr-raise`, `/pr:pr-review`, `/pr:pr-ci-fix`, `/pr:pr-comments-fix`, `/pr:pr-status`, `/pr:pr-stack-rebase`, `/pr:jira-to-pr`, `/pr:pre-push-summary` |
-| **android** | `/plugin install android@subrat` | `/android:staff-engineer`, `/android:gradle-check`, `/android:branch-size` |
-| **testing** | `/plugin install testing@subrat` | `/testing:test-audit`, `/testing:test-coverage` |
-| **planning** | `/plugin install planning@subrat` | `/planning:requirements-to-lld`, `/planning:feature-spec` |
-| **daily** | `/plugin install daily@subrat` | `/daily:standup`, `/daily:project-status` |
+| Plugin | Install | Skills | Agents |
+|--------|---------|--------|--------|
+| **pr** | `/plugin install pr@subrat` | `pr-status`, `sync-jira-pr-desc`, `pre-push-summary` | `pr-raise`, `ci-check`, `ci-fix`, `pr-comments-fix`, `stack-rebase` |
+| **android** | `/plugin install android@subrat` | `branch-size`, `parallelize` | `staff-engineer` |
+| **testing** | `/plugin install testing@subrat` | — | `test-audit`, `test-coverage` |
+| **planning** | `/plugin install planning@subrat` | `requirements-to-lld`, `feature-spec`, `create-ticket`, `create-execution-plan`, `cross-check-req`, `handoff`, `setup`, `restore-claude-backup` | — |
+| **daily** | `/plugin install daily@subrat` | `standup`, `project-status` | — |
 
 ---
 
@@ -78,6 +78,6 @@ All skills prompt you to create this file on first run if it's missing.
 ## Notes
 
 - Requires Graphite (`gt`) for stacked PR commands — falls back to `gh` where possible.
-- `android:staff-engineer` and `planning:requirements-to-lld` use Opus model.
+- `android:staff-engineer` uses Opus model.
 - `your-org.atlassian.net` is hardcoded — this plugin suite is for internal use.
 - GitHub org and repo are auto-detected from `git remote get-url origin`.

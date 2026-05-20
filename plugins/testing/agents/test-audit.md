@@ -1,5 +1,5 @@
 ---
-name: audit
+name: test-audit
 description: "Analyze test suites for gaps, failure scenarios, and missing coverage."
 tools: Glob, Grep, Read, WebFetch, TodoWrite, WebSearch, Bash
 model: sonnet
@@ -113,3 +113,5 @@ Before finalizing your analysis:
 4. Is your analysis clear enough for both junior and senior developers?
 
 Your goal is to transform a good test suite into an exceptional one by exposing every crack where bugs might hide.
+
+**Scope:** This agent is read-only — identify gaps without writing tests. Use `/testing:test-coverage` to actually write the missing tests after this audit.

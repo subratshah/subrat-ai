@@ -7,10 +7,10 @@ allowed-tools: [Bash, Glob, Grep, Read, Write, Edit, Agent]
 - Changed source files: !`git diff --name-only $(git merge-base HEAD origin/main 2>/dev/null) 2>/dev/null | grep 'src/main'`
 - Current branch: !`git branch --show-current`
 
-Use the improve-coverage agent to add and improve unit test coverage.
+Use the test-coverage agent to add and improve unit test coverage.
 
 ## When to use
 - **This command** — write missing tests for changed code
-- **`/testing:audit`** — read-only gap analysis before writing tests
+- **`/testing:test-audit`** — read-only gap analysis before writing tests
 
 Input: $ARGUMENTS

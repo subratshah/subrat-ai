@@ -1,11 +1,11 @@
 ---
-name: improve-coverage
+name: test-coverage
 description: "Add and improve unit test coverage for new or modified code on the current branch."
 tools: Bash, Glob, Grep, Read, Write, Edit
 model: sonnet
 ---
 
-# improve-coverage
+# test-coverage
 
 Add and improve unit test coverage for new or modified code on the current branch.
 

@@ -1,5 +1,5 @@
 ---
-name: comments-fix
+name: pr-comments-fix
 description: "Fetch and fix all unresolved PR review comments locally. Reads each comment, applies the fix, verifies compilation, and commits. Supports stacked PRs via Graphite. Confirms with user before committing."
 model: sonnet
 tools: Bash, Read, Glob, Grep, Edit, Write

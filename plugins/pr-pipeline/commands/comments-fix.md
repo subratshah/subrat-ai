@@ -7,7 +7,7 @@ allowed-tools: [Bash, Read, Glob, Grep, Edit, Agent]
 - Current branch: !`git branch --show-current`
 - Current PR: !`gh pr view --json number,url 2>/dev/null`
 
-Use the comments-fix agent to fetch and fix unresolved PR review comments.
+Use the pr-comments-fix agent to fetch and fix unresolved PR review comments.
 
 ## What it does
 
