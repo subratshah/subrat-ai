@@ -1,15 +1,20 @@
 ---
-description: Compare Android implementation against iOS, Figma, and Confluence for parity gaps. Launches 5 parallel reads, builds a verified gap table, fixes one gap at a time with individual commits. Pass --recheck to re-verify previously open gaps only.
-argument-hint: "[scope|--recheck] (e.g. 'payment card', 'emoji'. Auto-detected from branch if omitted)"
-arguments: [scope]
+name: cross-check-req
+description: >
+  Compare Android implementation against iOS, Figma, and Confluence for parity gaps.
+  Launches 5 parallel reads, builds a verified gap table, fixes one gap at a time with
+  individual commits. Pass --recheck to re-verify previously open gaps only.
 allowed-tools: [Bash, Read, Glob, Grep, Edit, Write, Agent]
+argument-hint: "[scope|--recheck] (e.g. 'payment card', 'emoji'. Auto-detected from branch if omitted)"
 ---
 
-# Cross-Check Requirements
+- Current branch: !`git branch --show-current`
+- Changed files: !`git diff --name-only origin/main...HEAD -- '*.kt' 2>/dev/null | head -20`
+- Project config: !`cat .claude/project-config.md 2>/dev/null || echo "No project-config.md"`
 
 ## When to Use
 
-Use **this command** (`cross-check-req`) to compare your Android implementation against iOS, Figma designs, and Confluence specs — finds parity gaps across sources.
+Use **this skill** (`cross-check-req`) to compare your Android implementation against iOS, Figma designs, and Confluence specs — finds parity gaps across sources.
 
 Use **`compare-with-prototype`** (if available in this project) to compare your current branch against a delivery/prototype branch — finds missing code vs the prototype.
 
@@ -112,5 +117,4 @@ Branch: <branch name>
 Run `/cross-check-req --recheck` to re-verify open gaps.
 ```
 
-## Input
-Scope: $ARGUMENTS
+Input: $ARGUMENTS

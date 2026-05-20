@@ -147,9 +147,18 @@ Formatting rules:
 
 ## Step 5 — Present and post
 
+### Flag handling
+- `--post` — skip the prompt and post directly after generating
+- `--dry-run` — generate only, do not offer to post
+
+### Flow
+
 1. Show the draft to the user.
-2. Ask if anything needs editing.
-3. Read the standup channel: `slack_read_channel(channel_id=STANDUP_CHANNEL_ID, limit=5)`.
+2. Unless `--post` was passed, ask:
+   > "Here's your standup. What would you like to do?"
+   > - **Post it** — I'll send it to your standup channel thread
+   > - **Copy it** — I'll format it as plain text for easy copying
+3. If posting: read the standup channel: `slack_read_channel(channel_id=STANDUP_CHANNEL_ID, limit=5)`.
    Use the most recent message as the thread target.
    Tell the user: _"Found today's standup thread (posted at HH:MM). Post there?"_
 4. Only after confirmation:
@@ -160,3 +169,18 @@ Formatting rules:
      message="<formatted standup>"
    )
    ```
+
+### Plain text format (for "Copy it")
+
+Strip all markdown and Slack link syntax:
+
+```
+Done:
+• PROJ-123: Summary (PR #42 — merged)
+
+Doing:
+• PROJ-124: Summary (PR #43 — in review)
+
+Blockers:
+• None
+```

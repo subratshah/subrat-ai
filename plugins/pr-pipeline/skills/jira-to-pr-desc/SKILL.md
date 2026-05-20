@@ -1,5 +1,5 @@
 ---
-name: jira-to-pr-desc
+name: sync-jira-pr-desc
 description: >
   Read a Jira story and update a PR description with its summary, context, and acceptance
   criteria formatted as a checklist. Use when a PR exists but lacks Jira context in its description.
