@@ -1,6 +1,0 @@
-{
-  "name": "planning",
-  "description": "Feature planning — interview-to-spec, requirements-to-LLD, structured session handoffs, project setup, and backup restore",
-  "version": "1.1.0",
-  "author": { "name": "Subrat Shah" }
-}

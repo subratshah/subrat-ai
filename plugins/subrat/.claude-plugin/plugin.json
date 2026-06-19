@@ -1,0 +1,6 @@
+{
+  "name": "subrat",
+  "description": "Android engineering toolkit — PR pipeline, code review, planning, daily workflow, and testing. All commands under the /subrat: namespace.",
+  "version": "2.0.0",
+  "author": { "name": "Subrat Shah" }
+}

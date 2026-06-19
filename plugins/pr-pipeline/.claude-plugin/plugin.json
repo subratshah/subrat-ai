@@ -1,6 +1,0 @@
-{
-  "name": "pr",
-  "description": "Full PR pipeline — raise, review, CI fix, comment fix, stack rebase, status, Jira sync",
-  "version": "1.0.0",
-  "author": { "name": "Subrat Shah" }
-}

@@ -1,6 +1,0 @@
-{
-  "name": "testing",
-  "description": "Test suite audit and coverage improvement for Android codebases",
-  "version": "1.0.0",
-  "author": { "name": "Subrat Shah" }
-}

@@ -1,50 +1,15 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "subrat-claude-plugins",
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "subrat-ai",
   "description": "Claude Code plugin suite for Android engineers",
   "owner": { "name": "Subrat Shah" },
   "plugins": [
     {
-      "name": "base",
-      "description": "Base utilities — setup, restore, and parallel agent orchestration",
+      "name": "subrat",
+      "description": "Android engineering toolkit — PR pipeline, code review, planning, daily workflow, and testing. All commands under the /subrat: namespace.",
       "author": { "name": "Subrat Shah" },
       "category": "development",
-      "source": "."
-    },
-    {
-      "name": "pr",
-      "description": "Full PR pipeline — raise, review, CI fix, comment fix, stack rebase, status, Jira sync",
-      "author": { "name": "Subrat Shah" },
-      "category": "development",
-      "source": "./plugins/pr-pipeline",
-    },
-    {
-      "name": "android",
-      "description": "Android dev tools — staff engineer review, Gradle lint+test+API dump, branch size",
-      "author": { "name": "Subrat Shah" },
-      "category": "development",
-      "source": "./plugins/android-dev",
-    },
-    {
-      "name": "testing",
-      "description": "Test suite audit and coverage improvement for Android codebases",
-      "author": { "name": "Subrat Shah" },
-      "category": "development",
-      "source": "./plugins/testing",
-    },
-    {
-      "name": "planning",
-      "description": "Feature planning — interview-to-spec and requirements-to-LLD workflows",
-      "author": { "name": "Subrat Shah" },
-      "category": "development",
-      "source": "./plugins/planning",
-    },
-    {
-      "name": "daily",
-      "description": "Daily workflow — standup generation and initiative status tracking",
-      "author": { "name": "Subrat Shah" },
-      "category": "development",
-      "source": "./plugins/daily-workflow",
+      "source": "./plugins/subrat",
     }
   ]
 }
