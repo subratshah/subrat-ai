@@ -50,7 +50,7 @@ description: List all available /subrat:* commands grouped by domain.
 | `/subrat:plan-handoff` | Save session context and next steps for the next agent or session |
 | `/subrat:restore-backup` | Restore ~/.claude commands, agents, or skills from a backup archive |
 | `/subrat:pr-branch-size [base]` | Show diff stats vs base branch, flag if branch is too large |
-| `/subrat:parallelize` | Fan out independent work across parallel agents for maximum throughput |
+| `/subrat:parallel-agents` | Orchestrate independent work across parallel background agents — partition by disjoint ownership, track live, synthesize as results land |
 
 ---
 

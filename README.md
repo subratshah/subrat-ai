@@ -100,7 +100,7 @@ All skills prompt you to create this file on first run if it's missing.
 | `/subrat:plan-handoff` | Write a session handoff note |
 | `/subrat:restore-backup` | Restore a previous session from backup |
 | `/subrat:pr-branch-size` | Show diff stats for current branch |
-| `/subrat:parallelize` | Fan out independent work across parallel agents |
+| `/subrat:parallel-agents` | Orchestrate independent work across parallel background agents with live progress tracking |
 
 ---
 
