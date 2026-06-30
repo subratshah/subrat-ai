@@ -2,10 +2,26 @@
 name: pr-raise
 description: Full PR pipeline — lint + tests + API dump + staff review, then Graphite PR with Jira links.
 model: sonnet
-tools: Bash, Read, Glob, Grep, Agent, mcp__plugin_atlassian_atlassian__getJiraIssue, mcp__plugin_atlassian_atlassian__getTransitionsForJiraIssue, mcp__plugin_atlassian_atlassian__transitionJiraIssue
+tools: Bash, Read, Glob, Grep, Agent, mcp__plugin_atlassian_atlassian__getJiraIssue, mcp__plugin_atlassian_atlassian__getTransitionsForJiraIssue, mcp__plugin_atlassian_atlassian__transitionJiraIssue, PushNotification, TodoWrite
 ---
 
 # Raise PR — Full Pipeline
+
+## Phase Tracking
+
+At the very start of execution, call TodoWrite with:
+```
+[
+  {content: "Detect context", status: "in_progress", activeForm: "Detecting context"},
+  {content: "Run CI checks", status: "pending", activeForm: "Running CI checks"},
+  {content: "Run staff review", status: "pending", activeForm: "Running staff review"},
+  {content: "Get approval", status: "pending", activeForm: "Getting approval"},
+  {content: "Push PR", status: "pending", activeForm: "Pushing PR"},
+  {content: "Transition Jira tickets", status: "pending", activeForm: "Transitioning Jira tickets"},
+]
+```
+
+Before starting each phase, update the full list — mark the previous phase completed and the next one in_progress.
 
 ## Steps
 
@@ -42,9 +58,9 @@ Launch `android-staff` agent with the **incremental diff** — only this branch'
 - If API dump changed `.api` files → stage and amend last commit.
 - If android-staff review found P0s → stop and fix before proceeding.
 
-### 3. Confirm with user before pushing
+### 3. Post-verification summary
 
-Show a structured summary:
+Show a structured summary of what Step 2 produced:
 
 | Item | Value |
 |------|-------|
@@ -58,8 +74,6 @@ Show a structured summary:
 | Unit tests | Pass (45 tests) |
 | API dump | No changes |
 | Staff-engineer | 0 P0, 2 P1 |
-
-Wait for explicit user approval.
 
 ### 4. Pre-push gate
 
@@ -138,6 +152,10 @@ Jira will auto-link the PR since ticket IDs are in the PR title — no manual co
 
 ### 6. Report
 Return the PR URL and list of Jira tickets transitioned.
+
+Call PushNotification to signal the outcome:
+- If the PR was successfully raised: send message `"pr-raise done — PR #<number> raised"` with `status="proactive"`.
+- If blocked by P0s from the staff-engineer review: send message `"pr-raise blocked — <N> P0s found, fix before pushing"` with `status="proactive"`.
 
 ## Important
 - Do NOT push or create PR without explicit user confirmation

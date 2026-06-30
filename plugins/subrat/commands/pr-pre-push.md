@@ -1,7 +1,7 @@
 ---
 description: Show a pre-push summary — commits to be pushed, diff stat, PR size, and changed files — before any gt submit or git push. Run this as a gate before pushing in any PR workflow.
 argument-hint: "[base-branch]"
-allowed-tools: [Bash]
+allowed-tools: [Bash, AskUserQuestion]
 ---
 
 - Commits to push: !`git log @{u}..HEAD --oneline 2>/dev/null || git log origin/HEAD..HEAD --oneline`
@@ -45,12 +45,18 @@ Total: 2 files changed, +95 -39 lines  ✅ (within review size)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
-Then ask:
-> Ready to push? (yes / no / show full diff)
+Then call **AskUserQuestion** with:
+- Question: "Ready to push this PR?"
+- Header: "Push action"
+- Options (multiSelect: false):
+  1. label: "Push now", description: "Submit the PR with gt submit / gh pr create"
+  2. label: "Show full diff first", description: "Display the complete diff before deciding"
+  3. label: "Cancel", description: "Abort — no changes made"
 
-- **yes** → `gt submit --no-edit`
-- **no** → stop
-- **show full diff** → `git diff <base>...HEAD`, then ask again
+Handle the response:
+- **Push now** → `gt submit --no-edit`
+- **Show full diff first** → `git diff <base>...HEAD`, then call AskUserQuestion again with the same options
+- **Cancel** → stop
 
 ## Notes
 - Always run before any `gt submit` or `git push`

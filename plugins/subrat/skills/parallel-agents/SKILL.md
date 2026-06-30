@@ -132,3 +132,12 @@ As each `<task-notification>` arrives: flip that agent's todo to `completed`, re
 **Sequential chains:** wait for the upstream agent's notification, feed its result into the next agent's prompt, then dispatch.
 
 Need follow-up from a finished agent? Resume it by `agentId` with `SendMessage` rather than spawning a fresh agent.
+
+---
+
+## Rules
+
+- Never assign overlapping file scopes to two parallel agents — resolve all ownership conflicts before dispatch.
+- If two tasks share a dependency, make them sequential rather than racing on shared state.
+- A task list is a suggestion — validate that tasks are truly independent before fanning out.
+- Never proceed to synthesis until all background agents have completed or failed.

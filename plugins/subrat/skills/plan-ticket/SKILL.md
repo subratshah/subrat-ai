@@ -4,7 +4,7 @@ description: >
   Full ticket breakdown — fetches Jira + Confluence requirements, runs codebase gap analysis,
   designs a story split (~500-700 lines each), creates child tickets with AC, SP, and assignee,
   all set to Defined.
-allowed-tools: [Read, Bash, Glob, Grep, Agent]
+allowed-tools: [Read, Bash, Glob, Grep, Agent, mcp__plugin_atlassian_atlassian__atlassianUserInfo, mcp__plugin_atlassian_atlassian__getJiraIssue, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql, mcp__plugin_atlassian_atlassian__createJiraIssue, mcp__plugin_atlassian_atlassian__editJiraIssue, mcp__plugin_atlassian_atlassian__transitionJiraIssue]
 argument-hint: "<jira-ticket-key-or-url>"
 ---
 

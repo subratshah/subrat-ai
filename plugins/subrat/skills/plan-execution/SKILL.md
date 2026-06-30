@@ -1,8 +1,13 @@
 ---
 name: plan-execution
 description: >
-  Generate execution-plan.md in .claude/agent-memory/ from Confluence PRD, HLD, and/or Figma URLs.
-allowed-tools: [Bash, Read, Write]
+  Parse Confluence PRD, HLD, and/or Figma URLs into a structured execution-plan.md that
+  gives future agents and sessions full project context without re-reading source documents.
+  Use when the user says "parse this PRD", "generate an execution plan", "read the PRD and
+  plan the work", "create execution context from these docs", "set up project context", or
+  shares Confluence/Figma links before starting implementation. Also trigger when
+  execution-plan.md is missing and the user is about to start coding from requirements.
+allowed-tools: [Bash, Read, Write, mcp__plugin_atlassian_atlassian__getConfluencePage, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_design_context]
 argument-hint: "[prd-url] [hld-url] [figma-url]"
 ---
 
@@ -224,3 +229,12 @@ Next steps:
 
 If any source (PRD/HLD/Figma) was skipped, note which sections are sparse and what
 the user should fill in manually.
+
+---
+
+## Rules
+
+- Never write `execution-plan.md` until all requested sources have been fetched successfully.
+- Ask before skipping a source the user explicitly provided a URL for.
+- Do not infer requirements beyond what the source documents state — surface gaps to the user.
+- Do not overwrite an existing `execution-plan.md` without telling the user.

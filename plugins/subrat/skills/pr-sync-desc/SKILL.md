@@ -1,9 +1,13 @@
 ---
 name: pr-sync-desc
 description: >
-  Read a Jira story and update a PR description with its summary, context, and acceptance
-  criteria formatted as a checklist. Use when a PR exists but lacks Jira context in its description.
-allowed-tools: [Bash, Read]
+  Read a Jira story and overwrite a PR description with its summary, context, and acceptance
+  criteria formatted as a checklist. Use when a PR exists but its description is empty,
+  stale, or missing Jira context — trigger on "update my PR description from Jira", "sync
+  PR description", "add Jira AC to my PR", "my PR description is blank", "fill in the PR
+  description", "link this PR to the Jira ticket", or "PR desc needs updating". Does NOT
+  create a new PR — use /subrat:pr-raise for that.
+allowed-tools: [Bash, Read, AskUserQuestion]
 argument-hint: "[PROJ-123] [pr-number]"
 ---
 
@@ -105,8 +109,15 @@ Proposed new body:
 <new body>
 ---
 
-Apply this update? (yes / no / edit)
 ```
+
+Then call **AskUserQuestion** with:
+- Question: "Apply this PR description update?"
+- Header: "Description action"
+- Options (multiSelect: false):
+  1. label: "Apply update", description: "Overwrite the current PR description with the proposed version"
+  2. label: "Edit description first", description: "Open the proposed description for manual editing before applying"
+  3. label: "Skip", description: "Leave the current PR description unchanged"
 
 Wait for explicit user approval before making any changes.
 

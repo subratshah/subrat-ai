@@ -1,8 +1,13 @@
 ---
 name: daily-status
 description: >
-  Aggregate initiative updates from Jira, Confluence, Slack, and GitHub into a cumulative
-  state file. Use when checking progress on a project or preparing a status report.
+  Track a team initiative or feature over time by aggregating Jira, Confluence, Slack, and
+  GitHub into a cumulative state file with delta reports. Use when the user says "check
+  status on [project]", "update me on [initiative]", "what's changed with [feature]",
+  "how's [project] going", "pull the latest updates", "aggregate status", "initiative
+  update", or is running recurring status checks on a named project. Distinct from
+  daily-standup (personal Done/Doing/Blockers) — this tracks a team project or feature
+  over time and accumulates history across multiple checks.
 allowed-tools: [Bash, Glob, Grep, Read, Write, Edit]
 argument-hint: "[initiative-name]"
 ---

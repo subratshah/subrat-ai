@@ -1,13 +1,14 @@
 ---
 name: daily-standup
 description: >
-  Generate a daily standup (Done / Doing / Blockers) by pulling from all four sources:
-  Jira, GitHub, Slack, and Confluence. Use when the user asks for their standup, daily
-  update, morning update, or pastes a standup thread link. Also trigger when the user
-  says "what did I work on yesterday", "help me write my standup", or shares a standup
-  channel URL.
-allowed-tools: [Bash, Read, Agent]
-argument-hint: "[--post] [--dry-run]"
+  Generate a daily standup (Done / Doing / Blockers) by pulling from Jira, GitHub, Slack,
+  and Confluence. Use when the user asks for their standup, daily update, morning update,
+  or pastes a standup thread link. Also trigger on "good morning", "what did I work on
+  yesterday", "what did I do today", "write up my day", "help me write my standup",
+  "dm update", "write my update", "what have I been working on", "draft my standup",
+  or sharing a standup channel URL. Trigger even if the user just says "standup" alone.
+allowed-tools: [Bash, Read, Agent, PushNotification, CronCreate, CronDelete, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql, mcp__plugin_atlassian_atlassian__atlassianUserInfo, mcp__plugin_atlassian_atlassian__searchConfluenceUsingCql, mcp__plugin_slack_slack__slack_search_public, mcp__plugin_slack_slack__slack_read_user_profile, mcp__plugin_slack_slack__slack_read_channel, mcp__plugin_slack_slack__slack_send_message]
+argument-hint: "[--post] [--dry-run] [--schedule] [--unschedule <job-id>]"
 ---
 
 ## Goal
@@ -106,6 +107,21 @@ An item appears in one bucket only. If signals conflict, trust the most recent.
 
 ---
 
+## Step 3.5 — Notify (after synthesis, before presenting)
+
+Once Done / Doing / Blockers are finalized, fire a notification so the user knows their standup is ready before they see the draft:
+
+```
+PushNotification(
+  message="Standup ready — Done: <N items>, Doing: <M items>, Blockers: <K items>",
+  status="proactive"
+)
+```
+
+Use the actual counts from the synthesis above (e.g. "Done: 2 items, Doing: 1 item, Blockers: 0"). Then proceed to formatting.
+
+---
+
 ## Step 4 — Format
 
 Format the output per `references/slack-formatting.md`.
@@ -152,6 +168,36 @@ Output shape:
    )
    ```
 
+### Scheduling flags
+
+#### `--schedule`
+
+If the user invokes the skill with `--schedule`, create a recurring cron job that posts the standup automatically each weekday morning:
+
+```
+CronCreate(
+  cron="0 9 * * 1-5",
+  prompt="/subrat:daily-standup --post",
+  recurring=true
+)
+```
+
+Confirm the job ID returned by CronCreate: _"Scheduled — job ID: `<id>`. Your standup will be generated and posted Mon–Fri at 9 AM. Recurring jobs auto-expire after 7 days; re-run `--schedule` to renew."_
+
+#### `--unschedule <job-id>`
+
+If the user invokes the skill with `--unschedule <job-id>`, cancel the scheduled job:
+
+```
+CronDelete(id=<job-id>)
+```
+
+Confirm: _"Cancelled — standup schedule `<job-id>` removed."_
+
+> **Note:** Recurring jobs created with `CronCreate(recurring=true)` auto-expire after 7 days. Re-run `/subrat:daily-standup --schedule` before expiry to renew.
+
+---
+
 ### Plain text format (for "Copy it")
 
 Strip all markdown and Slack link syntax:
@@ -166,3 +212,12 @@ Doing:
 Blockers:
 • None
 ```
+
+---
+
+## Rules
+
+- Never post to Slack without explicit user confirmation unless `--post` was passed as an argument.
+- Never fabricate work items — only report what was actually found in Jira, GitHub, Slack, or Confluence.
+- Always de-duplicate by Jira key before bucketing; a work item appears in exactly one bucket.
+- If all four sources return empty results, say so — do not invent activity from memory.

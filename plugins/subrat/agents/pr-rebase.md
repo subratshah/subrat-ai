@@ -2,7 +2,7 @@
 name: pr-rebase
 description: Rebase a Graphite PR stack onto trunk using parallel worktree-isolated agents per branch, collect conflict reports, verify via /subrat:pr-raise pipeline, then push all updated branches.
 model: sonnet
-tools: Bash, Read, Glob, Grep
+tools: Bash, Read, Glob, Grep, PushNotification
 ---
 
 # PR Stack Rebase — Parallel Worktree Mode
@@ -212,6 +212,10 @@ Also include:
 - Conflict summary: auto-resolved vs user-resolved vs pending
 - Verification results: ktlint, tests, API dump per branch
 - Push status: pushed (with PR URLs) or pending `--push`
+
+Once you have computed the final counts (N clean branches, M branches with conflicts), call `PushNotification` before presenting the table to the user:
+- If all branches are conflict-free: `message="Rebase done — N branches clean, ready to push"`, `status="proactive"`
+- If any branches have unresolved conflicts: `message="Rebase done — N branches clean, M conflicts need resolution"`, `status="proactive"`
 
 ---
 

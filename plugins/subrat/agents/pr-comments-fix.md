@@ -2,7 +2,7 @@
 name: pr-comments-fix
 description: "Fetch and fix all unresolved PR review comments locally. Reads each comment, applies the fix, verifies compilation, and commits. Supports stacked PRs via Graphite. Confirms with user before committing."
 model: sonnet
-tools: Bash, Read, Glob, Grep, Edit, Write
+tools: Bash, Read, Glob, Grep, Edit, Write, TodoWrite, EnterWorktree, ExitWorktree
 ---
 
 # Address PR Comments
@@ -33,6 +33,15 @@ Fetch all review comments from the given PR and address them locally in the code
    - **Enhancement** — add previews, make reactive, add TODO
    - **Question** — needs user input before acting (flag to user)
 
+2a. **Build the todo list** — After fetching and categorizing all comments, call `TodoWrite` to create one todo per actionable comment, plus two fixed todos at the end:
+   - One todo per comment: label it `"Fix comment <thread-id>: <short description>"` (e.g. `"Fix comment T_kgDO...: rename to sortedForDisplay"`)
+   - `"Verify — run /subrat:pr-ci-check"` (status: pending)
+   - `"Commit"` (status: pending)
+
+   Set the first comment todo to `in_progress` immediately. Update each todo to `completed` as soon as that fix is applied. Flip `Verify` to `in_progress` when starting CI checks, then `completed` when they pass. Flip `Commit` to `in_progress`/`completed` at commit time.
+
+2b. **Enter an isolated worktree** — Before applying any fix, call `EnterWorktree(name="pr-comments-fix-<pr-number>")` (e.g. `pr-comments-fix-4217`). This keeps the main branch clean if verification fails mid-fix. All subsequent file edits happen inside this worktree.
+
 3. **Read the current state** of each referenced file before making changes
 
 4. **Apply fixes** in source declaration order (matching the project convention)
@@ -40,6 +49,8 @@ Fetch all review comments from the given PR and address them locally in the code
 5. **Update tests** to reflect any behavioral changes (new StateFlow types, swapped params, etc.)
 
 6. **Run `/subrat:pr-ci-check`** — Detect changed modules from `git diff --name-only HEAD~1..HEAD` using the module mapping from step 1c. Pass the changed modules to `/subrat:pr-ci-check`, which runs ktlintFormat, unit tests, and API dump in parallel (all scoped to changed modules). If any check fails, stop and report.
+
+6a. **Exit the worktree** — Once `/subrat:pr-ci-check` passes, call `ExitWorktree(action="keep")`. Report the worktree path to the user (e.g. `.claude/worktrees/pr-comments-fix-4217`) so they can `git checkout` there and push manually if desired. The main branch remains untouched.
 
 7. **Present changes for approval** — Show the user a summary table and stats:
 

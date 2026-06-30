@@ -2,8 +2,12 @@
 name: plan-lld
 description: >
   Gap analysis + Low-Level Design from requirements before coding begins. Reads requirements,
-  maps to existing code, identifies gaps, produces actionable LLD. Use before coding when
-  requirements exist but no implementation plan does.
+  maps them to existing code, identifies gaps, and produces an actionable LLD with file
+  paths, class signatures, and effort estimates. Use before writing any code when a Jira
+  ticket or requirements doc exists but no implementation plan does. Trigger on "create an
+  LLD", "design the implementation", "what files do I need to change", "map requirements
+  to code", "implementation plan for [ticket]", "before I start coding", "how should I
+  implement [feature]", or when given a Jira ticket key to implement.
 allowed-tools: [Bash, Glob, Grep, Read, WebFetch, WebSearch, Skill, Agent]
 argument-hint: "[requirements-file|jira-ticket|--spec]"
 ---

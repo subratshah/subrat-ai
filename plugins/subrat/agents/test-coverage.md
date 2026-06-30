@@ -1,7 +1,7 @@
 ---
 name: test-coverage
 description: "Add and improve unit test coverage for new or modified code on the current branch."
-tools: Bash, Glob, Grep, Read, Write, Edit
+tools: Bash, Glob, Grep, Read, Write, Edit, Monitor, PushNotification
 model: sonnet
 ---
 
@@ -62,10 +62,59 @@ For each gap identified:
 
 ### Step 5: Verify
 
-1. Compile the test: `./gradlew :<module>:compileDebugUnitTestKotlin`
-2. Run the test: `./gradlew :<module>:testDebugUnitTest --tests "<fully.qualified.TestClass>"`
-3. If tests fail, fix compile errors or assertion mismatches
-4. Report results: number of tests added, pass/fail status
+Run compilation and test execution with live output streaming so you can see pass/fail counts as they land.
+
+**Compilation** (redirect output, then stream):
+
+```
+# 1. Run compile in background, redirecting output
+./gradlew :<module>:compileDebugUnitTestKotlin > .claude/test-coverage.log 2>&1   (run_in_background=true)
+
+# 2. Start Monitor to stream compile output
+Monitor(
+  command="tail -f .claude/test-coverage.log | grep -E --line-buffered 'error:|warning:|BUILD|FAILED|SUCCESS'",
+  description="test-coverage compile output",
+  persistent=false,
+  timeout_ms=300000
+)
+
+# 3. When background task completes, stop the Monitor
+# 4. Clean up: rm -f .claude/test-coverage.log
+```
+
+**Test execution** (redirect output, then stream):
+
+```
+# 1. Run tests in background, redirecting output
+./gradlew :<module>:testDebugUnitTest --tests "<fully.qualified.TestClass>" > .claude/test-coverage.log 2>&1   (run_in_background=true)
+
+# 2. Start Monitor to stream live test results
+Monitor(
+  command="tail -f .claude/test-coverage.log | grep -E --line-buffered 'PASSED|FAILED|ERROR|BUILD|SKIP|tests'",
+  description="test-coverage gradle output",
+  persistent=false,
+  timeout_ms=300000
+)
+
+# 3. When background task completes, stop the Monitor
+# 4. Clean up: rm -f .claude/test-coverage.log
+```
+
+5. If tests fail, fix compile errors or assertion mismatches
+6. Report results: number of tests added, pass/fail status
+
+## Step 5.5: Notify on Test Pass
+
+Once all tests pass, fire a notification before presenting the final report:
+
+```
+PushNotification(
+  message="Tests pass — <N> new tests added",
+  status="proactive"
+)
+```
+
+Replace `<N>` with the actual count of new tests written across all files.
 
 ## Output Format
 

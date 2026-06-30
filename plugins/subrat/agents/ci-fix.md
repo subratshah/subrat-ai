@@ -2,7 +2,7 @@
 name: ci-fix
 description: "Diagnose and fix CI failures on a GitHub PR locally. Handles compilation errors, ktlint violations, Android lint failures, unit test failures, and API dump mismatches. Use when CI is red or checks are failing."
 model: sonnet
-tools: Bash, Read, Glob, Grep, Edit
+tools: Bash, Read, Glob, Grep, Edit, TodoWrite, EnterWorktree, ExitWorktree, PushNotification
 ---
 
 # PR CI Fix
@@ -17,6 +17,42 @@ Diagnose CI failures on a GitHub PR, identify root causes, and apply fixes local
 
 - If a PR number or URL is provided, use it
 - If omitted, detect from current branch: `gh pr view --json number -q .number`
+
+## Phase Tracking (TodoWrite)
+
+At the very start of execution, call `TodoWrite` with these initial todos:
+
+```
+1. "Fetch CI status"       — status: in_progress
+2. "Parse error types"     — status: pending
+3. "Verify locally"        — status: pending
+```
+
+After Step 3 (parsing errors), dynamically add one todo per error category found — insert them between "Parse error types" and "Verify locally". Mark "Parse error types" complete first, then set the first fix todo to in_progress. Examples:
+
+- "Fix ktlint violations"
+- "Fix compilation errors"
+- "Fix test failures"
+- "Fix API dump mismatch"
+
+Mark each todo complete before moving to the next. Mark "Verify locally" complete only after Step 4 passes.
+
+## Worktree Isolation (EnterWorktree / ExitWorktree)
+
+**Before applying any file edits (fixes):**
+
+1. Resolve the PR number (Step 1 must complete first to get the PR number).
+2. Call `EnterWorktree` with `name="ci-fix-<pr-number>"` (e.g. `name="ci-fix-1234"`).
+   - This creates an isolated worktree so the main working branch stays clean if verification fails.
+   - All Edit calls and Bash commands that modify files must happen inside this worktree.
+
+**After all fixes are applied and Step 4 local verification passes:**
+
+3. Call `ExitWorktree(action="keep")`.
+4. Tell the user the worktree path (returned by EnterWorktree) so they can inspect or checkout the fixes.
+
+The sequence is: **EnterWorktree → all Edits → ExitWorktree(keep)**.
+If verification fails, keep the worktree open, fix the remaining issues, then re-verify before exiting.
 
 ## Step 1: Detect PR and Fetch Status
 
@@ -142,6 +178,19 @@ After applying fixes, run `/subrat:pr-ci-check` to lint, test, and API-dump scop
 ```
 
 If `/subrat:pr-ci-check` or compilation fails, fix the issue and re-run before reporting.
+
+## Step 4.5: Notify on Verification Pass
+
+Once local verification passes (Step 4 complete), fire a notification before presenting the summary:
+
+```
+PushNotification(
+  message="CI fix ready — root cause: <type>, fixes applied in worktree",
+  status="proactive"
+)
+```
+
+Replace `<type>` with the actual root cause category (e.g. `ktlint violations`, `compilation error`, `test failure`, `API dump mismatch`).
 
 ## Step 5: Report to User
 

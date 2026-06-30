@@ -1,8 +1,12 @@
 ---
 name: pr-branch-size
 description: >
-  Show diff stats for current branch vs base — files changed, lines added/removed, by module.
-  Flags if branch is too large to review cleanly.
+  Show diff stats for the current branch — files changed, lines added/removed, per-module
+  breakdown — and flag if it's too large to review cleanly. Trigger when the user asks
+  "how big is my branch", "is my PR too large", "should I split this PR", "check my diff
+  size", "how many files changed", "is this too much for one PR", or before raising a PR
+  as a size gate. Also trigger automatically as part of any pre-PR workflow when the user
+  hasn't explicitly checked branch size yet.
 allowed-tools: [Bash]
 argument-hint: "[base-branch]"
 ---
