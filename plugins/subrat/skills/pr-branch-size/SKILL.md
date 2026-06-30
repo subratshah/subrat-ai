@@ -51,7 +51,7 @@ git diff <base>...HEAD --shortstat
 
 **c) Files changed by module:**
 
-Detect changed Gradle modules per `references/gradle-modules.md`. Strip the Android root prefix (from `android_gradle_path` in `references/project-config.md`, default: repo root) from changed paths, then group by top-level module directory:
+Detect changed Gradle modules per `references/gradle-modules.md`. Strip the Android root prefix (from `android_gradle_path` in `.claude/project-config.md`, default: repo root) from changed paths, then group by top-level module directory:
 ```bash
 git diff <base>...HEAD --name-only | grep -v '^\.' | sed "s|^<android-root>/||" | cut -d'/' -f1 | sort | uniq -c | sort -rn
 ```
@@ -81,5 +81,11 @@ If no Gradle modules detected, skip the "By module" section and just show the to
 - If total lines changed > 500: print `⚠ Large branch (>500 lines) — consider splitting into stacked PRs`
 - If files changed > 20: print `⚠ Many files (>20) — review PR scope`
 - Otherwise: print `✓ Branch size looks reasonable`
+
+## Rules
+
+- Read-only — never modify any files or branches.
+- Do not suggest which commits to squash or drop unless the user explicitly asks.
+- If the branch size is within acceptable limits, say so explicitly — do not inflate concerns.
 
 Input: $ARGUMENTS

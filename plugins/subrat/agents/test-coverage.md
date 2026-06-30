@@ -1,41 +1,88 @@
 ---
 name: test-coverage
-description: "Add and improve unit test coverage for new or modified code on the current branch."
+description: "Audit test gaps then — with user approval — write the missing tests for new or modified code on the current branch."
 tools: Bash, Glob, Grep, Read, Write, Edit, Monitor, PushNotification
+color: green
 model: sonnet
 ---
 
-
 # test-coverage
 
-Add and improve unit test coverage for new or modified code on the current branch.
+Two-phase workflow: first audit the existing test suite for gaps, then ask whether to write the missing tests.
 
 ## Usage
 
-- If a file/module is provided via arguments, focus on that specific file
-- If omitted, analyze all new/modified source files on the current branch vs main
+- If a file/module is provided via arguments, scope both phases to that target
+- If omitted, infer scope from all new/modified source files on the current branch vs main
 
-## Behavior
+---
 
-### Step 1: Identify Testable Code
+## Phase 1: Audit (read-only)
 
-1. Run `git diff main..HEAD --name-only | grep "src/main" | grep -v "\.xml\|\.gradle\|res/"` to find new/modified source files
-2. For each file, check if a corresponding test file exists in `src/test/`
-3. For files WITH tests, check method-level coverage (compare public methods in source vs test methods)
-4. For files WITHOUT tests, flag as needing new test class
+### Step 1: Identify scope
 
-### Step 2: Analyze Test Gaps
+Run:
+```
+git diff main..HEAD --name-only | grep "src/main" | grep -v "\.xml\|\.gradle\|res/"
+```
 
-For each testable file:
-1. Extract all public/protected methods and properties
-2. Compare against existing test methods (grep for backtick test names)
-3. Identify:
-   - Methods with zero test coverage
-   - Methods with only happy-path tests (missing edge cases)
-   - Missing null/empty/boundary tests
-   - Missing error/exception path tests
+For each changed source file, locate its test counterpart in `src/test/`. Flag source files with no test file at all.
 
-### Step 3: Follow Project Test Conventions
+### Step 2: Gap analysis
+
+For each source file, extract all public/protected methods and compare against test method names (grep backtick-style names). Then apply the **failure-category checklist** to each method that is tested:
+
+- **Boundary conditions** — null inputs, empty lists, zero values, `Int.MAX_VALUE`
+- **Error paths** — exceptions thrown by mocked dependencies, network failures, parsing errors
+- **State transitions** — ViewModel `StateFlow` emissions across states (loading → success → error)
+- **Concurrency** — missing `StandardTestDispatcher` + `advanceUntilIdle()`; hot flows not collected with Turbine
+- **Dependencies** — mocks covering both success and failure branches; `every {}` vs `coEvery {}` correct for suspend functions
+- **Security** — auth token handling, sensitive data not logged, unauthorized-access paths
+
+Flag `@Composable` functions as needing instrumentation tests — note them but do not count as unit-test gaps.
+
+### Step 3: Build gap report
+
+Present the full gap table before asking anything:
+
+```
+## Test Gap Report
+
+### Files with no test class
+- PaymentCardMapper.kt (High — business logic, no test file)
+
+### Coverage gaps
+| File | Method | Missing scenario | Category | Priority |
+|------|--------|-----------------|----------|----------|
+| FeedViewModel.kt | fetchFeed() | IOException path not mocked | Error paths | High |
+| FeedViewModel.kt | loadMore() | StateFlow not collected with Turbine | Concurrency | High |
+| PaymentCardViewModel.kt | formatAmount() | null currency input | Boundary | Medium |
+
+### Composable functions (instrumentation scope — skip for unit tests)
+- FeedScreen, PaymentCard
+```
+
+---
+
+## Gate: Ask before writing
+
+After presenting the gap report, use `AskUserQuestion` to ask:
+
+> "Found **N gaps** across **X files**. What would you like to do?"
+
+Options:
+- "Write all missing tests now"
+- "Write high-priority gaps only (P0/High)"
+- "Show report only — don't write anything"
+- "Abort"
+
+If the user chooses **"Show report only"** or **"Abort"**, stop here. The gap report is the output.
+
+---
+
+## Phase 2: Write tests (only if user approves)
+
+### Step 4: Follow project test conventions
 
 Before writing any test, read an existing test file in the same module to learn:
 - **Base class:** `MockitoJupiterTest` or `@ExtendWith(MockitoExtension::class)`
@@ -48,64 +95,43 @@ Before writing any test, read an existing test file in the same module to learn:
 - **Assertions:** JUnit 5 (`assertEquals`, `assertTrue`, `assertNull`, `assertNotNull`)
 - **Model construction:** never guess constructor params — read the source file or an existing test to get exact param names and types
 
-### Step 4: Write Tests
+### Step 5: Write the tests
 
-For each gap identified:
-1. Create the test file in the mirror test directory
-2. Write tests following the exact conventions discovered in Step 3
+For each approved gap:
+1. Create the test file in the mirror test directory (or add to existing)
+2. Write tests following the exact conventions from Step 4
 3. Group related tests in `@Nested inner class` blocks
-4. Include:
-   - Happy path tests
-   - Edge cases (null, empty, boundary values)
-   - Error paths where applicable
-   - State verification (StateFlow emissions for ViewModels)
+4. Cover: happy path, edge cases (null, empty, boundary), error paths, state verification
 
-### Step 5: Verify
+### Step 6: Verify
 
-Run compilation and test execution with live output streaming so you can see pass/fail counts as they land.
-
-**Compilation** (redirect output, then stream):
-
+**Compilation:**
 ```
-# 1. Run compile in background, redirecting output
 ./gradlew :<module>:compileDebugUnitTestKotlin > .claude/test-coverage.log 2>&1   (run_in_background=true)
 
-# 2. Start Monitor to stream compile output
 Monitor(
   command="tail -f .claude/test-coverage.log | grep -E --line-buffered 'error:|warning:|BUILD|FAILED|SUCCESS'",
-  description="test-coverage compile output",
+  description="compile output",
   persistent=false,
   timeout_ms=300000
 )
-
-# 3. When background task completes, stop the Monitor
-# 4. Clean up: rm -f .claude/test-coverage.log
 ```
 
-**Test execution** (redirect output, then stream):
-
+**Test execution:**
 ```
-# 1. Run tests in background, redirecting output
 ./gradlew :<module>:testDebugUnitTest --tests "<fully.qualified.TestClass>" > .claude/test-coverage.log 2>&1   (run_in_background=true)
 
-# 2. Start Monitor to stream live test results
 Monitor(
   command="tail -f .claude/test-coverage.log | grep -E --line-buffered 'PASSED|FAILED|ERROR|BUILD|SKIP|tests'",
-  description="test-coverage gradle output",
+  description="test results",
   persistent=false,
   timeout_ms=300000
 )
-
-# 3. When background task completes, stop the Monitor
-# 4. Clean up: rm -f .claude/test-coverage.log
 ```
 
-5. If tests fail, fix compile errors or assertion mismatches
-6. Report results: number of tests added, pass/fail status
+If tests fail, fix compile errors or assertion mismatches before reporting done.
 
-## Step 5.5: Notify on Test Pass
-
-Once all tests pass, fire a notification before presenting the final report:
+### Step 7: Notify and report
 
 ```
 PushNotification(
@@ -114,10 +140,7 @@ PushNotification(
 )
 ```
 
-Replace `<N>` with the actual count of new tests written across all files.
-
-## Output Format
-
+Final output:
 ```
 ## Test Coverage Report
 
@@ -134,15 +157,16 @@ Replace `<N>` with the actual count of new tests written across all files.
 All N tests passing
 ```
 
+---
+
 ## Important Rules
 
 - **Never guess constructors** — always read the source file or an existing test to get exact parameter names and types.
 - **Match the existing pattern exactly** — don't invent new test styles or switch mocking libraries.
 - **Compile before claiming done** — run `compileDebugUnitTestKotlin` to verify.
 - **Run tests before claiming pass** — run `testDebugUnitTest --tests` to verify.
-- **Skip `@Composable` functions** — they require `createComposeRule()` which only works in instrumentation tests; note them in the coverage report as out of scope.
+- **Skip `@Composable` functions** — they require `createComposeRule()` which only works in instrumentation tests; note them in the report as out of scope.
 - **Use `coEvery` for suspend functions** — `every` on a suspend function compiles but silently misbehaves at runtime.
 - **Use `lenient()` for catch-all stubs** — put specific stubs after catch-all stubs to avoid overriding them.
 - **Two-param verify for default args** — if a method has default parameters, pass `any()` for each param in `verify {}`.
-
-Run `/subrat:test-audit` first if you need a gap analysis before writing tests.
+- **Never write tests without user approval** — always present the gap report and wait for AskUserQuestion confirmation first.

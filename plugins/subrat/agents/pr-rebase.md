@@ -2,7 +2,8 @@
 name: pr-rebase
 description: Rebase a Graphite PR stack onto trunk using parallel worktree-isolated agents per branch, collect conflict reports, verify via /subrat:pr-raise pipeline, then push all updated branches.
 model: sonnet
-tools: Bash, Read, Glob, Grep, PushNotification
+tools: Bash, Read, Glob, Grep, Agent, PushNotification
+color: magenta
 ---
 
 # PR Stack Rebase — Parallel Worktree Mode
@@ -179,6 +180,14 @@ git reset --hard <worktree-branch-sha>   # SHA reported by sub-agent
 ## Step 6: Final push
 
 **Default: do NOT push.** Show the full conflict + verification report and stop. Only push if the user explicitly passes `--push` or confirms after seeing the report.
+
+**Before submitting/pushing:** Present to the user:
+- Full stack: run `gt log --oneline 2>/dev/null || git log --oneline origin/main..HEAD`
+- PR title and description that will be submitted
+- Destination base branch
+
+Then use AskUserQuestion to ask: 'Ready to push and submit? Choose an option.' with options: ['Yes, push and submit', 'Show full diff first (git diff origin/main..HEAD)', 'Abort — do not push'].
+Only proceed if the user selects 'Yes, push and submit'. If they choose 'Show full diff first', show the diff and ask again. If they choose 'Abort', stop immediately.
 
 ```bash
 gt submit --no-interactive --force

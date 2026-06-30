@@ -3,11 +3,13 @@ name: setup
 description: >
   Initialize .claude/project-config.md for the plugin suite. This skill should be used
   when the user says "set up this project", "configure plugins", "initialize project
-  config", "run setup", or when a command needs project-config.md and it doesn't exist.
-  Also trigger on "reset config" or when the user passes --reset. Walks through all
-  fields one by one with context on where each is used.
+  config", "run setup", "onboard me to this plugin", "what config does subrat need",
+  "set up my Jira config", "configure my GitHub reviewer", "set up Slack standup", or
+  when any skill reports that project-config.md is missing or a required field is unset.
+  Also trigger on "reset config", "reconfigure", or when the user passes --reset. Walks
+  through all config fields one by one with context on where each is used.
 argument-hint: "[--reset]"
-allowed-tools: [Bash, Write, Read]
+allowed-tools: [Bash, Write, Read, AskUserQuestion]
 ---
 
 - Project root: !`git rev-parse --show-toplevel 2>/dev/null || pwd`
@@ -37,44 +39,39 @@ Ask one at a time using `AskUserQuestion`. For each, explain where it's used and
 > _Used by: all `/subrat:plan-*` commands and any skill that calls Jira or Confluence._
 > _Hint: it's the hostname of your Atlassian instance — e.g. `mycompany.atlassian.net`. Press Enter to accept the default._"
 
-**Field 3 — Jira epic**
-> "What is your current Jira epic key? (optional)
-> _Used by: `/subrat:daily-standup`, `/subrat:daily-status` to scope queries to your epic instead of the whole project._
-> _Example: KAMIKAZE-329. Skip if you want all project tickets._"
-
-**Field 4 — Slack standup channel ID**
+**Field 3 — Slack standup channel ID**
 > "What is your Slack standup channel ID?
 > _Used by: `/subrat:daily-standup` to find and post to your team's standup thread._
 > _Hint: right-click the channel in Slack → View channel details → scroll to the bottom for the ID (starts with C)._"
 
-**Field 5 — GitHub reviewer**
+**Field 4 — GitHub reviewer**
 > "Who should be auto-added as reviewer on new PRs? (GitHub username)
 > _Used by: `/subrat:pr-raise` to automatically add a reviewer after creating a PR._
 > _Skip if you prefer to add reviewers manually._"
 
-**Field 6 — Branch prefix**
+**Field 5 — Branch prefix**
 > "What is your branch naming prefix? (optional)
 > _Used by: `/subrat:pr-raise`, `/subrat:pr-branch-size` to infer branch conventions._
 > _Example: `app-redesign-android/` or `feature/`. Skip if no consistent prefix._"
 
-**Field 7 — Android Gradle path**
+**Field 6 — Android Gradle path**
 > "What is the path to your Android Gradle root? (default: repo root)
 > _Used by: `/subrat:pr-ci-check`, `/subrat:pr-ci-fix`, `/subrat:pr-rebase`, `/subrat:pr-branch-size` to run `./gradlew` from the right directory._
 > _Example: `platforms/android`. Press Enter to use the repo root._"
 
-**Field 8 — Figma file key**
+**Field 7 — Figma file key**
 > "What is your Figma file key?
 > _Used by: `/subrat:plan-parity` for Figma design parity checks._
 > _Hint: open your Figma file — the key is in the URL: figma.com/design/<KEY>/..._
 > _Skip if you don't use Figma parity checks._"
 
-**Field 9 — iOS packages path**
+**Field 8 — iOS packages path**
 > "What is the absolute path to your iOS packages directory?
 > _Used by: `/subrat:plan-parity` for iOS implementation parity checks._
 > _Example: /Users/you/Developer/projects/myapp/platforms/ios/packages/_
 > _Skip if you don't have an iOS counterpart._"
 
-**Field 10 — Legacy Android views path**
+**Field 9 — Legacy Android views path**
 > "What is the relative path (from repo root) to your legacy Android views?
 > _Used by: `/subrat:plan-parity` for legacy behavioral parity checks._
 > _Example: platforms/android/feature/src/main/java/com/example/views/cells/_
@@ -100,3 +97,9 @@ android_path: <value>
 
 Show the written file and say:
 > "Config saved to `.claude/project-config.md`. Any fields you skipped will be asked for the first time a command needs them."
+
+## Rules
+
+- Never overwrite an existing `.claude/project-config.md` without explicit user confirmation (unless `--reset` was passed).
+- Write each field immediately after the user provides it — do not batch writes to the end.
+- Never store secrets or credentials in project-config.md — values should be non-sensitive identifiers only (project keys, file keys, channel IDs).

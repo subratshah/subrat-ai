@@ -10,9 +10,10 @@ description: >
   The bar is deliberately low — if you're about to grep 3 directories in a row, use this
   skill instead. Also trigger on explicit keywords: "parallelize", "fan out", "multi-agent",
   "run in parallel", "simultaneously", "split this up", "maximize throughput", "do these
-  at the same time", "orchestrate". Never serialize work that can run in parallel.
+  at the same time", "orchestrate", "run concurrently". Never serialize work that can run
+  in parallel.
 argument-hint: "[task description or paste your task list]"
-allowed-tools: [Read, Bash, Glob, Grep, Agent, TodoWrite, Workflow, ListMcpResourcesTool, ReadMcpResourceTool]
+allowed-tools: [Read, Write, Bash, Glob, Grep, Agent, TodoWrite, Workflow, ListMcpResourcesTool, ReadMcpResourceTool]
 ---
 
 ## Role

@@ -8,7 +8,7 @@ description: >
   update", or is running recurring status checks on a named project. Distinct from
   daily-standup (personal Done/Doing/Blockers) — this tracks a team project or feature
   over time and accumulates history across multiple checks.
-allowed-tools: [Bash, Glob, Grep, Read, Write, Edit]
+allowed-tools: [Bash, Glob, Grep, Read, Write, Edit, mcp__plugin_atlassian_atlassian__search, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql, mcp__plugin_slack_slack__slack_search_public]
 argument-hint: "[initiative-name]"
 ---
 
@@ -33,10 +33,12 @@ Fetch from all four sources in parallel as described in `references/four-source-
 The status-specific queries to use (all scoped to content after `last_checked`):
 
 ### Jira
+<!-- Note: This skill uses Rovo Search (semantic search) instead of JQL/CQL for Jira and Confluence, because initiative-tracking benefits from cross-entity semantic matching rather than structured key-based queries. See references/four-source-search.md for the standard pattern. -->
 - Use `mcp__plugin_atlassian_atlassian__search` with initiative keywords (Rovo Search, not JQL)
 - Look for: ticket status changes, new tickets, assignee changes, blockers, sprint updates
 
 ### Confluence
+<!-- Note: This skill uses Rovo Search (semantic search) instead of JQL/CQL for Jira and Confluence, because initiative-tracking benefits from cross-entity semantic matching rather than structured key-based queries. See references/four-source-search.md for the standard pattern. -->
 - Use `mcp__plugin_atlassian_atlassian__search` with initiative keywords, filter to pages
 - Look for: new/updated specs, design docs, meeting notes, decision records
 

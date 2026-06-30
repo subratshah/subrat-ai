@@ -6,8 +6,10 @@ description: >
   are the requirements", "help me think through this feature", "I need to plan a feature",
   or when starting a new feature, a significant change, or when requirements are unclear.
   Also trigger when the user asks to "define acceptance criteria", "capture requirements",
-  or "interview me about this feature".
-allowed-tools: [Read, Write, Glob, Grep]
+  or "interview me about this feature". Use when no PRD or spec exists yet and you need
+  to write one from scratch. If a PRD already exists, use /subrat:plan-execution instead.
+allowed-tools: [Read, Write, Glob, Grep, AskUserQuestion]
+argument-hint: "[feature-name or description]"
 ---
 
 # plan-spec: Interview → Spec → Fresh Session
@@ -61,3 +63,9 @@ Figma: [node URL if available]
 
 4. **Tell the user** to start a **fresh Claude session** to implement:
    > "Spec written to `.claude/specs/[feature-name].md`. Start a new session and say: implement the spec at `.claude/specs/[feature-name].md`"
+
+## Rules
+
+- Never start implementation — this skill produces the spec only. Tell the user to open a fresh session to implement.
+- Never write the spec file until the user has reviewed the draft in the conversation.
+- Never fabricate requirements — only document what the user stated or confirmed.

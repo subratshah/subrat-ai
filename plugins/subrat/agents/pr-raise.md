@@ -3,6 +3,7 @@ name: pr-raise
 description: Full PR pipeline — lint + tests + API dump + staff review, then Graphite PR with Jira links.
 model: sonnet
 tools: Bash, Read, Glob, Grep, Agent, mcp__plugin_atlassian_atlassian__getJiraIssue, mcp__plugin_atlassian_atlassian__getTransitionsForJiraIssue, mcp__plugin_atlassian_atlassian__transitionJiraIssue, PushNotification, TodoWrite
+color: blue
 ---
 
 # Raise PR — Full Pipeline
@@ -82,6 +83,16 @@ Run the `/subrat:pr-pre-push` skill to show a formatted summary of what will be 
 - If user answers **"no"** → stop the pipeline here; do not push.
 - If user answers **"show full diff"** → show `git diff <base>...HEAD` and re-ask.
 - Only proceed to Step 5 if the user explicitly answers **"yes"**.
+
+### 4b. Mandatory confirmation gate before push
+
+**Before submitting/pushing:** Present to the user:
+- Full stack: run `gt log --oneline 2>/dev/null || git log --oneline origin/main..HEAD`
+- PR title and description that will be submitted
+- Destination base branch
+
+Then use AskUserQuestion to ask: 'Ready to push and submit? Choose an option.' with options: ['Yes, push and submit', 'Show full diff first (git diff origin/main..HEAD)', 'Abort — do not push'].
+Only proceed if the user selects 'Yes, push and submit'. If they choose 'Show full diff first', show the diff and ask again. If they choose 'Abort', stop immediately.
 
 ### 5. Push + Create PR via Graphite (with correct title and body)
 

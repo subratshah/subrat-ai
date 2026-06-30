@@ -2,7 +2,8 @@
 name: pr-comments-fix
 description: "Fetch and fix all unresolved PR review comments locally. Reads each comment, applies the fix, verifies compilation, and commits. Supports stacked PRs via Graphite. Confirms with user before committing."
 model: sonnet
-tools: Bash, Read, Glob, Grep, Edit, Write, TodoWrite, EnterWorktree, ExitWorktree
+tools: Bash, Read, Glob, Grep, Edit, TodoWrite, EnterWorktree, ExitWorktree
+color: yellow
 ---
 
 # Address PR Comments
@@ -80,6 +81,14 @@ Fetch all review comments from the given PR and address them locally in the code
    - **If stacked** → Skip 9a/9b. Follow the **Stacked PR Workflow** below.
    - **If not stacked** → Run **9a** and **9b** in parallel after user approval:
 
+   **Before submitting/pushing:** Present to the user:
+   - Full stack: run `gt log --oneline 2>/dev/null || git log --oneline origin/main..HEAD`
+   - PR title and description that will be submitted
+   - Destination base branch
+
+   Then use AskUserQuestion to ask: 'Ready to push and submit? Choose an option.' with options: ['Yes, push and submit', 'Show full diff first (git diff origin/main..HEAD)', 'Abort — do not push'].
+   Only proceed if the user selects 'Yes, push and submit'. If they choose 'Show full diff first', show the diff and ask again. If they choose 'Abort', stop immediately.
+
    **a) Push** the branch:
    ```bash
    git push --force-with-lease
@@ -113,6 +122,14 @@ Triggered when step 1a detected a Graphite stack. **Ask the user** if they want 
    ```
 
 4. **Push the entire stack and resolve threads** — Run in parallel after user approval:
+
+   **Before submitting/pushing:** Present to the user:
+   - Full stack: run `gt log --oneline 2>/dev/null || git log --oneline origin/main..HEAD`
+   - PR title and description that will be submitted
+   - Destination base branch
+
+   Then use AskUserQuestion to ask: 'Ready to push and submit? Choose an option.' with options: ['Yes, push and submit', 'Show full diff first (git diff origin/main..HEAD)', 'Abort — do not push'].
+   Only proceed if the user selects 'Yes, push and submit'. If they choose 'Show full diff first', show the diff and ask again. If they choose 'Abort', stop immediately.
 
    **a) Push** all branches in one go:
    ```bash

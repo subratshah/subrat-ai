@@ -7,7 +7,7 @@ description: >
   PR description", "add Jira AC to my PR", "my PR description is blank", "fill in the PR
   description", "link this PR to the Jira ticket", or "PR desc needs updating". Does NOT
   create a new PR — use /subrat:pr-raise for that.
-allowed-tools: [Bash, Read, AskUserQuestion]
+allowed-tools: [Bash, Read, AskUserQuestion, mcp__plugin_atlassian_atlassian__getJiraIssue]
 argument-hint: "[PROJ-123] [pr-number]"
 ---
 
@@ -44,7 +44,7 @@ If either is still missing after detection, ask the user: "I need both a Jira ti
 
 ### 2. Detect repo + project key
 
-Run `git remote get-url origin` to extract org/repo for PR links. Read `jira_project_key` and `jira_cloud_id` from `references/project-config.md` (or `.claude/project-config.md`). If `jira_project_key` is missing, ask "What is your Jira project key?" and save it to config before continuing. Fall back to `your-org.atlassian.net` if `jira_cloud_id` is not set.
+Run `git remote get-url origin` to extract org/repo for PR links. Read `jira_project_key` and `jira_cloud_id` from `.claude/project-config.md`. If `jira_project_key` is missing, ask "What is your Jira project key?" and save it to config before continuing. Fall back to `your-org.atlassian.net` if `jira_cloud_id` is not set.
 
 ### 3. Fetch data in parallel
 
@@ -135,12 +135,16 @@ gh pr view <pr-number> --json body --jq '.body' | head -10
 
 Print: `✓ PR #<number> description updated from <TICKET>`
 
+## Rules
+
+- Never push or update a PR description without showing the user the before/after diff first.
+
 ## Important
 
 - Never update the PR without explicit user approval
 - Preserve any existing content in the PR description not covered by the Jira story (testing notes, screenshots)
 - If the PR already has a detailed description, present it alongside the Jira content and let the user decide what to keep
-- `jira_cloud_id` comes from `references/project-config.md`; falls back to `your-org.atlassian.net`
+- `jira_cloud_id` comes from `.claude/project-config.md`; falls back to `your-org.atlassian.net`
 - AC field is `customfield_12533`; story points is `customfield_10333`
 
 Input: $ARGUMENTS

@@ -5,6 +5,8 @@ description: >
   be used when the user says "restore my claude setup", "recover my commands", "my skills
   are missing", "symlinks are broken", "restore from backup", or after a bad migration,
   symlink breakage, or accidental deletion of .claude/ files.
+allowed-tools: [Bash, Read, AskUserQuestion]
+argument-hint: "[--list]"
 ---
 
 # Restore Claude Backup
@@ -78,3 +80,9 @@ Report the file counts to confirm the restore succeeded.
 - Archives were created with `tar -czf ... -C ~/.claude <dir>/` so they extract back into `~/.claude/<dir>/` correctly
 - After restoring, `~/.claude/commands` etc. will be **real directories**, not symlinks — if you want to re-symlink to a plugin repo, do that separately
 - To re-symlink after restore: `rm -rf ~/.claude/commands && ln -s <plugin-repo>/commands ~/.claude/commands`
+
+## Rules
+
+- Never restore files without first showing the user exactly which files will be overwritten.
+- Never delete the backup archive after restoring.
+- If the target path already has content, ask for confirmation before overwriting.

@@ -1,7 +1,7 @@
 ---
 description: Fetch all unresolved review comments on a PR and fix them locally — one commit, with verification. Supports stacked PRs via Graphite.
 argument-hint: "[pr-number|url]"
-allowed-tools: [Bash, Read, Glob, Grep, Edit, Agent]
+allowed-tools: [Bash, Read, Glob, Grep, Edit, Agent, Write, TodoWrite, EnterWorktree, ExitWorktree]
 ---
 
 - Current branch: !`git branch --show-current`

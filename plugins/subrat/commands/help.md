@@ -39,7 +39,7 @@ description: List all available /subrat:* commands grouped by domain.
 
 | Command | Purpose |
 |---------|---------|
-| `/subrat:test-improve [file\|module]` | Write missing unit tests for changed code and verify they pass |
+| `/subrat:test-improve [file\|module]` | Audit test gaps then — with your approval — write the missing tests (built-in gap report before any writes) |
 
 ## Utilities
 

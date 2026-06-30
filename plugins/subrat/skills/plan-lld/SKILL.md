@@ -5,10 +5,14 @@ description: >
   maps them to existing code, identifies gaps, and produces an actionable LLD with file
   paths, class signatures, and effort estimates. Use before writing any code when a Jira
   ticket or requirements doc exists but no implementation plan does. Trigger on "create an
-  LLD", "design the implementation", "what files do I need to change", "map requirements
-  to code", "implementation plan for [ticket]", "before I start coding", "how should I
-  implement [feature]", or when given a Jira ticket key to implement.
-allowed-tools: [Bash, Glob, Grep, Read, WebFetch, WebSearch, Skill, Agent]
+  LLD", "do an LLD", "design the implementation", "what files do I need to change", "map
+  requirements to code", "implementation plan for [ticket]", "before I start coding", "how
+  should I implement [feature]", "gap analysis", "requirements traceability", "what needs
+  to change for [ticket]", or when given a Jira ticket key to implement.
+  Distinct from plan-spec (which creates requirements from scratch via interview) — plan-lld
+  reads existing requirements and designs the implementation. If no requirements exist yet,
+  use /subrat:plan-spec first.
+allowed-tools: [Bash, Glob, Grep, Read, WebFetch, WebSearch, Agent, mcp__plugin_atlassian_atlassian__getJiraIssue, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql]
 argument-hint: "[requirements-file|jira-ticket|--spec]"
 ---
 
@@ -80,7 +84,9 @@ For each gap identified, produce a precise change list:
 ```
 
 ### Phase 4: Low-Level Design (LLD)
-Produce a comprehensive LLD document with these sections:
+Produce a comprehensive LLD document and write it to `.claude/agent-memory/lld/<feature-name>.md` (create the directory if it does not exist). The feature name is derived from the ticket summary or spec title — use lowercase-hyphenated form (e.g. `payment-card-redesign.md`). This is the canonical output location for all LLD files.
+
+The document structure:
 
 ```markdown
 # Low-Level Design: [Feature/Change Name]

@@ -7,7 +7,9 @@ description: >
   plan the work", "create execution context from these docs", "set up project context", or
   shares Confluence/Figma links before starting implementation. Also trigger when
   execution-plan.md is missing and the user is about to start coding from requirements.
-allowed-tools: [Bash, Read, Write, mcp__plugin_atlassian_atlassian__getConfluencePage, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_design_context]
+  Use when a PRD or spec already exists and you need to turn it into an execution plan.
+  If no spec exists yet, use /subrat:plan-spec first.
+allowed-tools: [Bash, Read, Write, AskUserQuestion, mcp__plugin_atlassian_atlassian__getConfluencePage, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_design_context]
 argument-hint: "[prd-url] [hld-url] [figma-url]"
 ---
 

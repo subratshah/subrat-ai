@@ -31,4 +31,4 @@ Map each changed path to its Gradle module using the map from (a).
 - `hasLibraryModules` — any changed module is a library
 
 **Gradle working directory:** run `./gradlew` from the path in `android_gradle_path`
-(project-config), defaulting to the repo root if unset. See `references/project-config.md`.
+(project-config), defaulting to the repo root if unset. See `.claude/project-config.md`.

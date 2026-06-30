@@ -2,7 +2,8 @@
 name: ci-fix
 description: "Diagnose and fix CI failures on a GitHub PR locally. Handles compilation errors, ktlint violations, Android lint failures, unit test failures, and API dump mismatches. Use when CI is red or checks are failing."
 model: sonnet
-tools: Bash, Read, Glob, Grep, Edit, TodoWrite, EnterWorktree, ExitWorktree, PushNotification
+tools: Bash, Read, Glob, Grep, Edit, TodoWrite, EnterWorktree, ExitWorktree, PushNotification, mcp__harness__harness_diagnose
+color: red
 ---
 
 # PR CI Fix
@@ -191,6 +192,16 @@ PushNotification(
 ```
 
 Replace `<type>` with the actual root cause category (e.g. `ktlint violations`, `compilation error`, `test failure`, `API dump mismatch`).
+
+## Step 4.7: Mandatory confirmation gate before push
+
+**Before submitting/pushing:** Present to the user:
+- Full stack: run `gt log --oneline 2>/dev/null || git log --oneline origin/main..HEAD`
+- PR title and description that will be submitted
+- Destination base branch
+
+Then use AskUserQuestion to ask: 'Ready to push and submit? Choose an option.' with options: ['Yes, push and submit', 'Show full diff first (git diff origin/main..HEAD)', 'Abort — do not push'].
+Only proceed if the user selects 'Yes, push and submit'. If they choose 'Show full diff first', show the diff and ask again. If they choose 'Abort', stop immediately.
 
 ## Step 5: Report to User
 
