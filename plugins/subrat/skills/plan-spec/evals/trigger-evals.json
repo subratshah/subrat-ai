@@ -1,0 +1,22 @@
+[
+  {"query": "let's spec out the notification permission prompt before we write any code", "should_trigger": true},
+  {"query": "I need to write a spec for the new transaction history pagination — no PRD exists yet", "should_trigger": true},
+  {"query": "help me think through the requirements for adding Apple Pay to the checkout flow", "should_trigger": true},
+  {"query": "define acceptance criteria for the biometric re-auth feature on payment confirmation", "should_trigger": true},
+  {"query": "capture requirements for the new split-bill flow, haven't started coding yet", "should_trigger": true},
+  {"query": "what are the reqs for feed ranking changes? need to plan this out before touching anything", "should_trigger": true},
+  {"query": "interview me about the deep link routing refactor — I have half-baked ideas and need a full spec", "should_trigger": true},
+  {"query": "spec out the kyc onboarding redesign — KAMIKAZE-712 has some context but no spec yet", "should_trigger": true},
+  {"query": "we need to plan the offline mode feature, no ticket yet, just let's write a spec from scratch", "should_trigger": true},
+  {"query": "i wanna think thru what we shld build for the referral banner — halp me get reqs down b4 impl", "should_trigger": true},
+  {"query": "implement the spec at .claude/specs/biometric-reauth.md", "should_trigger": false},
+  {"query": "what did I work on this sprint? pull from Jira and give me a summary", "should_trigger": false},
+  {"query": "the PRD for the feed redesign is in Confluence — can you execute the implementation plan?", "should_trigger": false},
+  {"query": "write unit tests for PaymentConfirmationViewModel", "should_trigger": false},
+  {"query": "review the PR for the deep link routing changes — give me feedback on the diff", "should_trigger": false},
+  {"query": "create a Jira story for the split-bill feature with acceptance criteria and business justification", "should_trigger": false},
+  {"query": "check if KAMIKAZE-512 has all its AC fields filled in before I start coding", "should_trigger": false},
+  {"query": "fix the failing CI lint checks on my branch", "should_trigger": false},
+  {"query": "plan out the execution of the spec I already wrote for the notification redesign", "should_trigger": false},
+  {"query": "generate my standup — what did I work on yesterday and what am I doing today", "should_trigger": false}
+]

@@ -1,0 +1,22 @@
+[
+  {"query": "set up this project for the subrat plugin", "should_trigger": true},
+  {"query": "initialize the project config so my standup and PR commands work", "should_trigger": true},
+  {"query": "run setup for me — I'm new to this repo and the config is missing", "should_trigger": true},
+  {"query": "/subrat:setup --reset", "should_trigger": true},
+  {"query": "hey the daily-standup command keeps failing with 'project-config.md not found', can you configure it", "should_trigger": true},
+  {"query": "onboard me to this plugin, I need to set my jira key and slack channel", "should_trigger": true},
+  {"query": "what config does subrat need for this repo?", "should_trigger": true},
+  {"query": "reconfigure my github reviewer and branch prefix", "should_trigger": true},
+  {"query": "setup my jira config for the feeds android project", "should_trigger": true},
+  {"query": "I switched repos, can u redo the setup so my gradle path and figma key are right", "should_trigger": true},
+  {"query": "create a new Jira ticket for the standup feature", "should_trigger": false},
+  {"query": "run my daily standup and post it to the channel", "should_trigger": false},
+  {"query": "what's in .claude/project-config.md right now?", "should_trigger": false},
+  {"query": "raise a PR for the current branch with my usual reviewer", "should_trigger": false},
+  {"query": "set up a new GitHub Actions workflow for lint and tests", "should_trigger": false},
+  {"query": "configure my git user name and email for this machine", "should_trigger": false},
+  {"query": "initialize a new Android project with Gradle", "should_trigger": false},
+  {"query": "reset my branch to origin/main", "should_trigger": false},
+  {"query": "what subrat commands are available?", "should_trigger": false},
+  {"query": "update my Jira cloud ID in the config file directly", "should_trigger": false}
+]

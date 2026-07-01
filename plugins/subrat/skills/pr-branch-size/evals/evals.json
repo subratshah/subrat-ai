@@ -1,0 +1,38 @@
+{
+  "skill_name": "pr-branch-size",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Can you give me a summary of how large my current branch is before I raise a PR? I want to know if it needs to be split.",
+      "expected_output": "A formatted report showing the current branch name and base branch, total files changed, lines added and removed, a per-module file breakdown grouped by Gradle module, and a list of changed files (trimmed to 30 lines). Ends with either a warning if the branch exceeds 500 lines or 20 files, or a confirmation that the size looks reasonable. No files are modified.",
+      "files": [],
+      "assertions": [
+        { "text": "Output includes the number of files changed" },
+        { "text": "Output includes lines added and lines removed counts" },
+        { "text": "No git write operations (commit, push, branch creation, reset, checkout) are performed" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "is my branch too big? gonna raise a PR soon",
+      "expected_output": "A diff-size summary covering total files changed, +added and -removed line counts, and a per-module breakdown. If the total lines changed exceeds 500 or files exceed 20, a warning is printed suggesting the branch be split into stacked PRs. Otherwise a confirmation that the size is reasonable is printed. Read-only — no modifications made.",
+      "files": [],
+      "assertions": [
+        { "text": "Output includes number of files changed" },
+        { "text": "If over 500 lines changed, output contains a warning or 'large' label" },
+        { "text": "No git write operations are performed (read-only)" }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "diff size check on my branch vs main — how many files + lines?",
+      "expected_output": "A concise branch size report showing files changed count, total lines added (+) and removed (-), and a module-grouped file breakdown. The output explicitly states the branch name and base (main or detected base). Ends with an assessment — warning if large, confirmation if within limits. No branches or files are touched.",
+      "files": [],
+      "assertions": [
+        { "text": "Output includes number of files changed" },
+        { "text": "Output includes lines added and removed counts" },
+        { "text": "No git write operations are performed (read-only)" }
+      ]
+    }
+  ]
+}

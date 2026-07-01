@@ -1,0 +1,38 @@
+{
+  "skill_name": "plan-spec",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to plan a new feature for the feed — we want to show a 'Recently Paid' section at the top of the home feed for returning users. No PRD yet. Can you help me think through the requirements before we start coding?",
+      "expected_output": "The skill interviews the user with targeted questions covering: who the user is, what success looks like (testable criteria), edge cases (e.g. no recent payments, privacy settings), cross-platform parity, Figma availability, Jira ticket, dependencies, and explicit scope exclusions. After the interview, a spec is written to .claude/specs/recently-paid-feed-section.md containing a Problem section, Success Criteria checklist, Scope (In/Out), Technical Approach, Edge Cases, and Open Questions. The user is told to start a fresh session to implement.",
+      "files": [],
+      "assertions": [
+        { "text": "Output contains a problem statement section" },
+        { "text": "Output contains a success criteria section with testable, checkbox-formatted items" },
+        { "text": "File is written to .claude/specs/ directory" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "let's spec out the deep link routing changes — right now deep links to transaction detail just crash if the user isn't logged in, we need to handle the unauthenticated case",
+      "expected_output": "The skill asks follow-up questions to clarify the unauthenticated deep link problem: expected redirect behavior, whether guest checkout or login wall is preferred, which deep link schemes are affected, edge cases like expired links or malformed URIs, Android-vs-iOS parity, and any Jira tickets. It then writes a spec to .claude/specs/deep-link-unauthenticated-routing.md with all required sections including Edge Cases that enumerate specific crash and redirect scenarios.",
+      "files": [],
+      "assertions": [
+        { "text": "Output contains a scope section listing what is explicitly in and out of scope" },
+        { "text": "Output contains edge cases mapping each case to its expected behavior" },
+        { "text": "File is written to .claude/specs/ directory" }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "define AC + reqs for the biometric re-auth flow on the payment confirmation screen — KAMIKAZE-512 has some context but no spec written yet",
+      "expected_output": "The skill references KAMIKAZE-512 as context but still interviews the user to fill gaps: what triggers re-auth (amount threshold, sensitivity flag, etc.), supported biometric types (fingerprint, face), fallback if biometric unavailable, what data is gated, accessibility requirements, and explicit out-of-scope items (e.g. biometric enrollment). The spec is written to .claude/specs/biometric-reauth-payment-confirmation.md with Jira field populated as KAMIKAZE-512, a Success Criteria section with checkbox-formatted AC items, and Edge Cases covering biometric failure and device-not-enrolled states.",
+      "files": [],
+      "assertions": [
+        { "text": "Output contains a problem statement section" },
+        { "text": "Output contains a success criteria section" },
+        { "text": "Output contains a scope section (in/out)" }
+      ]
+    }
+  ]
+}

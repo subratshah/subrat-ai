@@ -1,15 +1,6 @@
 ---
 name: plan-handoff
-description: >
-  Generate and save a typed handoff block — captures session approach, decisions, and next
-  steps so the next agent or session picks up with full context and zero lost-in-translation.
-  Use when finishing a session, before /compact, or to pass structured context to a sub-agent.
-  Triggers: "save my context", "save session", "wrapping up", "end of session", "I'm done for now",
-  "before I compact", "save progress", "hand off to next agent", "pass context", "create a handoff",
-  "summarize what we did", "what did we do this session", "capture session context",
-  "what was I working on", "catch me up", "what did the last session do",
-  "show previous handoff", "what's the handoff from yesterday".
-  At session start, if .claude/handoff.md exists, read it automatically for prior context.
+description: Generate and save a typed handoff block — captures session approach, decisions, and next steps so the next agent or session picks up with full context and zero lost-in-translation. Use when finishing a session, before /compact, or to pass structured context to a sub-agent. Triggers: "save my context", "save session", "wrapping up", "end of session", "I'm done for now", "before I compact", "save progress", "hand off to next agent", "pass context", "create a handoff", "summarize what we did", "what did we do this session", "capture session context", "what was I working on", "catch me up", "what did the last session do", "show previous handoff", "what's the handoff from yesterday". At session start, if .claude/handoff.md exists, read it automatically for prior context.
 allowed-tools: [Bash, Read, Write, Glob]
 ---
 

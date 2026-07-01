@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Please perform a parity check on my payment card feature — I want to verify Android matches iOS and Figma before we ship.",
+    "should_trigger": true
+  },
+  {
+    "query": "hey does my emoji screen match ios? I think we're missing a couple things from the figma",
+    "should_trigger": true
+  },
+  {
+    "query": "cross-check my implementation against ios and figma, I'm on the profile-redesign branch",
+    "should_trigger": true
+  },
+  {
+    "query": "check parity for the new transaction history screen",
+    "should_trigger": true
+  },
+  {
+    "query": "run --recheck on the payment-card parity, I fixed the open gaps last sprint",
+    "should_trigger": true
+  },
+  {
+    "query": "are there any gaps between my android and ios implementations for the loyalty rewards flow",
+    "should_trigger": true
+  },
+  {
+    "query": "verify parity — branch is feature/send-money, want to make sure nothing's missing vs iOS",
+    "should_trigger": true
+  },
+  {
+    "query": "whats diff btw android n ios for qr code scanner, think spacing is off from figma too",
+    "should_trigger": true
+  },
+  {
+    "query": "is android parity complete for the card management epic? PM is asking before code freeze",
+    "should_trigger": true
+  },
+  {
+    "query": "compare android to ios for the notification settings screen, I need a gap table with severities",
+    "should_trigger": true
+  },
+  {
+    "query": "write me a low-level design for the new payment card feature",
+    "should_trigger": false
+  },
+  {
+    "query": "what's different between the delivery branch and my feature branch for payment card?",
+    "should_trigger": false
+  },
+  {
+    "query": "check if my unit tests cover all the edge cases in PaymentCardViewModel",
+    "should_trigger": false
+  },
+  {
+    "query": "do a code review of my PR and check for any issues",
+    "should_trigger": false
+  },
+  {
+    "query": "pull up the Figma design for the emoji reactions screen so I can see the spacing values",
+    "should_trigger": false
+  },
+  {
+    "query": "create a Jira ticket to track the parity gaps we found in the last sprint",
+    "should_trigger": false
+  },
+  {
+    "query": "my standup — what did I work on yesterday, any blockers?",
+    "should_trigger": false
+  },
+  {
+    "query": "compare my git diff against origin/main for the profile-redesign branch",
+    "should_trigger": false
+  },
+  {
+    "query": "run ktlint and make sure my code compiles before I push",
+    "should_trigger": false
+  },
+  {
+    "query": "search Confluence for the acceptance criteria on the loyalty rewards feature",
+    "should_trigger": false
+  }
+]

@@ -1,13 +1,6 @@
 ---
 name: setup
-description: >
-  Initialize .claude/project-config.md for the plugin suite. This skill should be used
-  when the user says "set up this project", "configure plugins", "initialize project
-  config", "run setup", "onboard me to this plugin", "what config does subrat need",
-  "set up my Jira config", "configure my GitHub reviewer", "set up Slack standup", or
-  when any skill reports that project-config.md is missing or a required field is unset.
-  Also trigger on "reset config", "reconfigure", or when the user passes --reset. Walks
-  through all config fields one by one with context on where each is used.
+description: Initialize .claude/project-config.md for the plugin suite. This skill should be used when the user says "set up this project", "configure plugins", "initialize project config", "run setup", "onboard me to this plugin", "what config does subrat need", "set up my Jira config", "configure my GitHub reviewer", "set up Slack standup", or when any skill reports that project-config.md is missing or a required field is unset. Also trigger on "reset config", "reconfigure", or when the user passes --reset. Walks through all config fields one by one with context on where each is used.
 argument-hint: "[--reset]"
 allowed-tools: [Bash, Write, Read, AskUserQuestion]
 ---

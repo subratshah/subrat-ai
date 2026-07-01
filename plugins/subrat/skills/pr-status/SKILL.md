@@ -1,11 +1,6 @@
 ---
 name: pr-status
-description: >
-  Show full Graphite stack health — branch shape, PR status, CI pass/fail, review state,
-  and merge conflicts for every branch in the stack. Use when the user asks "how's my PR",
-  "what's my stack status", "is CI passing", "any review comments on my PR", "are my PRs
-  merged", "check my stack", "status of my PRs", "what branches do I have open", or
-  "is anything blocking my merge". Read-only — never modifies anything.
+description: Show full Graphite stack health — branch shape, PR status, CI pass/fail, review state, and merge conflicts for every branch in the stack. Use when the user asks "how's my PR", "what's my stack status", "is CI passing", "any review comments on my PR", "are my PRs merged", "check my stack", "status of my PRs", "what branches do I have open", or "is anything blocking my merge". Read-only — never modifies anything.
 allowed-tools: [Bash]
 argument-hint: "[branch]"
 ---

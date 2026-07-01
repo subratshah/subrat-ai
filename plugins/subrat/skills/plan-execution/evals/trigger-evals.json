@@ -1,0 +1,22 @@
+[
+  {"query": "I have a Confluence PRD and HLD for the feed redesign, can you parse them and generate an execution plan before I start coding?", "should_trigger": true},
+  {"query": "read this prd and set up my project context: https://your-org.atlassian.net/wiki/spaces/VEGA/pages/123456789/My-Feature-PRD", "should_trigger": true},
+  {"query": "create execution context from these docs so future sessions don't need to re-read the PRD: https://your-org.atlassian.net/wiki/x/AbCd https://figma.com/design/XYZ/App?node-id=1-2", "should_trigger": true},
+  {"query": "exec plan from hld + figma, skip prd — hld: https://your-org.atlassian.net/wiki/spaces/KAMIKAZE/pages/555/Feed-HLD figma: https://figma.com/design/ABC/Feed?node-id=10-20", "should_trigger": true},
+  {"query": "parse the PRD and plan the work, here's the link: https://your-org.atlassian.net/wiki/x/XyZw", "should_trigger": true},
+  {"query": "i'm about to start implementing the redesign feature but execution-plan.md is missing, can you generate it from this HLD?", "should_trigger": true},
+  {"query": "set up proj context from this figma before i start — https://figma.com/design/AAABBB/Checkout-Redesign?node-id=5-6", "should_trigger": true},
+  {"query": "generate execution plan from confluence PRD https://your-org.atlassian.net/wiki/spaces/FEED/pages/111222333/Transaction-History-PRD and HLD https://your-org.atlassian.net/wiki/spaces/FEED/pages/444555666/Transaction-History-HLD", "should_trigger": true},
+  {"query": "turn this spec into an execution plan so i can hand it off to the team — https://your-org.atlassian.net/wiki/x/PqRs", "should_trigger": true},
+  {"query": "plan the work from requirements, PRD is at https://your-org.atlassian.net/wiki/spaces/VEGA/pages/999000111/Balance-Sheet-PRD", "should_trigger": true},
+  {"query": "can you write a plan for the new balance sheet feature from scratch? we don't have a PRD yet", "should_trigger": false},
+  {"query": "update my execution-plan.md to mark Phase 1 components as done", "should_trigger": false},
+  {"query": "run the implementation plan and start coding Phase 1", "should_trigger": false},
+  {"query": "what tasks are in my execution plan?", "should_trigger": false},
+  {"query": "draft a new spec for the redesign feature, we're still in discovery", "should_trigger": false},
+  {"query": "review my execution-plan.md and flag any gaps", "should_trigger": false},
+  {"query": "create a Jira epic from this PRD: https://your-org.atlassian.net/wiki/spaces/VEGA/pages/111/PRD", "should_trigger": false},
+  {"query": "i need a daily standup based on what i've been working on this week", "should_trigger": false},
+  {"query": "read this confluence page and summarize it for me: https://your-org.atlassian.net/wiki/x/AbCd", "should_trigger": false},
+  {"query": "rebase my PR stack onto trunk before i push the execution plan branch", "should_trigger": false}
+]

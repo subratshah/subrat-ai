@@ -1,0 +1,38 @@
+{
+  "skill_name": "plan-handoff",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm wrapping up for the day. Please generate a structured handoff document capturing what we accomplished, the decisions made, and what needs to happen next in this session on the card redesign.",
+      "expected_output": "The skill runs all git commands in parallel, reads any existing .claude/handoff.md, reads task files under .claude/tasks/, then writes a new .claude/handoff.md with the compact handoff block containing Focus, Approach, Files, Done, WIP, Blocker, Decisions, Next, and Carry fields. The previous handoff is archived to .claude/handoffs/ with a timestamped filename. A confirmation summary is printed showing the archive path, branch, session focus, and first next step.",
+      "files": [],
+      "assertions": [
+        { "text": "Output confirms file written at .claude/handoff.md" },
+        { "text": "Output references archiving to .claude/handoffs/ with a timestamp" },
+        { "text": "Output contains a Next section with at least one actionable step" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "save my context before I compact, we were working on the payment tokenization flow and got through the repo layer but haven't touched the viewmodel yet",
+      "expected_output": "The skill gathers git state, reads any existing handoff, reads task files, then writes .claude/handoff.md. The WIP field reflects the payment tokenization flow stopped at the repo layer. The Next field lists the ViewModel as the first actionable step. The previous handoff (if any) is archived to .claude/handoffs/. A confirmation block is printed.",
+      "files": [],
+      "assertions": [
+        { "text": "Output confirms file written at .claude/handoff.md" },
+        { "text": "Output references archiving to .claude/handoffs/ directory" },
+        { "text": "Output contains a Next section with at least one actionable step" }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "handoff pls — done w/ ktlint fixes, PR up for review, still need to add the FF gate for the new checkout screen, blocked on design approval for the empty state",
+      "expected_output": "The skill runs git commands, archives any prior handoff to .claude/handoffs/, then writes .claude/handoff.md. Done field captures ktlint fixes and PR raised. WIP captures the feature flag gate for the checkout screen. Blocker field captures design approval dependency. Next field lists the FF gate implementation as the first actionable step. Confirmation is printed with branch, session focus, and first next step.",
+      "files": [],
+      "assertions": [
+        { "text": "Output confirms file written at .claude/handoff.md" },
+        { "text": "Output references archiving to .claude/handoffs/ directory" },
+        { "text": "Output contains a Next section with at least one actionable step" }
+      ]
+    }
+  ]
+}

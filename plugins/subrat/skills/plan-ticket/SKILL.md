@@ -1,13 +1,6 @@
 ---
 name: plan-ticket
-description: >
-  Break a parent Jira ticket into sized child stories and create them in Jira. This skill
-  should be used when the user says "break down this ticket", "split PROJ-123 into stories",
-  "plan this ticket", "create child stories for this epic", "decompose this Jira", "size and
-  split this ticket", or provides a Jira ticket key/URL and asks for a breakdown. Fetches the
-  ticket and any linked Confluence pages, runs a codebase gap analysis, designs a ~500-700
-  line story split, shows a preview table, then creates all child stories with AC and story
-  points set to Defined — after explicit user approval.
+description: Break a parent Jira ticket into sized child stories and create them in Jira. This skill should be used when the user says "break down this ticket", "split PROJ-123 into stories", "plan this ticket", "create child stories for this epic", "decompose this Jira", "size and split this ticket", or provides a Jira ticket key/URL and asks for a breakdown. Fetches the ticket and any linked Confluence pages, runs a codebase gap analysis, designs a ~500-700 line story split, shows a preview table, then creates all child stories with AC and story points set to Defined — after explicit user approval.
 allowed-tools: [Read, Bash, Glob, Grep, Agent, mcp__plugin_atlassian_atlassian__atlassianUserInfo, mcp__plugin_atlassian_atlassian__getJiraIssue, mcp__plugin_atlassian_atlassian__getConfluencePage, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql, mcp__plugin_atlassian_atlassian__createJiraIssue, mcp__plugin_atlassian_atlassian__editJiraIssue, mcp__plugin_atlassian_atlassian__transitionJiraIssue]
 argument-hint: "<jira-ticket-key-or-url>"
 ---

@@ -1,0 +1,22 @@
+[
+  {"query": "restore my claude setup from backup", "should_trigger": true},
+  {"query": "my commands are missing after the plugin migration, can you recover them from a backup?", "should_trigger": true},
+  {"query": "symlinks are broken and my agents are gone, restore from backup please", "should_trigger": true},
+  {"query": "recover my skills from the latest backup archive", "should_trigger": true},
+  {"query": "I accidentally deleted ~/.claude/commands, need to restore it", "should_trigger": true},
+  {"query": "restore agents from the 2025-06-25 backup", "should_trigger": true},
+  {"query": "bad migration wiped my .claude folder, please restore from backup", "should_trigger": true},
+  {"query": "my claude skills are all gone — restore from backup asap", "should_trigger": true},
+  {"query": "restore-backup pls, symlinks got nuked during repo setup", "should_trigger": true},
+  {"query": "something went wrong with the plugin setup and all my cmds/agents are missing, restore from backup", "should_trigger": true},
+  {"query": "create a new backup of my current ~/.claude setup", "should_trigger": false},
+  {"query": "list everything in my ~/.claude directory", "should_trigger": false},
+  {"query": "how do I back up my Claude commands before upgrading the plugin?", "should_trigger": false},
+  {"query": "my git repo is corrupted, help me recover the last commit", "should_trigger": false},
+  {"query": "set up the subrat plugin from scratch on my machine", "should_trigger": false},
+  {"query": "symlink ~/.claude/commands to the subrat-ai plugin repo", "should_trigger": false},
+  {"query": "show me what backups exist in ~/.claude/backup/", "should_trigger": false},
+  {"query": "restore my Android Studio settings from a Time Machine backup", "should_trigger": false},
+  {"query": "re-install the subrat plugin and reconfigure everything", "should_trigger": false},
+  {"query": "delete old backups from ~/.claude/backup/ to free up space", "should_trigger": false}
+]

@@ -1,12 +1,6 @@
 ---
 name: daily-standup
-description: >
-  Generate a daily standup (Done / Doing / Blockers) by pulling from Jira, GitHub, Slack,
-  and Confluence. Use when the user asks for their standup, daily update, morning update,
-  or pastes a standup thread link. Also trigger on "good morning", "what did I work on
-  yesterday", "what did I do today", "write up my day", "help me write my standup",
-  "dm update", "write my update", "what have I been working on", "draft my standup",
-  or sharing a standup channel URL. Trigger even if the user just says "standup" alone.
+description: Generate a daily standup (Done / Doing / Blockers) by pulling from Jira, GitHub, Slack, and Confluence. Use when the user asks for their standup, daily update, morning update, or pastes a standup thread link. Also trigger on "good morning", "what did I work on yesterday", "what did I do today", "write up my day", "help me write my standup", "dm update", "write my update", "what have I been working on", "draft my standup", or sharing a standup channel URL. Trigger even if the user just says "standup" alone.
 allowed-tools: [Bash, Read, Agent, PushNotification, CronCreate, CronDelete, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql, mcp__plugin_atlassian_atlassian__atlassianUserInfo, mcp__plugin_atlassian_atlassian__searchConfluenceUsingCql, mcp__plugin_slack_slack__slack_search_public, mcp__plugin_slack_slack__slack_read_user_profile, mcp__plugin_slack_slack__slack_read_channel, mcp__plugin_slack_slack__slack_send_message]
 argument-hint: "[--post] [--dry-run] [--schedule] [--unschedule <job-id>]"
 ---

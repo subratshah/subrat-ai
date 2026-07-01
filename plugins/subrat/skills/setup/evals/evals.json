@@ -1,0 +1,35 @@
+{
+  "skill_name": "setup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Please initialize the subrat plugin configuration for this project. I'm onboarding a new Android repo and need to set up the Jira project key, Slack standup channel, and GitHub reviewer.",
+      "expected_output": "The skill walks through each of the 9 config fields one at a time using AskUserQuestion, with context on where each field is used and a hint on how to find it. After all fields are collected, it writes .claude/project-config.md with the provided values and confirms the file was saved. The response ends with a message stating config is saved and that skipped fields will be asked when first needed.",
+      "files": [],
+      "assertions": [
+        { "text": "The file .claude/project-config.md is created in the project root" },
+        { "text": "All 8 config fields are present in the written file: jira_project_key, jira_cloud_id, slack_standup_channel_id, github_reviewer, android_gradle_path, figma_file_key, ios_path, android_path (fields skipped by user may be omitted)" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "hey can you run setup for me? starting on the android repo and none of the subrat commands are working — i think the config file is missing",
+      "expected_output": "The skill detects that .claude/project-config.md does not exist and begins prompting for each config field one at a time. Each prompt includes a plain-language explanation of what the field is used for and a hint on how to find the value. The skill accepts blank/Enter to skip any field. After all fields are answered, it writes the config file and confirms with a success message.",
+      "files": [],
+      "assertions": [
+        { "text": "The file .claude/project-config.md is created in the project root" },
+        { "text": "The skill asks each field individually using AskUserQuestion rather than collecting all values at once" }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/subrat:setup --reset",
+      "expected_output": "Because --reset is passed, the skill ignores any existing .claude/project-config.md and re-prompts for all 9 config fields from scratch using AskUserQuestion. After collecting answers, it overwrites the existing file with the new values and confirms the config was saved.",
+      "files": [],
+      "assertions": [
+        { "text": "The --reset flag causes all config fields to be re-prompted even when .claude/project-config.md already exists" },
+        { "text": "The file .claude/project-config.md is written (overwritten) with the newly collected values" }
+      ]
+    }
+  ]
+}

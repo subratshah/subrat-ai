@@ -1,0 +1,38 @@
+{
+  "skill_name": "daily-status",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Please provide a status update on the Checkout redesign initiative. I need to know what has changed since the last time we checked — specifically any Jira ticket movements, Confluence doc updates, Slack discussions, and open GitHub PRs.",
+      "expected_output": "A structured delta report covering Jira (ticket status changes, new tickets, blockers), Confluence (new or updated pages), Slack (key discussions with channel links), and GitHub (PRs opened/merged/closed). A state file is written or updated at .claude/status-updates/state.md with a prepended changelog entry and updated metadata including last_checked timestamp and incremented check_count.",
+      "files": [],
+      "assertions": [
+        { "text": "A state file is created or updated at .claude/status-updates/state.md" },
+        { "text": "Output contains a delta or 'what changed' section with per-source breakdowns (Jira, Confluence, Slack, GitHub)" },
+        { "text": "Jira data is referenced in the output" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "hey what's the latest on the feed personalization feature? check status and update the tracker",
+      "expected_output": "The skill searches Jira, Confluence, Slack, and GitHub for updates on the feed personalization feature since the last check. It presents a delta report showing what changed (new tickets, merged PRs, Slack discussions, doc updates). It then updates .claude/status-updates/state.md — merging new info into the Summary section and prepending a new changelog entry. If no state file exists, it creates one.",
+      "files": [],
+      "assertions": [
+        { "text": "A state file is created or updated at .claude/status-updates/state.md" },
+        { "text": "Slack is referenced as a data source in the output" },
+        { "text": "Output contains a delta or 'what changed' section" }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "pull latest on VEGA redesign — last checked was ~3 days ago, want to see if anything moved in jira or slack since then",
+      "expected_output": "The skill reads the existing state file for VEGA redesign, uses last_checked to scope all searches to the past 3 days, then searches Jira (Rovo search for ticket changes), Confluence (page updates), Slack (messages after last_checked date), and GitHub (PRs/issues) in parallel. It outputs a delta report for the period and writes an updated state file at .claude/status-updates/state.md with a new changelog entry timestamped to now.",
+      "files": [],
+      "assertions": [
+        { "text": "Jira data is referenced in the output" },
+        { "text": "Slack is referenced as a data source in the output" },
+        { "text": "A state file is created or updated at .claude/status-updates/state.md" }
+      ]
+    }
+  ]
+}

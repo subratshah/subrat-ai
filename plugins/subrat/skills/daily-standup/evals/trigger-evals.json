@@ -1,0 +1,22 @@
+[
+  { "query": "standup", "should_trigger": true },
+  { "query": "good morning, write up my standup for today", "should_trigger": true },
+  { "query": "what did I work on yesterday?", "should_trigger": true },
+  { "query": "dm update plz", "should_trigger": true },
+  { "query": "help me draft my daily standup, I need Done / Doing / Blockers", "should_trigger": true },
+  { "query": "gm, can you pull my standup from Jira and GitHub?", "should_trigger": true },
+  { "query": "write my morning update, sprint review is tomorrow and I need to sync the team", "should_trigger": true },
+  { "query": "what have I been working on this week? need to send an update to the team", "should_trigger": true },
+  { "query": "stndp — heads down on KAMIKAZE-812 review comments, need it quick", "should_trigger": true },
+  { "query": "generate standup --post", "should_trigger": true },
+  { "query": "what is the status of KAMIKAZE-812?", "should_trigger": false },
+  { "query": "summarize the #android-feed Slack channel from this week", "should_trigger": false },
+  { "query": "what did the team ship last sprint? give me a sprint summary", "should_trigger": false },
+  { "query": "create a Jira ticket for the feed refactor work I did yesterday", "should_trigger": false },
+  { "query": "check the status of the CI build for my current PR", "should_trigger": false },
+  { "query": "what's blocking KAMIKAZE-812? look at the comments and blockers on that ticket", "should_trigger": false },
+  { "query": "review my PR and tell me what needs fixing before I merge", "should_trigger": false },
+  { "query": "what did subrat work on this week? I need a summary of their contributions", "should_trigger": false },
+  { "query": "schedule my standup to post automatically every morning at 9am", "should_trigger": false },
+  { "query": "what is the overall status of the app redesign initiative this quarter?", "should_trigger": false }
+]

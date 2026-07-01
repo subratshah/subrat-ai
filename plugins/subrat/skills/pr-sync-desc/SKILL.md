@@ -1,12 +1,6 @@
 ---
 name: pr-sync-desc
-description: >
-  Read a Jira story and overwrite a PR description with its summary, context, and acceptance
-  criteria formatted as a checklist. Use when a PR exists but its description is empty,
-  stale, or missing Jira context — trigger on "update my PR description from Jira", "sync
-  PR description", "add Jira AC to my PR", "my PR description is blank", "fill in the PR
-  description", "link this PR to the Jira ticket", or "PR desc needs updating". Does NOT
-  create a new PR — use /subrat:pr-raise for that.
+description: Read a Jira story and overwrite a PR description with its summary, context, and acceptance criteria formatted as a checklist. Use when a PR exists but its description is empty, stale, or missing Jira context — trigger on "update my PR description from Jira", "sync PR description", "add Jira AC to my PR", "my PR description is blank", "fill in the PR description", "link this PR to the Jira ticket", or "PR desc needs updating". Does NOT create a new PR — use /subrat:pr-raise for that.
 allowed-tools: [Bash, Read, AskUserQuestion, mcp__plugin_atlassian_atlassian__getJiraIssue]
 argument-hint: "[PROJ-123] [pr-number]"
 ---

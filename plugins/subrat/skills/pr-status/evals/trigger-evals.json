@@ -1,0 +1,22 @@
+[
+  {"query": "what's the status of my PRs right now?", "should_trigger": true},
+  {"query": "is CI passing on my stack?", "should_trigger": true},
+  {"query": "check my stack — got three branches up and not sure if reviews are done", "should_trigger": true},
+  {"query": "any review comments on my PRs I need to address?", "should_trigger": true},
+  {"query": "how's my PR doing", "should_trigger": true},
+  {"query": "are my prs merged yet", "should_trigger": true},
+  {"query": "what branches do I have open rn", "should_trigger": true},
+  {"query": "status of my graphite stack before standup", "should_trigger": true},
+  {"query": "is anything blocking my merge? CI green?", "should_trigger": true},
+  {"query": "pr stat — just want a quick health check before lunch", "should_trigger": true},
+  {"query": "fix the CI failure on my PR", "should_trigger": false},
+  {"query": "rebase my stack onto main", "should_trigger": false},
+  {"query": "what review comments did John leave on PR #1124?", "should_trigger": false},
+  {"query": "raise a PR for my current branch", "should_trigger": false},
+  {"query": "squash my commits and push to the PR", "should_trigger": false},
+  {"query": "address the review comments from my last PR", "should_trigger": false},
+  {"query": "run ktlint and tests on my branch before pushing", "should_trigger": false},
+  {"query": "update the PR description with the latest changes", "should_trigger": false},
+  {"query": "what's blocking the release pipeline this week?", "should_trigger": false},
+  {"query": "merge PR #1119 into main once CI passes", "should_trigger": false}
+]

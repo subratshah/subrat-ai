@@ -1,16 +1,6 @@
 ---
 name: plan-parity
-description: >
-  Compare Android implementation against iOS, Figma, and Confluence for parity gaps.
-  Launches 5 parallel reads, builds a verified gap table, fixes one gap at a time with
-  individual commits. Pass --recheck to re-verify previously open gaps only.
-  This skill should be used when the user says "check parity", "parity check",
-  "cross-check my implementation", "compare android to ios", "does android match ios",
-  "check my UI against figma", "are there any gaps in my implementation", "verify parity",
-  "cross-check gaps", "what's different between android and ios", "is Android parity
-  complete", "check parity for [feature]", or passes --recheck to re-verify open gaps.
-  Distinct from plan-lld (which designs a new implementation from requirements) —
-  plan-parity compares an existing implementation against reference sources (iOS, Figma, Confluence).
+description: Compare Android implementation against iOS, Figma, and Confluence for parity gaps. Launches 5 parallel reads, builds a verified gap table, fixes one gap at a time with individual commits. Pass --recheck to re-verify previously open gaps only. This skill should be used when the user says "check parity", "parity check", "cross-check my implementation", "compare android to ios", "does android match ios", "check my UI against figma", "are there any gaps in my implementation", "verify parity", "cross-check gaps", "what's different between android and ios", "is Android parity complete", "check parity for [feature]", or passes --recheck to re-verify open gaps. Distinct from plan-lld (which designs a new implementation from requirements) — plan-parity compares an existing implementation against reference sources (iOS, Figma, Confluence).
 allowed-tools: [Bash, Read, Glob, Grep, Edit, Write, Agent, AskUserQuestion, mcp__plugin_atlassian_atlassian__search, mcp__plugin_figma_figma__get_design_context]
 argument-hint: "[scope|--recheck] (e.g. 'payment card', 'emoji'. Auto-detected from branch if omitted)"
 ---

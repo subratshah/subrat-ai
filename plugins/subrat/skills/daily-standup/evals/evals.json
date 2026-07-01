@@ -1,0 +1,38 @@
+{
+  "skill_name": "daily-standup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Please generate my standup for today. I need a summary of what I completed yesterday, what I'm working on now, and any blockers I have.",
+      "expected_output": "A structured standup with three clearly labeled sections — Done, Doing, and Blockers — sourced from Jira, GitHub, Slack, and Confluence activity from the past 3 days. Each Done and Doing item references at least one Jira key (e.g. KAMIKAZE-123) with a hyperlink. Blockers section is present even if it says 'None'. Total output is concise and under 700 words.",
+      "files": [],
+      "assertions": [
+        { "text": "Output contains a 'Done' section (e.g. '**Done:**' or 'Done:')" },
+        { "text": "Output contains a 'Doing' section (e.g. '**Doing:**' or 'Doing:')" },
+        { "text": "Output contains a 'Blockers' section (e.g. '**Blockers:**' or 'Blockers:')" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "standup time, write mine up real quick",
+      "expected_output": "A concise standup with Done, Doing, and Blockers sections drawn from recent Jira, GitHub, and Slack activity. At least one real Jira ticket key (e.g. KAMIKAZE-456) appears in the output, linked to the Jira board. The user is offered the option to post directly to the standup Slack channel or copy as plain text. Output stays under 700 words.",
+      "files": [],
+      "assertions": [
+        { "text": "Output contains a 'Done' section" },
+        { "text": "Output contains a 'Blockers' section" },
+        { "text": "At least one Jira key matching pattern like KAMIKAZE-\\d+ or VEGA-\\d+ appears in the output" }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "gm — KAMIKAZE sprint ends Friday, need my DM update asap. been heads down on the feed refactor + review comments on KAMIKAZE-812",
+      "expected_output": "A standup draft anchored to the user's actual Jira and GitHub activity, including KAMIKAZE-812 in the appropriate bucket (Done or Doing) based on its current status. Feed refactor work appears if found in Jira or GitHub. Blockers section is present. Output is formatted for Slack with bold section headers, bullet points, and Jira hyperlinks. Total word count is under 700.",
+      "files": [],
+      "assertions": [
+        { "text": "Output contains a 'Doing' or 'Done' section that references KAMIKAZE-812" },
+        { "text": "Output contains a 'Blockers' section" },
+        { "text": "Total output word count is under 700" }
+      ]
+    }
+  ]
+}

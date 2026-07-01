@@ -1,0 +1,40 @@
+{
+  "skill_name": "plan-lld",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a low-level design for KAMIKAZE-512. The ticket is about adding a new payment confirmation step in the checkout flow that surfaces a risk assessment badge when the user's account flags are elevated.",
+      "expected_output": "A complete LLD document written to .claude/agent-memory/lld/<feature-name>.md. The document should include: (1) a requirements parse restating FRs and NFRs from the Jira ticket, (2) a current state report showing which checkout modules are already implemented vs gapped, (3) a change list with exact Kotlin file paths and module names, (4) detailed component designs showing class/interface signatures for the risk badge and confirmation step, (5) a data flow section, (6) DI registration changes, (7) a test plan with unit test class names and key cases, and (8) an effort summary table with T-shirt sizes.",
+      "files": [],
+      "assertions": [
+        { "text": "LLD file is written to .claude/agent-memory/lld/ directory with a lowercase-hyphenated filename derived from the ticket summary" },
+        { "text": "Output contains module-level change descriptions listing at least one Gradle module name alongside affected files" },
+        { "text": "A test plan section is present with unit test class names and key test cases identified for each change" },
+        { "text": "At least one component signature or interface definition in Kotlin is included showing proposed method or property signatures" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "hey can you do an lld for the biometric auth feature? I've got a spec at .claude/specs/biometric-auth.md — want to know what files need to change and rough effort before I start coding",
+      "expected_output": "An LLD produced from reading .claude/specs/biometric-auth.md. The response should parse the spec into numbered FRs, map each FR to existing code in the codebase (with file paths), surface gaps, then produce and write a complete LLD to .claude/agent-memory/lld/biometric-auth.md. It should include module change summaries (e.g. which auth or SDK modules are touched), proposed class/interface signatures for any new components like a BiometricAuthManager or similar, a test plan, and an effort summary.",
+      "files": [],
+      "assertions": [
+        { "text": "File is written to .claude/agent-memory/lld/ directory" },
+        { "text": "Output contains module-level change descriptions identifying each affected Gradle module and the files within it" },
+        { "text": "At least one component signature or interface definition is included showing a proposed Kotlin class, interface, or data class with key method signatures" },
+        { "text": "A test plan section is present listing unit test classes and mocking strategy" }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "lld for VEGA-812 pls — it's the card art refresh. need gap analysis + what classes to create/modify before I start pr'ing",
+      "expected_output": "The skill fetches VEGA-812 from Jira, parses the card art refresh requirements into FRs, runs a codebase gap analysis identifying which existing UI/domain/data layer classes cover the requirement and which do not, then writes a full LLD to .claude/agent-memory/lld/card-art-refresh.md (or similar). The LLD should call out which modules are affected (e.g. a card-ui or design-system module), include Kotlin class or interface signatures for any new or modified components (e.g. a CardArtRepository or CardArtViewModel), and include a test plan with unit test cases. An effort summary table using T-shirt sizing must be present.",
+      "files": [],
+      "assertions": [
+        { "text": "File is written to .claude/agent-memory/lld/ directory with a filename derived from the Jira ticket summary" },
+        { "text": "Output contains module-level change descriptions specifying at least one Gradle module and listing new or modified files within it" },
+        { "text": "A test plan section is present" }
+      ]
+    }
+  ]
+}
