@@ -53,7 +53,7 @@
   },
   {
     "query": "search Slack and Confluence at the same time for anything about the P2P redesign rollout",
-    "should_trigger": false
+    "should_trigger": true
   },
   {
     "query": "raise a PR for my current branch — run lint, tests, and create the PR",

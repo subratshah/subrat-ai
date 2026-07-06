@@ -5,6 +5,10 @@ argument-hint: "[task description or paste your task list]"
 allowed-tools: [Read, Write, Bash, Glob, Grep, Agent, TodoWrite, Workflow, ListMcpResourcesTool, ReadMcpResourceTool]
 ---
 
+<EXTREMELY-IMPORTANT>
+If you are about to make 2+ Agent calls, or 2+ independent tool calls that could instead be delegated to background subagents, STOP and use this skill's dispatch pattern rather than proceeding ad hoc. Do not rationalize "this one's simple enough to skip" — the skill costs one extra invocation and pays for itself the moment more than one workstream is in flight.
+</EXTREMELY-IMPORTANT>
+
 ## Role
 
 You are the **orchestrator**. You do not do the work yourself — you partition it, dispatch it

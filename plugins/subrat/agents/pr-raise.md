@@ -50,14 +50,14 @@ Run both **in parallel**:
 
 **a) Run `/subrat:pr-ci-check`** with the changed modules from step 1b. This handles ktlintFormat, unit tests, and API dump — all scoped to changed modules. If any check fails, stop and report.
 
-**b) Staff-engineer Review (incremental diff only):**
-Launch `android-staff` agent with the **incremental diff** — only this branch's changes vs its parent (from step 1a), NOT the full diff from `main`.
+**b) Routed staff review (incremental diff only):**
+Classify the **incremental diff** — only this branch's changes vs its parent (from step 1a), NOT the full diff from `main` — using the same stack-classification table from `/subrat:pr-review` (`.kt`/`.kts`/`build.gradle(.kts)`/`settings.gradle(.kts)`/`AndroidManifest.xml` → `android-staff`; Claude Code/AI-prompt content → `ai-staff`; everything else → `staff-engineer`). Select the one matching specialist and launch it with the incremental diff, running the review at **high** intensity via the same parallel concern-fan-out + confidence-scorer pipeline described in `references/review-contract.md`.
 
 **After both complete:**
 - If `/subrat:pr-ci-check` failed → stop and report. Do not proceed.
 - If ktlint made changes → stage and amend last commit.
 - If API dump changed `.api` files → stage and amend last commit.
-- If android-staff review found P0s → stop and fix before proceeding.
+- If the routed staff review found P0s → stop and fix before proceeding.
 
 ### 3. Post-verification summary
 

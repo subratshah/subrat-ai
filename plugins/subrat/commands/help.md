@@ -58,10 +58,10 @@ description: List all available /subrat:* commands grouped by domain.
 
 | Agent | Calls |
 |-------|-------|
-| `pr-raise` | android-staff (incremental review) |
-| `pr-review` | android-staff (full P0/P1/P2 review) |
+| `pr-raise` | android-staff / ai-staff / staff-engineer (routed by detected stack, incremental review) |
+| `pr-review` | android-staff / ai-staff / staff-engineer (routed by detected stack; runs a quality gate, scores change risk, asks depth+model each run, scopes findings to changed lines, checkbox-selects findings to stage as a pending GitHub review) |
 | `pr-rebase` | per-branch worktree sub-agents (parallel) |
 | `pr-ci-fix` | pr-ci-check (verification gate) |
 | `pr-comments-fix` | pr-ci-check (verification gate) |
 
-Modifying the `android-staff` agent affects both `pr-raise` and `pr-review`.
+All three review agents (`android-staff`, `ai-staff`, `staff-engineer`) share `references/review-contract.md` for output mechanics (severity, format, confirmation gate). Both `pr-raise` and `pr-review` route across them by detected stack.

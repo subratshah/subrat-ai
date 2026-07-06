@@ -1,0 +1,22 @@
+[
+  {"query": "review this PR", "should_trigger": true},
+  {"query": "can you code review https://github.com/foo/bar/pull/41", "should_trigger": true},
+  {"query": "is my branch ready to merge, review it for issues", "should_trigger": true},
+  {"query": "look over my changes before I push", "should_trigger": true},
+  {"query": "check this PR for bugs", "should_trigger": true},
+  {"query": "give this a thorough review at high intensity", "should_trigger": true},
+  {"query": "can you review PR #482 for me", "should_trigger": true},
+  {"query": "take a look at this pull request and flag anything critical", "should_trigger": true},
+  {"query": "do a full code review of my local diff against main", "should_trigger": true},
+  {"query": "eyeball this branch for any P0s before I ship it", "should_trigger": true},
+  {"query": "raise a PR for my branch", "should_trigger": false},
+  {"query": "fix the CI failure on my PR", "should_trigger": false},
+  {"query": "rebase my stack onto main", "should_trigger": false},
+  {"query": "what did John comment on my PR", "should_trigger": false},
+  {"query": "write tests for this module", "should_trigger": false},
+  {"query": "show me the status of my PR stack", "should_trigger": false},
+  {"query": "sync my PR description with the Jira ticket", "should_trigger": false},
+  {"query": "run ktlint and lint checks before I push", "should_trigger": false},
+  {"query": "give me a pre-push summary of my commits", "should_trigger": false},
+  {"query": "how big is my PR diff, is it too large to review", "should_trigger": false}
+]

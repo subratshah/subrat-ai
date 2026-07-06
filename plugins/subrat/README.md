@@ -10,7 +10,7 @@ All commands are under the `/subrat:` namespace.
 |---------|---------|
 | `/subrat:help` | List all available commands grouped by domain |
 | `/subrat:pr-raise [base]` | Full pipeline: lint + tests + API dump + staff review, then Graphite PR with Jira links |
-| `/subrat:pr-review [pr\|question]` | Android code review (P0/P1/P2) on a PR or local diff |
+| `/subrat:pr-review [pr\|question]` | Code review on a PR or local diff — auto-detects stack, routes to the matching specialist; runs a quality gate, scores change risk to recommend review depth (intensity+model), scopes findings to actually-changed lines, and stages your selected findings as a pending GitHub review for you to submit |
 | `/subrat:pr-ci-check [:modules]` | Run ktlint + lint + tests + apiDump scoped to changed modules |
 | `/subrat:pr-ci-fix [pr]` | Diagnose and fix CI failures locally |
 | `/subrat:pr-comments-fix [pr]` | Fetch and fix unresolved PR review comments |
@@ -37,6 +37,8 @@ All commands are under the `/subrat:` namespace.
 | Agent | Model | Purpose |
 |-------|-------|---------|
 | `android-staff` | opus | Senior Android code review with P0/P1/P2 severity |
+| `ai-staff` | opus | Claude Code plugin/skill/agent/prompt review |
+| `staff-engineer` | opus | Cross-stack code review (iOS/backend/frontend/docs), self-detects sub-stack |
 | `ci-check` | sonnet | Runs lint + tests + apiDump scoped to changed modules |
 | `ci-fix` | sonnet | Diagnoses and fixes CI failures |
 | `pr-comments-fix` | sonnet | Fetches and fixes unresolved PR review comments |

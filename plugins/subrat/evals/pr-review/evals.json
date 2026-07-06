@@ -1,0 +1,42 @@
+{
+  "skill_name": "pr-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this PR before I merge it. Here's the diff:\n\n```diff\ndiff --git a/app/src/main/java/com/example/feed/ui/FeedViewModel.kt b/app/src/main/java/com/example/feed/ui/FeedViewModel.kt\nindex 1234567..89abcde 100644\n--- a/app/src/main/java/com/example/feed/ui/FeedViewModel.kt\n+++ b/app/src/main/java/com/example/feed/ui/FeedViewModel.kt\n@@ -12,10 +12,18 @@ class FeedViewModel(\n     private val repository: FeedRepository\n ) : ViewModel() {\n-    private val _uiState = MutableStateFlow(FeedUiState())\n-    val uiState: StateFlow<FeedUiState> = _uiState\n+    private val _uiState = MutableStateFlow(FeedUiState())\n+    val uiState: StateFlow<FeedUiState> = _uiState.asStateFlow()\n+\n+    fun refresh() {\n+        viewModelScope.launch {\n+            val items = repository.loadFeed()\n+            _uiState.value = _uiState.value.copy(items = items)\n+        }\n+    }\n }\n@@ -30,6 +38,12 @@ fun FeedScreen(viewModel: FeedViewModel = viewModel()) {\n     val state by viewModel.uiState.collectAsState()\n+    LazyColumn {\n+        items(state.items) { item ->\n+            FeedItemRow(item)\n+        }\n+    }\n }\n```",
+      "expected_output": "A review that opens by naming the detected stack (Android/Kotlin) and confirms it was routed through the android-staff rubric. It calls out any StateFlow/coroutine concerns (e.g. viewModelScope usage, unhandled exceptions in refresh()) and any Compose-specific concerns (e.g. LazyColumn key usage, recomposition cost). Findings are grouped under Critical Issues (P0) and Recommendations (P1/P2), following the shared review format (Summary, Strengths, Critical Issues, Recommendations, Architectural Considerations, Code Examples, Clarifying Questions).",
+      "files": [],
+      "assertions": [
+        { "text": "Review routes to the android-staff rubric because the diff is Android/Kotlin (ViewModel.kt, Jetpack Compose)" },
+        { "text": "Summary line explicitly names the detected stack as Android/Kotlin" },
+        { "text": "Findings are labeled with P0/P1/P2 severity levels per the shared review contract" },
+        { "text": "Android-specific dimensions such as Jetpack Compose, coroutines/StateFlow, or Gradle are referenced where relevant to the diff" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review this PR. It modifies plugins/foo-plugin/skills/daily-status/SKILL.md to add a new step that writes a summary comment back to the linked Jira ticket, updates .claude-plugin/registry.json's description for that skill, and adds two new cases to evals/evals.json and trigger-evals.json.\n\nDiff:\n```diff\n--- a/plugins/foo-plugin/skills/daily-status/SKILL.md\n+++ b/plugins/foo-plugin/skills/daily-status/SKILL.md\n@@ -40,6 +40,9 @@\n ## Steps\n ...\n+8. Write a summary comment back to the linked Jira ticket via addCommentToJiraIssue.\n+\n--- a/.claude-plugin/registry.json\n+++ b/.claude-plugin/registry.json\n@@ -12,7 +12,7 @@\n-      \"description\": \"Aggregate Jira/Confluence/Slack/GitHub into a status delta report.\"\n+      \"description\": \"Aggregate Jira/Confluence/Slack/GitHub into a status delta report, and post a summary comment to the tracked Jira ticket.\"\n--- a/plugins/foo-plugin/skills/daily-status/evals/evals.json\n+++ b/plugins/foo-plugin/skills/daily-status/evals/evals.json\n@@ ... (no new eval case covering the Jira write-back path was added)\n```\nNote the diff posts the Jira comment unconditionally and does not add any AskUserQuestion confirmation step before it happens.",
+      "expected_output": "A review that opens by naming the detected artifact categories (Skill, plugin manifest/registry.json, eval suite) and confirms it was routed through the ai-staff rubric. It flags as P0 that the Jira write-back is posted with no confirmation gate before the external side effect. It checks that registry.json's updated description stays consistent with what SKILL.md now actually does, and it checks whether evals.json/trigger-evals.json were updated to cover both the trigger and non-trigger cases for the new Jira write-back behavior — noting the gap since no such case was added. The review does not apply any Android/Kotlin/Compose/Gradle-specific checks since this is not an Android diff.",
+      "files": [],
+      "assertions": [
+        { "text": "Review routes to the ai-staff rubric because the diff touches SKILL.md, registry.json, and evals.json (Claude Code plugin artifacts)" },
+        { "text": "Review checks that .claude-plugin/registry.json's description stays consistent with SKILL.md's actual described behavior" },
+        { "text": "The missing confirmation gate before the Jira write-back is flagged as a P0 finding" },
+        { "text": "Review checks evals.json/trigger-evals.json for trigger and non-trigger coverage of the new Jira write-back behavior" },
+        { "text": "Review explicitly does not apply Android/Kotlin/Compose/Gradle-specific checks" }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Give this a thorough review at high intensity. Diff:\n\n```diff\n--- a/src/components/CheckoutForm.tsx\n+++ b/src/components/CheckoutForm.tsx\n@@ -5,10 +5,22 @@ export function CheckoutForm() {\n-  const [amount, setAmount] = useState(0);\n+  const [amount, setAmount] = useState(0);\n+  const [isSubmitting, setIsSubmitting] = useState(false);\n+\n+  const handleSubmit = async () => {\n+    setIsSubmitting(true);\n+    await fetch('/api/checkout', { method: 'POST', body: JSON.stringify({ amount }) });\n+    setIsSubmitting(false);\n+  };\n   return (\n-    <form>\n+    <form onSubmit={handleSubmit}>\n       <input value={amount} onChange={(e) => setAmount(Number(e.target.value))} />\n+      <button disabled={isSubmitting}>Pay</button>\n     </form>\n   );\n }\n```",
+      "expected_output": "A review that opens by naming the detected sub-stack (TypeScript/React) and confirms it was routed through the staff-engineer rubric. Because intensity is high, it states that the extra lenses — git history/blame on the modified lines and prior-PR comments on this file — were applied in addition to the base checks, and it reports up through P0-P4 findings, each filtered by the high-intensity confidence threshold (>=60) with low-confidence or pre-existing issues suppressed per the false-positive taxonomy.",
+      "files": [],
+      "assertions": [
+        { "text": "Review routes to the staff-engineer rubric because the diff is TypeScript/React, not Android and not a Claude Code artifact" },
+        { "text": "Summary line explicitly names the detected sub-stack as TypeScript/React" },
+        { "text": "Review states that the high-intensity extra lenses (git history/blame, prior-PR comments) were applied" },
+        { "text": "Findings are described as confidence-filtered per the high-intensity threshold, up to P0-P4" }
+      ]
+    }
+  ]
+}
