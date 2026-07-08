@@ -29,13 +29,61 @@
     {
       "id": 3,
       "prompt": "Give this a thorough review at high intensity. Diff:\n\n```diff\n--- a/src/components/CheckoutForm.tsx\n+++ b/src/components/CheckoutForm.tsx\n@@ -5,10 +5,22 @@ export function CheckoutForm() {\n-  const [amount, setAmount] = useState(0);\n+  const [amount, setAmount] = useState(0);\n+  const [isSubmitting, setIsSubmitting] = useState(false);\n+\n+  const handleSubmit = async () => {\n+    setIsSubmitting(true);\n+    await fetch('/api/checkout', { method: 'POST', body: JSON.stringify({ amount }) });\n+    setIsSubmitting(false);\n+  };\n   return (\n-    <form>\n+    <form onSubmit={handleSubmit}>\n       <input value={amount} onChange={(e) => setAmount(Number(e.target.value))} />\n+      <button disabled={isSubmitting}>Pay</button>\n     </form>\n   );\n }\n```",
-      "expected_output": "A review that opens by naming the detected sub-stack (TypeScript/React) and confirms it was routed through the staff-engineer rubric. Because intensity is high, it states that the extra lenses — git history/blame on the modified lines and prior-PR comments on this file — were applied in addition to the base checks, and it reports up through P0-P4 findings, each filtered by the high-intensity confidence threshold (>=60) with low-confidence or pre-existing issues suppressed per the false-positive taxonomy.",
+      "expected_output": "A review that opens by naming the detected stack (TypeScript/React) and confirms it was routed through the frontend-staff rubric. Because intensity is high, it states that the extra lenses — git history/blame on the modified lines and prior-PR comments on this file — were applied in addition to the base checks, and it reports up through P0-P4 findings, each filtered by the high-intensity confidence threshold (>=60) with low-confidence or pre-existing issues suppressed per the false-positive taxonomy.",
       "files": [],
       "assertions": [
-        { "text": "Review routes to the staff-engineer rubric because the diff is TypeScript/React, not Android and not a Claude Code artifact" },
-        { "text": "Summary line explicitly names the detected sub-stack as TypeScript/React" },
+        { "text": "Review routes to the frontend-staff rubric because the diff is TypeScript/React with a component file, not Android and not a Claude Code artifact" },
+        { "text": "Summary line explicitly names the detected stack as TypeScript/React" },
         { "text": "Review states that the high-intensity extra lenses (git history/blame, prior-PR comments) were applied" },
         { "text": "Findings are described as confidence-filtered per the high-intensity threshold, up to P0-P4" }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review this PR. Diff:\n\n```diff\ndiff --git a/Sources/Checkout/CheckoutViewModel.swift b/Sources/Checkout/CheckoutViewModel.swift\nindex 1234567..89abcde 100644\n--- a/Sources/Checkout/CheckoutViewModel.swift\n+++ b/Sources/Checkout/CheckoutViewModel.swift\n@@ -10,8 +10,14 @@ final class CheckoutViewModel: ObservableObject {\n     @Published var amount: Decimal = 0\n     private let paymentService: PaymentServicing\n \n+    private var cancellable: AnyCancellable?\n+\n     func submit() {\n-        paymentService.charge(amount: amount)\n+        cancellable = paymentService.chargePublisher(amount: amount)\n+            .sink { result in\n+                self.amount = 0\n+            }\n     }\n }\n```",
+      "expected_output": "A review that opens by naming the detected stack (Swift/Combine) and confirms it was routed through the ios-staff rubric. It flags the missing `[weak self]` capture in the `.sink` closure as a retain-cycle risk and notes the Combine subscription's error path is unhandled. Findings are grouped under Critical Issues (P0) and Recommendations (P1/P2), following the shared review format.",
+      "files": [],
+      "assertions": [
+        { "text": "Review routes to the ios-staff rubric because the diff is Swift/Combine (CheckoutViewModel.swift)" },
+        { "text": "Summary line explicitly names the detected stack as Swift" },
+        { "text": "Review flags the missing [weak self] capture in the .sink closure as a retain-cycle risk" },
+        { "text": "Findings are labeled with P0/P1/P2 severity levels per the shared review contract" }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Review this PR. Diff:\n\n```diff\ndiff --git a/services/payments/handlers/refund_handler.py b/services/payments/handlers/refund_handler.py\nindex 1234567..89abcde 100644\n--- a/services/payments/handlers/refund_handler.py\n+++ b/services/payments/handlers/refund_handler.py\n@@ -8,6 +8,12 @@ class RefundHandler:\n     def __init__(self, db):\n         self.db = db\n \n+    def refund(self, request):\n+        query = \"UPDATE payments SET status='refunded' WHERE id=\" + request[\"payment_id\"]\n+        self.db.execute(query)\n+        return {\"status\": \"ok\"}\n```",
+      "expected_output": "A review that opens by naming the detected stack (Python backend service) and confirms it was routed through the backend-staff rubric. It flags the string-built SQL query as a P0 SQL-injection vulnerability requiring a parameterized query, and notes the missing authentication/authorization check on the refund endpoint. Findings are grouped under Critical Issues (P0) and Recommendations, following the shared review format.",
+      "files": [],
+      "assertions": [
+        { "text": "Review routes to the backend-staff rubric because the diff is a Python service handler (services/payments/handlers/)" },
+        { "text": "Summary line explicitly names the detected stack as Python backend" },
+        { "text": "The string-built SQL query is flagged as a P0 SQL-injection vulnerability" },
+        { "text": "Review notes the missing authentication/authorization check on the refund endpoint" }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Review this PR. Diff:\n\n```diff\ndiff --git a/app/src/test/java/com/example/feed/FeedViewModelTest.kt b/app/src/test/java/com/example/feed/FeedViewModelTest.kt\nindex 1234567..89abcde 100644\n--- a/app/src/test/java/com/example/feed/FeedViewModelTest.kt\n+++ b/app/src/test/java/com/example/feed/FeedViewModelTest.kt\n@@ -1,10 +1,28 @@\n class FeedViewModelTest {\n \n+    private val repository = mockk<FeedRepository>(relaxed = true)\n+\n+    @Test\n+    fun `refresh loads feed`() {\n+        val viewModel = FeedViewModel(repository)\n+        every { repository.loadFeed() } returns emptyList()\n+\n+        viewModel.refresh()\n+        Thread.sleep(200)\n+\n+        // just make sure nothing blows up\n+        assertTrue(true)\n+    }\n+\n     @Test\n     fun `initial state is empty`() {\n         val viewModel = FeedViewModel(repository)\n         assertEquals(FeedUiState(), viewModel.uiState.value)\n     }\n }\n```",
+      "expected_output": "A review that opens by naming the detected stack (Android/Kotlin) and confirms it was routed through the android-staff rubric. Because the diff touches a test file (app/src/test/java/com/example/feed/FeedViewModelTest.kt), the review additionally engages the qa-staff concern lens alongside android-staff, not instead of it. qa-staff flags the new `refresh loads feed` test as weak: it asserts only `assertTrue(true)` (no exception thrown) rather than verifying the resulting state, it over-mocks the repository with `relaxed = true`, and it relies on `Thread.sleep(200)` on a real dispatcher instead of `StandardTestDispatcher` + `advanceUntilIdle`, which is flagged as a flakiness risk. Findings are labeled P0-P2 per the shared review contract.",
+      "files": [],
+      "assertions": [
+        { "text": "The qa-staff concern lens is engaged ADDITIVELY alongside the android-staff stack specialist because the diff touches test files (src/test/...Test.kt)" },
+        { "text": "qa-staff flags weak assertions (asserting only that no exception was thrown) rather than asserting real behavior" },
+        { "text": "qa-staff flags non-deterministic test setup (real dispatcher / Thread.sleep instead of StandardTestDispatcher + advanceUntilIdle) as a flakiness risk" },
+        { "text": "The stack specialist (android-staff) is still selected — qa-staff is additive, not a replacement for stack routing" }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Review this PR. Diff:\n\n```diff\ndiff --git a/app/src/main/java/com/example/checkout/CheckoutAnalytics.kt b/app/src/main/java/com/example/checkout/CheckoutAnalytics.kt\nindex 1234567..89abcde 100644\n--- a/app/src/main/java/com/example/checkout/CheckoutAnalytics.kt\n+++ b/app/src/main/java/com/example/checkout/CheckoutAnalytics.kt\n@@ -6,6 +6,7 @@ interface CheckoutAnalytics {\n     fun trackCheckoutStarted()\n+    fun trackPaymentMethodSelected(method: String)\n }\n \n class CheckoutAnalyticsImpl(private val tracker: EventTracker) : CheckoutAnalytics {\n@@ -14,4 +15,8 @@ class CheckoutAnalyticsImpl(private val tracker: EventTracker) : CheckoutAnalytics {\n     override fun trackCheckoutStarted() {\n         tracker.track(\"checkout_started\")\n     }\n+\n+    override fun trackPaymentMethodSelected(method: String) {\n+        tracker.track(\"payment_method_selected\", mapOf(\"method\" to method))\n+    }\n }\n@@ -30,6 +35,7 @@ fun PaymentMethodPicker(analytics: CheckoutAnalytics, onSelected: (String) -> Unit) {\n     Button(onClick = {\n+        analytics.trackPaymentMethodSelected(\"credit_card\")\n         onSelected(\"credit_card\")\n     }) {\n         Text(\"Credit Card\")\n     }\n```",
+      "expected_output": "A review that opens by naming the detected stack (Android/Kotlin) and confirms it was routed through the android-staff rubric. Because the diff touches analytics/event tracking code (CheckoutAnalytics.kt, new trackPaymentMethodSelected event, tracking call in PaymentMethodPicker), the review additionally engages the analytics-staff concern lens alongside android-staff, not instead of it. analytics-staff flags the `\"credit_card\"` value passed as a raw string literal at the call-site rather than a constant/enum, and flags that no NoOp implementation of `CheckoutAnalytics` (e.g. a NoOpCheckoutAnalytics used in previews/tests) was updated with the new `trackPaymentMethodSelected` method, calling this a structural correctness gap. Findings are labeled with severity per the shared review contract.",
+      "files": [],
+      "assertions": [
+        { "text": "The analytics-staff concern lens is engaged ADDITIVELY alongside the android-staff stack specialist because the diff touches analytics/event code" },
+        { "text": "analytics-staff flags the event property passed as a raw string literal instead of a constant/enum" },
+        { "text": "analytics-staff flags the missing NoOp override for the new analytics interface method as a structural correctness gap" },
+        { "text": "The stack specialist (android-staff) is still selected — analytics-staff is additive, not a replacement for stack routing" }
       ]
     }
   ]

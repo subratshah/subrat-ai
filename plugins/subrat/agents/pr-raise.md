@@ -51,7 +51,7 @@ Run both **in parallel**:
 **a) Run `/subrat:pr-ci-check`** with the changed modules from step 1b. This handles ktlintFormat, unit tests, and API dump — all scoped to changed modules. If any check fails, stop and report.
 
 **b) Routed staff review (incremental diff only):**
-Classify the **incremental diff** — only this branch's changes vs its parent (from step 1a), NOT the full diff from `main` — using the same stack-classification table from `/subrat:pr-review` (`.kt`/`.kts`/`build.gradle(.kts)`/`settings.gradle(.kts)`/`AndroidManifest.xml` → `android-staff`; Claude Code/AI-prompt content → `ai-staff`; everything else → `staff-engineer`). Select the one matching specialist and launch it with the incremental diff, running the review at **high** intensity via the same parallel concern-fan-out + confidence-scorer pipeline described in `references/review-contract.md`.
+Classify the **incremental diff** — only this branch's changes vs its parent (from step 1a), NOT the full diff from `main` — using the same stack-classification table from `/subrat:pr-review` (`.kt`/`.kts`/`build.gradle(.kts)`/`settings.gradle(.kts)`/`AndroidManifest.xml` → `android-staff`; `.swift`/`Package.swift`/Xcode project files → `ios-staff`; React/Vue/Angular TS/JS → `frontend-staff`; Python/Java/Go service files → `backend-staff`; Claude Code/AI-prompt content → `ai-staff`; everything else → `general-staff`). Select the one matching specialist and launch it with the incremental diff, running the review at **high** intensity via the same parallel concern-fan-out + confidence-scorer pipeline described in `references/review-contract.md`. Independently of that one stack specialist, also scan the incremental diff for additive concern-lens signals, identical to `/subrat:pr-review`: test-file signals (`src/test/`, `src/androidTest/`, `__tests__/`, `*Test.kt`/`*Tests.kt`/`*Test.java`, `*Tests.swift`, `*.test.ts(x)`/`*.spec.ts(x)`, `test_*.py`, `*_test.go`) → also launch `qa-staff`; analytics/tracking signals (`*Analytics*`/`*Tracking*`/`*Tracker*`/`*Event*` classes, `analytics/`/`tracking/` dirs, or added `.track(`/`logEvent(`/`analytics.` calls) → also launch `analytics-staff`. Zero, one, or both may flag — they run additively alongside the stack specialist at **high** intensity, and their P0s block the pipeline just like the stack specialist's.
 
 **After both complete:**
 - If `/subrat:pr-ci-check` failed → stop and report. Do not proceed.
@@ -74,7 +74,7 @@ Show a structured summary of what Step 2 produced:
 | ktlint | Pass (0 fixes) |
 | Unit tests | Pass (45 tests) |
 | API dump | No changes |
-| Staff-engineer | 0 P0, 2 P1 |
+| General-staff | 0 P0, 2 P1 |
 
 ### 4. Pre-push gate
 
@@ -166,7 +166,7 @@ Return the PR URL and list of Jira tickets transitioned.
 
 Call PushNotification to signal the outcome:
 - If the PR was successfully raised: send message `"pr-raise done — PR #<number> raised"` with `status="proactive"`.
-- If blocked by P0s from the staff-engineer review: send message `"pr-raise blocked — <N> P0s found, fix before pushing"` with `status="proactive"`.
+- If blocked by P0s from the routed specialist's review: send message `"pr-raise blocked — <N> P0s found, fix before pushing"` with `status="proactive"`.
 
 ## Important
 - Do NOT push or create PR without explicit user confirmation

@@ -1,6 +1,6 @@
 # Review Contract
 
-Shared output mechanics for all staff-review agents (`android-staff`, `ai-staff`, `staff-engineer`). Every agent that references this contract MUST follow it verbatim for intensity, confidence scoring, false-positive suppression, lens gating, parallel execution, and output mechanics — so behavior never drifts between rubrics.
+Shared output mechanics for all staff-review agents (`android-staff`, `ios-staff`, `frontend-staff`, `backend-staff`, `ai-staff`, `general-staff`, `qa-staff`, `analytics-staff`). Every agent that references this contract MUST follow it verbatim for intensity, confidence scoring, false-positive suppression, lens gating, parallel execution, and output mechanics — so behavior never drifts between rubrics. Design reviews use `agents/design-staff.md`'s own output format, not this code-review contract. `qa-staff` and `analytics-staff` are additive concern lenses that may run ALONGSIDE the one routed stack specialist — they follow this contract in review mode, but are not part of the "exactly one specialist" rule.
 
 ## 1. Review intensity levels
 
@@ -49,7 +49,9 @@ Suppress and do NOT report:
 
 Mirrors Anthropic's built-in `/code-review:code-review` skill exactly.
 
-Stack/rubric detection happens **once**, in the calling command — it selects exactly one specialist rubric (`android-staff` OR `ai-staff` OR `staff-engineer`). This is NOT a parallel axis: the other two specialists are never invoked for a single PR.
+Stack/rubric detection happens **once**, in the calling command — it selects exactly one specialist rubric (`android-staff` OR `ios-staff` OR `frontend-staff` OR `backend-staff` OR `ai-staff` OR `general-staff`). This is NOT a parallel axis: the other specialists are never invoked for a single PR.
+
+The additive concern lenses `qa-staff` (when tests change) and `analytics-staff` (when tracking/instrumentation changes) are a SEPARATE additive axis — they MAY run alongside the one stack specialist, each carrying its own rubric. The "exactly one" rule above constrains only the stack specialists, not these lenses.
 
 Parallelism happens on two axes:
 
@@ -66,7 +68,7 @@ Parallelism happens on two axes:
 
 - **Fan-in** — the routed specialist agent does ONE synthesis pass: dedup survivors, assign P0-P4, produce the unified review via the output mechanics in section 6.
 
-An Android PR NEVER spawns `ai-staff` or `staff-engineer`, and vice versa — only one rubric is ever active per review.
+A PR routed to one specialist never spawns any other specialist — only one STACK rubric is ever active per review. The additive `qa-staff`/`analytics-staff` concern lenses may also run alongside it, per the separate axis above.
 
 The Axis 1 / Axis 2 / Fan-in language above describes *what* runs at each phase. `commands/pr-review.md`'s Parallel execution section describes *how* it's dispatched — as three phases of independent, disjoint background work, recognizable as the same shape this plugin's orchestration skill already exists for.
 

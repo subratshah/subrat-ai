@@ -40,6 +40,7 @@ description: List all available /subrat:* commands grouped by domain.
 | Command | Purpose |
 |---------|---------|
 | `/subrat:test-improve [file\|module]` | Audit test gaps then — with your approval — write the missing tests (built-in gap report before any writes) |
+| `/subrat:analytics-impl [spec-file\|confluence-url] [ios-path]` | Map an analytics spec doc to code and — with your approval — write the events (built-in implementation map before any writes) |
 
 ## Utilities
 
@@ -58,10 +59,12 @@ description: List all available /subrat:* commands grouped by domain.
 
 | Agent | Calls |
 |-------|-------|
-| `pr-raise` | android-staff / ai-staff / staff-engineer (routed by detected stack, incremental review) |
-| `pr-review` | android-staff / ai-staff / staff-engineer (routed by detected stack; runs a quality gate, scores change risk, asks depth+model each run, scopes findings to changed lines, checkbox-selects findings to stage as a pending GitHub review) |
+| `pr-raise` | android-staff / ios-staff / frontend-staff / backend-staff / ai-staff / general-staff (routed by detected stack, incremental review) + additive concern lenses qa-staff (tests) / analytics-staff (tracking) |
+| `pr-review` | android-staff / ios-staff / frontend-staff / backend-staff / ai-staff / general-staff (routed by detected stack; runs a quality gate, scores change risk, asks depth+model each run, scopes findings to changed lines, checkbox-selects findings to stage as a pending GitHub review) + additive concern lenses qa-staff (tests) / analytics-staff (tracking) |
 | `pr-rebase` | per-branch worktree sub-agents (parallel) |
 | `pr-ci-fix` | pr-ci-check (verification gate) |
 | `pr-comments-fix` | pr-ci-check (verification gate) |
 
-All three review agents (`android-staff`, `ai-staff`, `staff-engineer`) share `references/review-contract.md` for output mechanics (severity, format, confirmation gate). Both `pr-raise` and `pr-review` route across them by detected stack.
+All six routed review agents (`android-staff`, `ios-staff`, `frontend-staff`, `backend-staff`, `ai-staff`, `general-staff`) share `references/review-contract.md` for output mechanics (severity, format, confirmation gate). Both `pr-raise` and `pr-review` route across them by detected stack. `qa-staff` and `analytics-staff` are ADDITIVE concern lenses (not stack specialists) that also share the contract in review mode and may run alongside the routed stack specialist when tests / tracking code change.
+
+`design-staff` is a deep UI/design reviewer (mobile-heavy: Compose + SwiftUI), **not** a code reviewer — it has its own design-oriented output format (see `agents/design-staff.md`), is invoke-only, and is never part of the `pr-raise`/`pr-review` auto-routing above.

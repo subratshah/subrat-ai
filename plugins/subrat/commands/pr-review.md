@@ -1,5 +1,5 @@
 ---
-description: Auto-detects the stack/content-type of a PR or local diff and routes it to the right specialist (android-staff, ai-staff, or staff-engineer). Also doubles as the blocking pre-PR review gate for /subrat:pr-raise (P0s must be fixed before raising). Handles architecture questions and design reviews.
+description: Auto-detects the stack/content-type of a PR or local diff and routes it to the right specialist (android-staff, ios-staff, frontend-staff, backend-staff, ai-staff, or general-staff), plus additive concern lenses (qa-staff when tests change, analytics-staff when tracking changes). Also doubles as the blocking pre-PR review gate for /subrat:pr-raise (P0s must be fixed before raising). Handles architecture questions and design reviews.
 argument-hint: "[pr-url|pr-number|question] [low|med|high]"
 allowed-tools: [Bash, Read, Glob, Grep, Agent]
 ---
@@ -50,17 +50,31 @@ Produces a **PASS** or **BLOCKED** verdict plus specific findings (file+line+req
 
 ## Stack classification
 
-Classify the changed-file list (from Mode detection step, never truncated, never inferred from repo name) into **exactly one** of three specialists:
+Classify the changed-file list (from Mode detection step, never truncated, never inferred from repo name) into **exactly one** of six specialists:
 
 | Signal in changed files | Specialist |
 |---|---|
 | `.kt`, `.kts`, `build.gradle(.kts)`, `settings.gradle(.kts)`, `AndroidManifest.xml` | `android-staff` |
+| `.swift`, `Package.swift`, `*.xcodeproj`/`*.xcworkspace`, `Podfile` | `ios-staff` |
+| `.ts`/`.tsx`/`.js`/`.jsx` with a `package.json` depending on React/Vue/Angular, plus component/page/view directories | `frontend-staff` |
+| API/service/repository/handler directories, `.py`/`.java` (non-Android)/`.go` service files, `pom.xml`, `requirements.txt`, DB migration files | `backend-staff` |
 | YAML frontmatter + `SKILL.md`/`AGENTS.md`/`*.prompt.md` naming, numbered `## Step` sections, tool-call syntax, `registry.json`/`evals.json`-shaped manifests | `ai-staff` |
-| Everything else — iOS, backend, frontend, docs, config, mixed, or unknown | `staff-engineer` |
+| Everything else — Rust, API-contract-only specs, infra/config, docs, mixed, or unknown | `general-staff` |
 
-Classify from **file content and paths only — never from repo name.** Pick a specialist only when the diff is **predominantly** its domain. A diff spanning multiple domains still gets exactly **one** specialist — `staff-engineer` is the generalist fallback for mixed/ambiguous diffs. Only one rubric is ever active per review; the other two specialists are never invoked in the same pass.
+Classify from **file content and paths only — never from repo name.** Pick a specialist only when the diff is **predominantly** its domain. **Disambiguation** — when a file's role is ambiguous from extension alone (e.g. a Node backend vs. a React frontend both using `.ts`), open it and check its actual structure (route/controller/service layout vs. component/page layout) before deciding. A diff spanning multiple domains still gets exactly **one** specialist — `general-staff` is the generalist fallback for mixed/ambiguous diffs. Only one rubric is ever active per review; the other specialists are never invoked in the same pass.
 
 Immediately after selecting the specialist, call PushNotification with `message: "Detected: <stack/rubric> → routing to <specialist>"` and `status: "proactive"` — before doing any further work, since the parallel review below can take a while.
+
+## Concern-lens detection
+
+Testing and analytics are **cross-cutting concerns, not stacks** — so this runs *independently of* and *in addition to* the exactly-one stack pick above; it never replaces it. Scan the same changed-file list (and the diff body) for these signals and flag any that match:
+
+| Signal in changed files / diff | Additive lens |
+|---|---|
+| `src/test/`, `src/androidTest/`, `__tests__/`, `*Test.kt`/`*Tests.kt`/`*Test.java`, `*Tests.swift`, `*.test.ts(x)`/`*.spec.ts(x)`, `test_*.py`, `*_test.go` | `qa-staff` |
+| `*Analytics*`/`*Tracking*`/`*Tracker*`/`*Event*` classes, `analytics/`/`tracking/` directories, or added tracking calls (`.track(`, `logEvent(`, `analytics.`) | `analytics-staff` |
+
+Zero, one, or both may flag. Each flagged lens runs as an **additional specialist concern reviewer** in Parallel execution phase 1 below — carrying its **own** rubric (`qa-staff`'s test-quality rubric / `analytics-staff`'s instrumentation rubric), not the stack rubric — and its findings merge into the single synthesis pass. If neither signal matches, only the one stack specialist runs, exactly as before. If a lens flags, add it to the PushNotification, e.g. `"Detected: Android/Kotlin → routing to android-staff (+ qa-staff, analytics-staff)"`.
 
 ## Impact assessment
 
@@ -90,7 +104,7 @@ Mark whichever tier matches an intensity already present in `$ARGUMENTS` as `(Re
 
 This stage is independent, disjoint work with no shared state: each concern agent reads the same diff but looks for something different (no ownership overlap), each confidence scorer judges a different finding independently, and the results only need to converge once at the end — exactly the "2+ independent tasks, background-first, track live, synthesize as results land" shape this plugin already has an orchestration skill for. Recognize that shape and use it, fanning out across these phases:
 
-1. **Concern review** — one background agent per concern (bug/correctness, architecture/integration, quality/idioms, security & side-effect gating, plus intensity-gated lenses), each on the model chosen above, each carrying the single selected rubric.
+1. **Concern review** — one background agent per concern (bug/correctness, architecture/integration, quality/idioms, security & side-effect gating, plus intensity-gated lenses), each on the model chosen above, each carrying the single selected stack rubric. **Additionally**, launch any concern lens flagged in Concern-lens detection above (`qa-staff` and/or `analytics-staff`) as its own background reviewer carrying *its own* rubric — these are additive to, not part of, the one selected stack rubric.
 2. **Confidence scoring** — one background agent per finding surfaced in phase 1, same model, applying the confidence rubric and false-positive taxonomy from `references/review-contract.md`.
 3. **Synthesis** — one agent, the routed specialist, dedups survivors, assigns P0–P4, and produces the unified review.
 
@@ -123,8 +137,13 @@ P0–P4 are the internal codes used for intensity gating and ranking (see `refer
 
 ## Expertise applied (routed)
 - **android-staff** — Clean Architecture, MVVM, Jetpack Compose, Coroutines/Flow, Gradle/module design
+- **ios-staff** — Swift/SwiftUI/UIKit, MVVM-C/VIPER/TCA, ARC/retain-cycle safety, Combine/async-await
+- **frontend-staff** — React/Vue/Angular, TypeScript, component architecture, accessibility
+- **backend-staff** — Python/Java/Go services, Clean Architecture layering, API contracts, data safety
 - **ai-staff** — Claude Code plugin/skill/agent authoring, prompt engineering, eval design
-- **staff-engineer** — iOS, backend, frontend, infra, and docs review, self-detected per diff
+- **general-staff** — Rust, API-contract specs, infra/config, and docs review; generalist fallback for mixed/unmatched diffs
+- **qa-staff** *(additive concern lens)* — test strategy/quality: test design, assertion strength, mocking discipline, flakiness, instrumentation/UI-test gaps
+- **analytics-staff** *(additive concern lens)* — event/instrumentation correctness, schema/naming consistency, wiring, NoOp completeness, PII, and Android↔iOS↔spec parity
 
 ## Review format
 Summary → Quality Gate → Strengths → 🔴 Critical Issues → Recommendations (🟠 High / 🟡 Medium / 🟢 Low / 💬 Suggestion) → Architectural Considerations → Code Examples → ❓ Question

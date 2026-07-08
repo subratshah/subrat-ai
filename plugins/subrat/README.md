@@ -17,6 +17,7 @@ All commands are under the `/subrat:` namespace.
 | `/subrat:pr-rebase [--push]` | Rebase Graphite stack using parallel worktree agents |
 | `/subrat:pr-pre-push [base]` | Pre-push summary gate before any `gt submit` or `git push` |
 | `/subrat:test-improve [file\|:module]` | Write missing unit tests for changed code |
+| `/subrat:analytics-impl [spec\|url] [ios-path]` | Map an analytics spec doc to code, then write the events on approval |
 | `/subrat:plan-ticket <ticket>` | Break a Jira story into child tickets |
 | `/subrat:plan-execution [prd] [hld] [figma]` | Generate execution-plan.md from Confluence/Figma |
 | `/subrat:plan-lld [ticket\|spec]` | Gap analysis + Low-Level Design before coding |
@@ -37,8 +38,14 @@ All commands are under the `/subrat:` namespace.
 | Agent | Model | Purpose |
 |-------|-------|---------|
 | `android-staff` | opus | Senior Android code review with P0/P1/P2 severity |
+| `ios-staff` | opus | Senior iOS code review (Swift/SwiftUI/UIKit) |
+| `frontend-staff` | opus | Senior frontend code review (React/Vue/Angular) |
+| `backend-staff` | opus | Senior backend code review (Python/Java/Go services) |
 | `ai-staff` | opus | Claude Code plugin/skill/agent/prompt review |
-| `staff-engineer` | opus | Cross-stack code review (iOS/backend/frontend/docs), self-detects sub-stack |
+| `general-staff` | opus | Generalist fallback code review (Rust/API contracts/infra/docs), self-detects sub-stack |
+| `design-staff` | opus | Deep design/UI review — not code review (mobile-heavy: Compose + SwiftUI rendering, Figma parity), invoke-only |
+| `qa-staff` | opus | Test strategy/quality review — additive concern lens (engages when tests change); delegates test authoring to test-coverage |
+| `analytics-staff` | opus | Analytics/instrumentation review + spec-to-code implementation — additive concern lens (engages when tracking changes) |
 | `ci-check` | sonnet | Runs lint + tests + apiDump scoped to changed modules |
 | `ci-fix` | sonnet | Diagnoses and fixes CI failures |
 | `pr-comments-fix` | sonnet | Fetches and fixes unresolved PR review comments |
