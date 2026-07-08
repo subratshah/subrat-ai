@@ -33,7 +33,14 @@ description: List all available /subrat:* commands grouped by domain.
 | Command | Purpose |
 |---------|---------|
 | `/subrat:daily-standup` | Generate daily standup from Jira, GitHub, Slack, and Confluence |
-| `/subrat:daily-status [name]` | Aggregate Jira/Confluence/Slack/GitHub updates into a project state file |
+| `/subrat:project-status [name]` | Aggregate Jira/Confluence/Slack/GitHub updates into a project state file |
+
+## Engineering Management
+
+| Command | Purpose |
+|---------|---------|
+| `/subrat:ask-em [question]` | Routes EM questions to the right workflow, or falls back to a point-in-time initiative snapshot |
+| `/subrat:project-snapshot [initiative]` | Point-in-time delivery-health snapshot of one initiative (defaults to the last one asked about) |
 
 ## Testing
 

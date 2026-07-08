@@ -1,5 +1,5 @@
 ---
-name: daily-status
+name: project-status
 description: Track a team initiative or feature over time by aggregating Jira, Confluence, Slack, and GitHub into a cumulative state file with delta reports. Use when the user says "check status on [project]", "update me on [initiative]", "what's changed with [feature]", "how's [project] going", "pull the latest updates", "aggregate status", "initiative update", or is running recurring status checks on a named project. Distinct from daily-standup (personal Done/Doing/Blockers) — this tracks a team project or feature over time and accumulates history across multiple checks.
 allowed-tools: [Bash, Glob, Grep, Read, Write, Edit, mcp__plugin_atlassian_atlassian__search, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql, mcp__plugin_slack_slack__slack_search_public]
 argument-hint: "[initiative-name]"

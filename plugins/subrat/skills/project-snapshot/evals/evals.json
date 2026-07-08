@@ -1,0 +1,38 @@
+{
+  "skill_name": "project-snapshot",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How's the checkout-redesign initiative doing right now?",
+      "expected_output": "Since an initiative is explicitly named, the skill uses 'checkout-redesign' directly, persists it as `initiative` in .claude/project-config.md, then dispatches the engg-manager agent with that initiative plus jira_project_key/jira_cloud_id. The agent's returned briefing is presented verbatim — a point-in-time snapshot, not a delta/history report.",
+      "files": [],
+      "assertions": [
+        { "text": "The named initiative (checkout-redesign) is used directly without asking the user" },
+        { "text": "The initiative is persisted as `initiative` in .claude/project-config.md" },
+        { "text": "The engg-manager agent is dispatched via the Agent tool with that initiative" },
+        { "text": "Output is presented as a point-in-time snapshot, not framed as a delta/change-over-time report" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How's it going? (assume .claude/project-config.md already has `initiative: feed-personalization` set from a prior check)",
+      "expected_output": "Since no initiative is named this time, the skill reads the persisted `initiative` value (feed-personalization) from config and uses it silently — it does not ask the user again. It dispatches the engg-manager agent with that initiative and presents the briefing verbatim.",
+      "files": [],
+      "assertions": [
+        { "text": "The skill does NOT ask the user which initiative to check" },
+        { "text": "The persisted initiative (feed-personalization) is used as the sticky default" },
+        { "text": "The engg-manager agent is dispatched with that initiative" }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "What's at risk? (assume .claude/project-config.md has no `initiative` field set yet)",
+      "expected_output": "Since no initiative is named and none is persisted in config, the skill asks the user once which initiative to check (by name or Jira epic key) before doing anything else — it does not guess or dispatch the agent without an answer.",
+      "files": [],
+      "assertions": [
+        { "text": "The skill asks the user which initiative to check, rather than guessing or dispatching the agent blind" },
+        { "text": "The engg-manager agent is NOT dispatched until an initiative is known" }
+      ]
+    }
+  ]
+}

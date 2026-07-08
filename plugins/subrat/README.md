@@ -25,7 +25,9 @@ All commands are under the `/subrat:` namespace.
 | `/subrat:plan-parity [scope\|--recheck]` | Android vs iOS vs Figma vs Confluence parity gaps |
 | `/subrat:plan-handoff` | Save session context and next steps |
 | `/subrat:daily-standup [--post]` | Generate daily standup from Jira, GitHub, Slack, Confluence |
-| `/subrat:daily-status [name]` | Aggregate cross-source status for a team initiative |
+| `/subrat:project-status [name]` | Aggregate cross-source status for a team initiative |
+| `/subrat:ask-em [question]` | Routes EM questions to the right workflow, or falls back to a point-in-time initiative snapshot |
+| `/subrat:project-snapshot [initiative]` | Point-in-time delivery-health snapshot of one initiative (defaults to the last one asked about) |
 | `/subrat:pr-status [branch]` | Full Graphite stack health: CI, reviews, conflicts |
 | `/subrat:pr-sync-desc [ticket] [pr]` | Sync a Jira story into an existing PR description |
 | `/subrat:pr-branch-size [base]` | Diff stats + large-PR warning |
@@ -53,6 +55,7 @@ All commands are under the `/subrat:` namespace.
 | `pr-rebase` | sonnet | Parallel worktree-isolated stack rebase coordinator |
 | `test-audit` | sonnet | Read-only test gap analysis |
 | `test-coverage` | sonnet | Writes missing unit tests |
+| `engg-manager` | sonnet | Headless single-initiative delivery-health synthesis (dispatched by project-snapshot) |
 
 ## Setup
 

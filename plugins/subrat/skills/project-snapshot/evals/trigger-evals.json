@@ -1,0 +1,18 @@
+[
+  {"query": "how are my initiatives doing?", "should_trigger": true},
+  {"query": "what's at risk across my team's work right now", "should_trigger": true},
+  {"query": "am I on track this quarter?", "should_trigger": true},
+  {"query": "give me the delivery picture across everything I'm running", "should_trigger": true},
+  {"query": "who's blocked on my initiatives this week", "should_trigger": true},
+  {"query": "run my EM check", "should_trigger": true},
+  {"query": "give me an engineering status across all my projects", "should_trigger": true},
+  {"query": "how's the checkout initiative doing", "should_trigger": true},
+  {"query": "what did I do yesterday and today, any blockers?", "should_trigger": false},
+  {"query": "write up my standup for the morning sync", "should_trigger": false},
+  {"query": "what's changed with the checkout redesign since last week", "should_trigger": false},
+  {"query": "update me on the feed personalization initiative", "should_trigger": false},
+  {"query": "search jira for tickets mentioning OAuth token refresh", "should_trigger": false},
+  {"query": "post a message in #android-eng about the release", "should_trigger": false},
+  {"query": "summarize the #payments-infra slack channel from this week", "should_trigger": false},
+  {"query": "find the confluence doc about our deployment process", "should_trigger": false}
+]

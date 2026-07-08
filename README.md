@@ -59,7 +59,7 @@ All skills prompt you to create this file on first run if it's missing.
 | Command | What it does |
 |---------|--------------|
 | `/subrat:pr-raise` | Full PR pipeline: lint + test + API dump + staff review, then Graphite PR with Jira links |
-| `/subrat:pr-review` | Android + pre-PR P0/P1/P2 review gate (uses Opus model) |
+| `/subrat:pr-review` | Stack-adaptive review — auto-routes to the matching specialist, scores risk, scopes to changed lines, stages a GitHub review |
 | `/subrat:pr-ci-check` | Run ktlint + lint + test + apiDump scoped to changed Gradle modules |
 | `/subrat:pr-ci-fix` | Diagnose and fix red CI locally |
 | `/subrat:pr-comments-fix` | Fetch and fix all unresolved review comments |
@@ -83,13 +83,21 @@ All skills prompt you to create this file on first run if it's missing.
 | Command | What it does |
 |---------|--------------|
 | `/subrat:daily-standup` | Generate standup from Jira, GitHub, Slack, and Confluence |
-| `/subrat:daily-status` | Initiative status tracking |
+| `/subrat:project-status` | Initiative status tracking |
+| `/subrat:dd-dashboard-check` | Datadog dashboard health check (current vs. 7-14d baseline) |
+
+### Engineering Management
+
+| Command | What it does |
+|---------|--------------|
+| `/subrat:ask-em` | Routes EM questions to the right workflow, or falls back to a point-in-time snapshot of your current initiative |
 
 ### Testing
 
 | Command | What it does |
 |---------|--------------|
 | `/subrat:test-improve` | Add or improve unit test coverage for changed code |
+| `/subrat:analytics-impl` | Map an analytics spec doc to code, then write the events on approval |
 
 ### Utilities
 
@@ -101,6 +109,25 @@ All skills prompt you to create this file on first run if it's missing.
 | `/subrat:restore-backup` | Restore a previous session from backup |
 | `/subrat:pr-branch-size` | Show diff stats for current branch |
 | `/subrat:parallel-agents` | Orchestrate independent work across parallel background agents with live progress tracking |
+
+---
+
+## Review Agents
+
+`/subrat:pr-review` and `/subrat:pr-raise` auto-route to exactly one specialist per diff:
+
+| Agent | Stack |
+|-------|-------|
+| `android-staff` | Kotlin / Compose / Gradle |
+| `ios-staff` | Swift / SwiftUI / UIKit |
+| `frontend-staff` | React / Vue / Angular |
+| `backend-staff` | Python / Java / Go services |
+| `ai-staff` | Claude Code skills/agents/commands |
+| `general-staff` | Everything else (Rust, API contracts, infra, docs) |
+
+Two additive concern lenses — `qa-staff` (test strategy) and `analytics-staff` (instrumentation) — also run alongside the routed specialist whenever tests or tracking code change.
+
+Plus `design-staff` — invoked directly for UI/design reviews (Compose + SwiftUI, Material 3 / Apple HIG); not part of auto-routing. Full agent list (incl. pipeline coordinators like `ci-fix`, `pr-rebase`, `engg-manager`) in [`plugins/subrat/README.md`](plugins/subrat/README.md).
 
 ---
 
@@ -118,6 +145,6 @@ Shared logic lives in `plugins/subrat/references/` and is referenced by skills/a
 ## Notes
 
 - Requires Graphite (`gt`) for stacked-PR commands — falls back to `gh` where possible.
-- `/subrat:pr-review` uses the Opus model for deeper analysis.
+- Review depth (quick/standard/thorough) and model for `/subrat:pr-review` are chosen interactively each run, informed by an automatic change-risk score.
 - `your-org.atlassian.net` is the default Jira cloud — override via `jira_cloud_id` in `project-config.md`.
 - GitHub org and repo are auto-detected from `git remote get-url origin`.

@@ -1,6 +1,6 @@
 # Slack Output Formatting
 
-Referenced by: `daily-standup`, `daily-status`.
+Referenced by: `daily-standup`, `project-status`.
 
 Rules for formatting skill output that will be posted or pasted into Slack.
 

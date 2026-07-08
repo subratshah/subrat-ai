@@ -1,6 +1,6 @@
 # Four-Source Parallel Fetch
 
-Referenced by: `daily-standup`, `daily-status`.
+Referenced by: `daily-standup`, `project-status`.
 
 Both skills pull data from Jira, Confluence, Slack, and GitHub. This file describes the shared scaffold — tool choice, concurrency rule, and de-duplication logic. Each skill supplies its own queries and lookback window.
 
