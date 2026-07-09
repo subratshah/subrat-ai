@@ -1,6 +1,19 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "subrat",
-  "description": "Android engineering toolkit — PR pipeline, code review, planning, daily workflow, and testing. All commands under the /subrat: namespace.",
+  "description": "Multi-stack engineering toolkit — PR pipeline, code review, planning, daily workflow, and testing across Android, iOS, frontend, and backend (Android CI checks via ktlint/apiDump remain Kotlin-specific). All commands under the /subrat: namespace.",
   "version": "2.0.0",
-  "author": { "name": "Subrat Shah" }
+  "author": { "name": "Subrat Shah" },
+  "license": "MIT",
+  "keywords": [
+    "android",
+    "ios",
+    "frontend",
+    "backend",
+    "pr-review",
+    "code-review",
+    "planning",
+    "graphite",
+    "engineering-manager"
+  ]
 }

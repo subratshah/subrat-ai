@@ -1,0 +1,17 @@
+[
+  {"query": "review this PR, it touches src/handlers/refund.rs with an unsafe transmute block", "should_trigger": true},
+  {"query": "review this Terraform module for our new S3 bucket policy", "should_trigger": true},
+  {"query": "can you review this Dockerfile and CI YAML change", "should_trigger": true},
+  {"query": "review this OpenAPI/GraphQL schema change for backward compatibility", "should_trigger": true},
+  {"query": "review this README update for accuracy", "should_trigger": true},
+  {"query": "review this Go service change, not sure who normally owns Go here", "should_trigger": true},
+  {"query": "review this diff, I don't think it's Android, iOS, frontend, or backend — not sure what it is", "should_trigger": true},
+  {"query": "review this PR, it's a Kotlin ViewModel and Jetpack Compose screen change", "should_trigger": false},
+  {"query": "review this Swift/SwiftUI view model diff for retain cycles", "should_trigger": false},
+  {"query": "review this React component diff with a new useEffect hook", "should_trigger": false},
+  {"query": "review this Python Flask handler that queries the payments database", "should_trigger": false},
+  {"query": "review this Java Spring Boot controller change", "should_trigger": false},
+  {"query": "review this Angular service and component diff", "should_trigger": false},
+  {"query": "review this SKILL.md and agent frontmatter change for a Claude Code plugin", "should_trigger": false},
+  {"query": "review the test file changes for flakiness and mocking discipline", "should_trigger": false}
+]

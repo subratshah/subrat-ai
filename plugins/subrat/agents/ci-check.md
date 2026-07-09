@@ -2,7 +2,7 @@
 name: ci-check
 description: "Run Android CI checks (ktlint + lint + test + apiDump) scoped to changed Gradle modules. Mirrors the CI lint + unit-test jobs exactly. Used as a verification gate by /subrat:pr-raise, /subrat:pr-comments-fix, and /subrat:pr-ci-fix."
 tools: Bash, Glob, Grep, Read, Monitor
-model: sonnet
+model: haiku
 color: cyan
 ---
 

@@ -1,7 +1,7 @@
 ---
 description: Auto-detects the stack/content-type of a PR or local diff and routes it to the right specialist (android-staff, ios-staff, frontend-staff, backend-staff, ai-staff, or general-staff), plus additive concern lenses (qa-staff when tests change, analytics-staff when tracking changes). Also doubles as the blocking pre-PR review gate for /subrat:pr-raise (P0s must be fixed before raising). Handles architecture questions and design reviews.
 argument-hint: "[pr-url|pr-number|question] [low|med|high]"
-allowed-tools: [Bash, Read, Glob, Grep, Agent]
+allowed-tools: [Bash, Read, Glob, Grep, Agent, AskUserQuestion, PushNotification]
 ---
 
 Classify the diff's stack, route to exactly one specialist agent, and orchestrate the parallel review fan-out described in `references/review-contract.md`.
@@ -50,18 +50,7 @@ Produces a **PASS** or **BLOCKED** verdict plus specific findings (file+line+req
 
 ## Stack classification
 
-Classify the changed-file list (from Mode detection step, never truncated, never inferred from repo name) into **exactly one** of six specialists:
-
-| Signal in changed files | Specialist |
-|---|---|
-| `.kt`, `.kts`, `build.gradle(.kts)`, `settings.gradle(.kts)`, `AndroidManifest.xml` | `android-staff` |
-| `.swift`, `Package.swift`, `*.xcodeproj`/`*.xcworkspace`, `Podfile` | `ios-staff` |
-| `.ts`/`.tsx`/`.js`/`.jsx` with a `package.json` depending on React/Vue/Angular, plus component/page/view directories | `frontend-staff` |
-| API/service/repository/handler directories, `.py`/`.java` (non-Android)/`.go` service files, `pom.xml`, `requirements.txt`, DB migration files | `backend-staff` |
-| YAML frontmatter + `SKILL.md`/`AGENTS.md`/`*.prompt.md` naming, numbered `## Step` sections, tool-call syntax, `registry.json`/`evals.json`-shaped manifests | `ai-staff` |
-| Everything else — Rust, API-contract-only specs, infra/config, docs, mixed, or unknown | `general-staff` |
-
-Classify from **file content and paths only — never from repo name.** Pick a specialist only when the diff is **predominantly** its domain. **Disambiguation** — when a file's role is ambiguous from extension alone (e.g. a Node backend vs. a React frontend both using `.ts`), open it and check its actual structure (route/controller/service layout vs. component/page layout) before deciding. A diff spanning multiple domains still gets exactly **one** specialist — `general-staff` is the generalist fallback for mixed/ambiguous diffs. Only one rubric is ever active per review; the other specialists are never invoked in the same pass.
+Classify the changed-file list (from Mode detection step, never truncated, never inferred from repo name) into **exactly one** of six specialists, per the shared routing table in `../references/stack-classification.md` — do not duplicate that table here.
 
 Immediately after selecting the specialist, call PushNotification with `message: "Detected: <stack/rubric> → routing to <specialist>"` and `status: "proactive"` — before doing any further work, since the parallel review below can take a while.
 

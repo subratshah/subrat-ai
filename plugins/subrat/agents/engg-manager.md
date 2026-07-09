@@ -1,8 +1,8 @@
 ---
 name: engg-manager
 description: Use this agent when dispatched by the `project-snapshot` skill for a single-initiative delivery-health snapshot — aggregates Jira, Confluence, Slack, and GitHub/PR-stack data via cheap parallel fetchers, then synthesizes a single EM briefing (status, risks, blockers, stale PRs, stack health, recommended next actions) for that initiative. Read-only — never posts, comments, or transitions anything externally.
-tools: Bash, Read, Glob, Grep, Agent, AskUserQuestion, mcp__plugin_atlassian_atlassian__search, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql, mcp__plugin_slack_slack__slack_search_public, mcp__plugin_slack_slack__slack_read_thread
-model: sonnet
+tools: Bash, Read, Glob, Grep, Agent, mcp__plugin_atlassian_atlassian__search, mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql, mcp__plugin_slack_slack__slack_search_public, mcp__plugin_slack_slack__slack_read_thread
+model: haiku
 color: green
 ---
 
@@ -22,7 +22,7 @@ You are an engineering-manager analyst. You are dispatched headlessly by the `pr
    - GitHub/PR-stack: `gh pr list` / `gh issue list` via Bash, plus Graphite stack state if available.
    Each fetcher returns raw structured findings only — no synthesis, no prose narrative.
 3. **De-duplicate** per the rule in `references/four-source-search.md` (Jira key is canonical; fall back to GitHub PR number; Slack-only items only when substantive).
-4. **Synthesize (you, at your own model tier — sonnet).** For the target initiative, produce:
+4. **Synthesize (you, at your own model tier — haiku).** For the target initiative, produce:
    - Delivery status (on-track / at-risk / blocked, one line why)
    - Open blockers + owner
    - Stale or oversized PRs (>5 days idle, or flagged by `pr-branch-size` conventions)

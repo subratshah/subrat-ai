@@ -1,7 +1,7 @@
 ---
 description: Audit test gaps for new or modified code, then ask before writing the missing tests. Phase 1 is always read-only; tests are only written after explicit approval.
 argument-hint: "[file|:module]"
-allowed-tools: [Bash, Glob, Grep, Read, Write, Edit, Agent, Monitor, PushNotification]
+allowed-tools: [Bash, Glob, Grep, Read, Agent, Monitor, PushNotification]
 ---
 
 - Changed source files: !`git diff --name-only $(git merge-base HEAD origin/main 2>/dev/null) 2>/dev/null | grep 'src/main'`

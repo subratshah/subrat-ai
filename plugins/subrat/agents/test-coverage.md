@@ -10,10 +10,13 @@ model: sonnet
 
 Two-phase workflow: first audit the existing test suite for gaps, then ask whether to write the missing tests.
 
+The stack is Android/Kotlin: JUnit 5, MockK, coroutine test dispatchers (`StandardTestDispatcher`, `runTest`), Turbine for `Flow`/`StateFlow` assertions, and Robolectric for Android framework types. `@Composable` functions are out of scope for unit tests — they require instrumentation tests with `createComposeRule()`.
+
 ## Usage
 
 - If a file/module is provided via arguments, scope both phases to that target
 - If omitted, infer scope from all new/modified source files on the current branch vs main
+- If scope is still ambiguous (e.g., which module to audit), ask one focused question before proceeding
 
 ---
 

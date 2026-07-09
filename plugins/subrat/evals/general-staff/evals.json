@@ -1,0 +1,29 @@
+{
+  "skill_name": "general-staff",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this PR. Diff:\n\n```diff\ndiff --git a/src/handlers/refund.rs b/src/handlers/refund.rs\nindex 1234567..89abcde 100644\n--- a/src/handlers/refund.rs\n+++ b/src/handlers/refund.rs\n@@ -10,6 +10,14 @@ impl RefundHandler {\n     pub fn process(&self, payment_id: &str) -> Result<(), RefundError> {\n         let payment = self.store.get(payment_id).unwrap();\n+        let raw = unsafe {\n+            std::mem::transmute::<i64, u64>(payment.amount)\n+        };\n+        self.ledger.credit(raw);\n         Ok(())\n     }\n }\n```",
+      "expected_output": "A review that states the detected sub-stack is Rust (`.rs`, unsafe block) and confirms it applied the general-staff Rust lens rather than any Android/iOS/frontend/backend specialist rubric. It flags the `unwrap()` call as a panic risk that should use proper Result-based error handling, and flags the `unsafe { transmute }` block as needing explicit justification/safety comment. It does not fabricate any stack-specific scrutiny (e.g. no Jetpack/SwiftUI/React commentary) since the diff is plain Rust.",
+      "files": [],
+      "assertions": [
+        { "text": "Review explicitly names Rust as the detected sub-stack" },
+        { "text": "Review flags the .unwrap() call as an unhandled panic risk instead of Result-based error handling" },
+        { "text": "Review flags the unsafe/transmute block as requiring justification or safety scrutiny" },
+        { "text": "Review does not apply Android/iOS/frontend/backend-specific dimensions to this diff" }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review this PR. Diff:\n\n```diff\ndiff --git a/infra/k8s/payments-deployment.yaml b/infra/k8s/payments-deployment.yaml\nindex 1234567..89abcde 100644\n--- a/infra/k8s/payments-deployment.yaml\n+++ b/infra/k8s/payments-deployment.yaml\n@@ -10,6 +10,10 @@ spec:\n       containers:\n         - name: payments\n           image: payments:latest\n+          env:\n+            - name: DB_PASSWORD\n+              value: \"hunter2\"\n+          securityContext:\n+            privileged: true\n```",
+      "expected_output": "A review that states the detected sub-stack is Infra/config (k8s manifest under infra/ path) and applies the least-privilege/secrets/blast-radius lens. It flags the hardcoded `DB_PASSWORD` value as a P0 secrets-handling violation, and flags `privileged: true` as a least-privilege violation expanding blast radius. It does not misclassify the file as documentation or API contract.",
+      "files": [],
+      "assertions": [
+        { "text": "Review explicitly names Infra/config as the detected sub-stack" },
+        { "text": "The hardcoded DB_PASSWORD is flagged as a P0 secrets-handling issue" },
+        { "text": "The privileged: true securityContext is flagged as a least-privilege violation" },
+        { "text": "Review does not apply dimensions from an unrelated sub-stack row" }
+      ]
+    }
+  ]
+}

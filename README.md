@@ -1,6 +1,6 @@
 # subrat-ai
 
-Claude Code plugin suite for Android engineers — one plugin, all capabilities.
+Claude Code plugin suite for multi-stack engineering teams (Android, iOS, frontend, backend) — one plugin, all capabilities.
 
 ---
 
@@ -59,7 +59,7 @@ All skills prompt you to create this file on first run if it's missing.
 | Command | What it does |
 |---------|--------------|
 | `/subrat:pr-raise` | Full PR pipeline: lint + test + API dump + staff review, then Graphite PR with Jira links |
-| `/subrat:pr-review` | Stack-adaptive review — auto-routes to the matching specialist, scores risk, scopes to changed lines, stages a GitHub review |
+| `/subrat:pr-review` | Auto-detects stack/content and routes to the matching specialist (`android-staff`, `ios-staff`, `frontend-staff`, `backend-staff`, `ai-staff`, or `general-staff`) plus additive `qa-staff`/`analytics-staff` lenses — scores risk, scopes to changed lines, stages a GitHub review |
 | `/subrat:pr-ci-check` | Run ktlint + lint + test + apiDump scoped to changed Gradle modules |
 | `/subrat:pr-ci-fix` | Diagnose and fix red CI locally |
 | `/subrat:pr-comments-fix` | Fetch and fix all unresolved review comments |

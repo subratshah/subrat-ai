@@ -2,12 +2,22 @@
 name: dd-dashboard-check
 description: Analyse any Datadog dashboard health — reads the dashboard's widgets, runs current (24h) vs baseline (7-14d) comparisons, and outputs a ✅/⚠️/🔴 health card with deltas. Pass a dashboard URL or omit to reuse the last one. Use when checking ramp health, release stability, or any monitored feature.
 argument-hint: "[dashboard-url] [--baseline <Nd>] [--slack <channel-id>]"
-allowed-tools: [mcp__plugin_datadog_mcp__get_datadog_dashboard, mcp__plugin_datadog_mcp__aggregate_rum_events, mcp__plugin_datadog_mcp__aggregate_spans, mcp__plugin_datadog_mcp__get_datadog_metric, Bash]
+allowed-tools: [mcp__plugin_datadog_mcp__get_datadog_dashboard, mcp__plugin_datadog_mcp__aggregate_rum_events, mcp__plugin_datadog_mcp__aggregate_spans, mcp__plugin_datadog_mcp__get_datadog_metric, mcp__plugin_slack_slack__slack_send_message, Bash]
 ---
 
 ## Goal
 
 Read any Datadog dashboard, extract its widget queries and thresholds, compare current (last 24h) vs baseline (7-14d ago), and output a structured health card. Generic — works for RUM, APM, or metric dashboards.
+
+---
+
+## Prerequisite
+
+This skill requires the Datadog MCP server (`plugin:datadog:mcp`) to be connected. Before Step 1,
+verify the Datadog tools (e.g. `get_datadog_dashboard`) are available. If they are not — rather
+than failing partway through with a confusing tool-not-found error — stop immediately and tell the
+user clearly: "The Datadog MCP server isn't connected. Please connect/authorize it (see the
+`datadog:ddsetup` skill) before running this again."
 
 ---
 
@@ -129,17 +139,20 @@ passed, just present the chosen format to the user in chat.
 
 ## Step 6 — Post to Slack (optional)
 
-If `--slack <channel-id>` was passed AND `$SLACK_BOT_TOKEN` is set in the environment, post the
-output chosen in Step 5 (full metrics report or ramp readout — not necessarily the raw Step 4 table):
+If `--slack <channel-id>` was passed, post the output chosen in Step 5 (full metrics report or
+ramp readout — not necessarily the raw Step 4 table) using the Slack MCP tool:
 
-```bash
-curl -s -X POST https://slack.com/api/chat.postMessage \
-  -H "Authorization: Bearer $SLACK_BOT_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d "{\"channel\":\"<channel-id>\",\"text\":\"$(echo "$CHOSEN_OUTPUT" | sed 's/"/\\"/g')\"}"
+```
+slack_send_message(
+  channel_id="<channel-id>",
+  message="<CHOSEN_OUTPUT>"
+)
 ```
 
-Check `ok` in the response. If `false`, print the error but do not fail the skill.
+Pass `CHOSEN_OUTPUT` as-is (multi-line, with its own quotes/backticks) — the MCP tool call takes
+it as a normal string parameter, so there is no manual JSON-escaping step to get wrong. Do not
+hand-build a JSON payload or shell out via `curl`/`Bash` for this. If the call fails, print the
+error but do not fail the skill.
 
 ---
 

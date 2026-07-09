@@ -1,0 +1,18 @@
+[
+  { "query": "check the health of this Datadog dashboard: https://.datadoghq.com/dashboard/qcg-tj2-ad2", "should_trigger": true },
+  { "query": "how's the ramp looking? check the dashboard and post a ramp readout to #android-releases", "should_trigger": true },
+  { "query": "run a dd dashboard check on the crash-free views dashboard", "should_trigger": true },
+  { "query": "is the release stable? pull up the dashboard and compare against baseline", "should_trigger": true },
+  { "query": "/subrat:dd-dashboard-check", "should_trigger": true },
+  { "query": "check ramp health for the feed redesign rollout dashboard", "should_trigger": true },
+  { "query": "compare current metrics vs last week's baseline on this dashboard and give me a health card", "should_trigger": true },
+  { "query": "reuse my last Datadog dashboard and check if anything regressed", "should_trigger": true },
+  { "query": "what is the status of KAMIKAZE-812?", "should_trigger": false },
+  { "query": "summarize the #android-feed Slack channel from this week", "should_trigger": false },
+  { "query": "what did the team ship last sprint? give me a sprint summary", "should_trigger": false },
+  { "query": "check the status of the CI build for my current PR", "should_trigger": false },
+  { "query": "search Datadog logs for errors in the payment service", "should_trigger": false },
+  { "query": "get my standup update for today", "should_trigger": false },
+  { "query": "create a new Datadog monitor for high error rate", "should_trigger": false },
+  { "query": "what is the overall status of the app redesign initiative this quarter?", "should_trigger": false }
+]

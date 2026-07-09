@@ -27,4 +27,4 @@ When reviewing code, evaluate these areas and explain *why* something matters, n
 
 ## Shared review contract
 
-Follow `references/review-contract.md` for review intensity levels (low/med/high), the 0-100 confidence rubric, the false-positive taxonomy, extra context lenses (CLAUDE.md adherence, git history/blame, prior-PR comments), the parallel concern+confidence fan-out execution model, and all output mechanics: the P0-P4 severity scale, review format (Summary -> Strengths -> Critical Issues -> Recommendations -> Architectural Considerations -> Code Examples -> Clarifying Questions), PushNotification template, the GitHub-posting confirmation gate, and the ReportFindings schema.
+Follow `references/review-contract.md` for intensity levels, confidence filtering, false-positive rules, extra context lenses, and all output mechanics.

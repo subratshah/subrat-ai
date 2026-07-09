@@ -1,6 +1,6 @@
 # subrat plugin
 
-Android engineering toolkit — PR pipeline, code review, planning, daily workflow, and testing.
+Multi-stack engineering toolkit (Android, iOS, frontend, backend) — PR pipeline, code review, planning, daily workflow, and testing.
 
 All commands are under the `/subrat:` namespace.
 
@@ -10,13 +10,14 @@ All commands are under the `/subrat:` namespace.
 |---------|---------|
 | `/subrat:help` | List all available commands grouped by domain |
 | `/subrat:pr-raise [base]` | Full pipeline: lint + tests + API dump + staff review, then Graphite PR with Jira links |
-| `/subrat:pr-review [pr\|question]` | Code review on a PR or local diff — auto-detects stack, routes to the matching specialist; runs a quality gate, scores change risk to recommend review depth (intensity+model), scopes findings to actually-changed lines, and stages your selected findings as a pending GitHub review for you to submit |
+| `/subrat:pr-review [pr\|question]` | Auto-detects stack/content-type and routes to the matching specialist (`android-staff`, `ios-staff`, `frontend-staff`, `backend-staff`, `ai-staff`, or `general-staff`) plus additive `qa-staff`/`analytics-staff` lenses; runs a quality gate, scores change risk to recommend review depth (intensity+model), scopes findings to actually-changed lines, and stages your selected findings as a pending GitHub review for you to submit |
 | `/subrat:pr-ci-check [:modules]` | Run ktlint + lint + tests + apiDump scoped to changed modules |
 | `/subrat:pr-ci-fix [pr]` | Diagnose and fix CI failures locally |
 | `/subrat:pr-comments-fix [pr]` | Fetch and fix unresolved PR review comments |
 | `/subrat:pr-rebase [--push]` | Rebase Graphite stack using parallel worktree agents |
 | `/subrat:pr-pre-push [base]` | Pre-push summary gate before any `gt submit` or `git push` |
 | `/subrat:test-improve [file\|:module]` | Write missing unit tests for changed code |
+| `/subrat:design-review [figma-link\|screenshot-path\|ui-description]` | Typed-only entry point for a deep design/UI review — dispatches `design-staff` directly (not part of auto-routing) |
 | `/subrat:analytics-impl [spec\|url] [ios-path]` | Map an analytics spec doc to code, then write the events on approval |
 | `/subrat:plan-ticket <ticket>` | Break a Jira story into child tickets |
 | `/subrat:plan-execution [prd] [hld] [figma]` | Generate execution-plan.md from Confluence/Figma |
@@ -26,6 +27,8 @@ All commands are under the `/subrat:` namespace.
 | `/subrat:plan-handoff` | Save session context and next steps |
 | `/subrat:daily-standup [--post]` | Generate daily standup from Jira, GitHub, Slack, Confluence |
 | `/subrat:project-status [name]` | Aggregate cross-source status for a team initiative |
+| `/subrat:daily-status [name]` | Deprecated alias for `/subrat:project-status` (backward compatibility only) |
+| `/subrat:dd-dashboard-check [url] [--baseline <Nd>] [--slack <channel>]` | Datadog dashboard health check — current (24h) vs 7-14d baseline, ✅/⚠️/🔴 health card |
 | `/subrat:ask-em [question]` | Routes EM questions to the right workflow, or falls back to a point-in-time initiative snapshot |
 | `/subrat:project-snapshot [initiative]` | Point-in-time delivery-health snapshot of one initiative (defaults to the last one asked about) |
 | `/subrat:pr-status [branch]` | Full Graphite stack health: CI, reviews, conflicts |
@@ -49,13 +52,15 @@ All commands are under the `/subrat:` namespace.
 | `qa-staff` | opus | Test strategy/quality review — additive concern lens (engages when tests change); delegates test authoring to test-coverage |
 | `analytics-staff` | opus | Analytics/instrumentation review + spec-to-code implementation — additive concern lens (engages when tracking changes) |
 | `ci-check` | sonnet | Runs lint + tests + apiDump scoped to changed modules |
-| `ci-fix` | sonnet | Diagnoses and fixes CI failures |
-| `pr-comments-fix` | sonnet | Fetches and fixes unresolved PR review comments |
-| `pr-raise` | sonnet | Full PR pipeline coordinator |
-| `pr-rebase` | sonnet | Parallel worktree-isolated stack rebase coordinator |
-| `test-audit` | sonnet | Read-only test gap analysis |
-| `test-coverage` | sonnet | Writes missing unit tests |
+| `rebase-branch` | sonnet | Rebases one branch in an isolated worktree; dispatched in parallel (one per branch) by `/subrat:pr-rebase` |
+| `test-coverage` | sonnet | Audits test gaps, then — with approval — writes the missing unit tests |
 | `engg-manager` | sonnet | Headless single-initiative delivery-health synthesis (dispatched by project-snapshot) |
+
+## Playgrounds
+
+| Playground | Purpose |
+|---|---|
+| [`architecture-rethink.html`](../../.claude/playgrounds/architecture-rethink.html) | Interactive decision-guide + architecture visualizer for this plugin's own command/skill/agent migration — walk the archetype decision model and see the before/after capability map |
 
 ## Setup
 

@@ -1,6 +1,6 @@
 ---
 name: plan-handoff
-description: Generate and save a typed handoff block — captures session approach, decisions, and next steps so the next agent or session picks up with full context and zero lost-in-translation. Use when finishing a session, before /compact, or to pass structured context to a sub-agent. Triggers: "save my context", "save session", "wrapping up", "end of session", "I'm done for now", "before I compact", "save progress", "hand off to next agent", "pass context", "create a handoff", "summarize what we did", "what did we do this session", "capture session context", "what was I working on", "catch me up", "what did the last session do", "show previous handoff", "what's the handoff from yesterday". At session start, if .claude/handoff.md exists, read it automatically for prior context.
+description: Generate and save a typed handoff block — captures session approach, decisions, and next steps so the next agent or session picks up with full context and zero lost-in-translation. Use when finishing a session, before /compact, or to pass structured context to a sub-agent. Triggers: "save my context", "save session", "wrapping up", "end of session", "I'm done for now", "before I compact", "save progress", "hand off to next agent", "pass context", "create a handoff", "summarize what we did", "what did we do this session", "capture session context", "what was I working on", "catch me up", "what did the last session do", "show previous handoff", "what's the handoff from yesterday".
 allowed-tools: [Bash, Read, Write, Glob]
 ---
 
@@ -9,6 +9,13 @@ allowed-tools: [Bash, Read, Write, Glob]
 Captures what was done, how, and why — typed and structured so the next session doesn't
 have to reverse-engineer it from git. Mirrors the Endzone "structured handoffs" pattern
 (#323 by Perumal Palani) for Claude Code sessions.
+
+A SessionStart hook (`hooks/hooks.json`) surfaces `.claude/handoff.md` automatically at the
+start of a new session, on `/clear`, and on `/compact` — this skill only writes that file;
+the hook is what makes it show up automatically.
+
+**Distinct from daily-standup:** daily-standup is a personal Done/Doing/Blockers update;
+plan-handoff captures structured session handoff context for continuation.
 
 ---
 
@@ -112,7 +119,7 @@ After writing, output this summary:
 ── Setup (add to project CLAUDE.md once) ──────────────────────
 ## Handoff
 - Before running /compact, run /subrat:plan-handoff to save session context.
-- At session start, if .claude/handoff.md exists, read it for prior context.
+- .claude/handoff.md is surfaced automatically at session start via the plugin's SessionStart hook.
 - To recall a past handoff: "show handoff from <date>" — reads .claude/handoffs/.
 ────────────────────────────────────────────────────────────────
 ```
