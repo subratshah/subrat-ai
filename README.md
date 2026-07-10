@@ -145,6 +145,6 @@ Shared logic lives in `plugins/subrat/references/` and is referenced by skills/a
 ## Notes
 
 - Requires Graphite (`gt`) for stacked-PR commands — falls back to `gh` where possible.
-- Review depth (quick/standard/thorough) and model for `/subrat:pr-review` are chosen interactively each run, informed by an automatic change-risk score.
+- Review depth for `/subrat:pr-review` defaults to **med** (sonnet) and is set non-interactively — pass `low`/`med`/`high` to override, or a 🟠 High/🔴 Critical automatic change-risk score auto-escalates to high; the model follows the resolved depth.
 - `your-org.atlassian.net` is the default Jira cloud — override via `jira_cloud_id` in `project-config.md`.
 - GitHub org and repo are auto-detected from `git remote get-url origin`.

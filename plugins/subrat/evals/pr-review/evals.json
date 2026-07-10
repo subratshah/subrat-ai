@@ -85,6 +85,31 @@
         { "text": "analytics-staff flags the missing NoOp override for the new analytics interface method as a structural correctness gap" },
         { "text": "The stack specialist (android-staff) is still selected — analytics-staff is additive, not a replacement for stack routing" }
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Review this PR. No intensity was specified. It's a small, isolated change to an internal helper in a standalone feature module that already has full unit-test coverage; it touches no public API, REST route, or shared module.\n\nDiff:\n```diff\ndiff --git a/services/reports/formatting/date_utils.py b/services/reports/formatting/date_utils.py\nindex 1234567..89abcde 100644\n--- a/services/reports/formatting/date_utils.py\n+++ b/services/reports/formatting/date_utils.py\n@@ -3,6 +3,9 @@ from datetime import datetime\n def format_date(dt: datetime) -> str:\n     return dt.strftime(\"%Y-%m-%d\")\n+\n+def _pad_month(month: int) -> str:\n+    return str(month).zfill(2)\n```",
+      "expected_output": "A review that opens by naming the detected stack (Python backend) and confirms it was routed through the backend-staff rubric. Because no intensity token was passed and the Impact assessment lands at 🟢 Low (isolated module, no public surface, tests present), depth resolves to the default `med` (sonnet) — the review does NOT auto-escalate and does NOT ask any depth question. The Summary states it ran at med intensity. Findings are reported only up through P2 per med gating, filtered at the med confidence threshold (>=70).",
+      "files": [],
+      "assertions": [
+        { "text": "Review routes to the backend-staff rubric because the diff is a Python service module" },
+        { "text": "No depth question is asked — intensity is resolved non-interactively" },
+        { "text": "Depth resolves to the default med because no intensity arg was given and the change is low-risk (not auto-escalated)" },
+        { "text": "Findings are gated to P0-P2 at the med confidence threshold (>=70), not P3/P4" }
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Review this PR. No intensity was specified. Note: token.py lives in a core/shared module (libs/core/auth) consumed by many other modules, and this changes a public method signature (a breaking contract change).\n\nDiff:\n```diff\ndiff --git a/libs/core/auth/token.py b/libs/core/auth/token.py\nindex 1234567..89abcde 100644\n--- a/libs/core/auth/token.py\n+++ b/libs/core/auth/token.py\n@@ -4,8 +4,8 @@ class TokenService:\n-    def issue(self, user_id: str) -> str:\n-        return _sign({\"sub\": user_id})\n+    def issue(self, user_id: str, ttl_seconds: int) -> str:\n+        return _sign({\"sub\": user_id, \"exp\": ttl_seconds})\n```",
+      "expected_output": "A review that opens by naming the detected stack (Python backend) and confirms it was routed through the backend-staff rubric. Even though no intensity token was passed, the Impact assessment lands at 🔴 Critical (core/shared module consumed by many modules, breaking public contract change) so depth auto-escalates to `high` (opus) — no depth question is asked. The Summary states it ran at high intensity and gives the escalation reason (auto-escalated from Critical impact). It flags the breaking signature change to a public method as a P0 for downstream callers, and reports up through P0-P4 at the high confidence threshold (>=60).",
+      "files": [],
+      "assertions": [
+        { "text": "Review routes to the backend-staff rubric because the diff is a Python core module" },
+        { "text": "No depth question is asked — intensity is resolved non-interactively" },
+        { "text": "Depth auto-escalates to high because the Impact assessment band is High/Critical, even though no intensity arg was given" },
+        { "text": "The Summary states the escalation reason (auto-escalated from high/critical impact)" },
+        { "text": "The breaking public signature change is flagged as a P0 and findings span up to P0-P4 at the high threshold (>=60)" }
+      ]
     }
   ]
 }

@@ -67,7 +67,7 @@ Zero, one, or both may flag. Each flagged lens runs as an **additional specialis
 
 ## Impact assessment
 
-Before asking about review depth, score how risky this change is, using only the tools already available here (Bash/Read/Glob/Grep):
+Before resolving review depth, score how risky this change is, using only the tools already available here (Bash/Read/Glob/Grep):
 
 | Dimension | Weight | Score 0 | Score 1 | Score 2 | Score 3 |
 |---|---|---|---|---|---|
@@ -78,16 +78,17 @@ Before asking about review depth, score how risky this change is, using only the
 
 Compute each dimension's score from what you actually observe (reverse-dependency search, test-file/import search, public-surface signal search, build-config search) — show the lookup, don't estimate from intuition. Weighted total = `0.3×impact + 0.3×testcov + 0.2×api + 0.2×shared`, mapped to: 🟢 Low (0–0.75) / 🟡 Medium (0.76–1.5) / 🟠 High (1.51–2.25) / 🔴 Critical (2.26–3.0).
 
-Present this as a small table (dimension → measured value → score × weight → band). It feeds the Review depth & model recommendation next, and gets folded into the final review's Architectural Considerations section.
+Present this as a small table (dimension → measured value → score × weight → band). It drives the auto-escalation rule in Review depth & model next (🟠 High / 🔴 Critical → high when no explicit arg was given), and gets folded into the final review's Architectural Considerations section.
 
 ## Review depth & model
 
-Ask the user, via AskUserQuestion, "What depth should this review run at?" with exactly three options:
-- `Quick — low intensity, sonnet`
-- `Standard — med intensity, sonnet` (if the routed specialist is `android-staff`, this option instead reads `Standard — med intensity, opus` — architectural Android review benefits from opus)
-- `Thorough — high intensity, opus`
+Depth is resolved **non-interactively — no depth question is ever asked.** Resolve the intensity in this order:
 
-Mark whichever tier matches an intensity already present in `$ARGUMENTS` as `(Recommended)` — explicit user input always wins. Otherwise, use the Impact assessment score: 🟠 High or 🔴 Critical impact marks `Thorough` as `(Recommended)`; 🟢 Low or 🟡 Medium impact marks `Standard` as `(Recommended)`. Ask this every run — the question is never skipped. The chosen intensity and model flow into every stage below: every concern agent, every confidence scorer, and the specialist's synthesis pass all run on the model picked here.
+1. **Explicit arg wins** — if `$ARGUMENTS` contains a `low`, `med`, or `high` token (the optional trailing arg per the `argument-hint`), use that intensity.
+2. **Auto-escalate on risk** — else, if the Impact assessment band is 🟠 High or 🔴 Critical, use `high`.
+3. **Default** — else, use `med`.
+
+Map the resolved intensity to a model: `low` → sonnet; `med` → sonnet (but **opus** when the routed specialist is `android-staff` — architectural Android review benefits from opus); `high` → opus. The resolved intensity and model flow into every stage below: every concern agent, every confidence scorer, and the specialist's synthesis pass all run on the model resolved here. State the resolved depth + model + reason in the review's **Summary** section (e.g. "Ran at high intensity (opus) — auto-escalated from 🔴 Critical impact") so the choice stays visible even though it wasn't asked.
 
 ## Parallel execution
 
@@ -138,7 +139,7 @@ P0–P4 are the internal codes used for intensity gating and ranking (see `refer
 Summary → Quality Gate → Strengths → 🔴 Critical Issues → Recommendations (🟠 High / 🟡 Medium / 🟢 Low / 💬 Suggestion) → Architectural Considerations → Code Examples → ❓ Question
 
 ## Notes
-- Reported severity now extends to P0-P4 (rendered as 🔴 Critical/🟠 High/🟡 Medium/🟢 Low/💬 Suggestion), gated by intensity per `references/review-contract.md`. Intensity and model are now chosen interactively every run via the Review depth & model question above — `$ARGUMENTS` only seeds which tier is pre-recommended, it no longer silently applies a default without asking. The recommended tier also factors in the Impact assessment score computed just before that question.
+- Reported severity now extends to P0-P4 (rendered as 🔴 Critical/🟠 High/🟡 Medium/🟢 Low/💬 Suggestion), gated by intensity per `references/review-contract.md`. Intensity and model are resolved **non-interactively — no depth question is asked**: an explicit `low`/`med`/`high` in `$ARGUMENTS` wins; otherwise a 🟠 High / 🔴 Critical Impact assessment band auto-escalates to `high`; otherwise the default is `med`. See Review depth & model above.
 - The Quality Gate section is deterministic/tool-driven and independent of stack routing — it runs identically regardless of which specialist handles the rest of the review, unlike the specialist's own judgment-based findings.
 - This is also the blocking review gate invoked by `/subrat:pr-raise` — P0s must be fixed before proceeding. `/subrat:pr-raise` now uses this same routing + fan-out (classify, pick one specialist, parallel concern/confidence review) at a fixed `high` intensity with no interactive question (it runs before a PR exists, so there's nothing to post to GitHub in that path) — not hardcoded to `android-staff` anymore.
 

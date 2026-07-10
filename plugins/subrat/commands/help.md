@@ -9,7 +9,7 @@ description: List all available /subrat:* commands grouped by domain.
 | Command | Purpose |
 |---------|---------|
 | `/subrat:pr-raise` | Full pipeline — lint + tests + API dump + staff review, then Graphite PR with Jira links |
-| `/subrat:pr-review` | Auto-detects stack/content-type and routes to the matching specialist (`android-staff`, `ios-staff`, `frontend-staff`, `backend-staff`, `ai-staff`, or `general-staff`) plus additive `qa-staff`/`analytics-staff` lenses; also the blocking pre-PR gate for `pr-raise` (P0s must be fixed before raising) |
+| `/subrat:pr-review [pr\|question] [low\|med\|high]` | Auto-detects stack/content-type and routes to the matching specialist (`android-staff`, `ios-staff`, `frontend-staff`, `backend-staff`, `ai-staff`, or `general-staff`) plus additive `qa-staff`/`analytics-staff` lenses; depth defaults to med (pass `low\|med\|high` to override); also the blocking pre-PR gate for `pr-raise` (P0s must be fixed before raising) |
 | `/subrat:pr-ci-check` | Run lint + tests + API dump scoped to changed Gradle modules |
 | `/subrat:pr-ci-fix [pr]` | Diagnose and fix CI failures on a PR locally |
 | `/subrat:pr-comments-fix [pr]` | Fetch and fix unresolved PR review comments (stacked PR support) |
@@ -68,7 +68,7 @@ description: List all available /subrat:* commands grouped by domain.
 | Agent | Calls |
 |-------|-------|
 | `pr-raise` | android-staff / ios-staff / frontend-staff / backend-staff / ai-staff / general-staff (routed by detected stack, incremental review) + additive concern lenses qa-staff (tests) / analytics-staff (tracking) |
-| `pr-review` | android-staff / ios-staff / frontend-staff / backend-staff / ai-staff / general-staff (routed by detected stack; runs a quality gate, scores change risk, asks depth+model each run, scopes findings to changed lines, checkbox-selects findings to stage as a pending GitHub review) + additive concern lenses qa-staff (tests) / analytics-staff (tracking) |
+| `pr-review` | android-staff / ios-staff / frontend-staff / backend-staff / ai-staff / general-staff (routed by detected stack; runs a quality gate, scores change risk, defaults to med depth / accepts low\|med\|high (auto-escalates on high risk), scopes findings to changed lines, checkbox-selects findings to stage as a pending GitHub review) + additive concern lenses qa-staff (tests) / analytics-staff (tracking) |
 | `pr-rebase` | per-branch worktree sub-agents (parallel) |
 | `pr-ci-fix` | pr-ci-check (verification gate) |
 | `pr-comments-fix` | pr-ci-check (verification gate) |

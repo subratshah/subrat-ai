@@ -10,7 +10,7 @@ All commands are under the `/subrat:` namespace.
 |---------|---------|
 | `/subrat:help` | List all available commands grouped by domain |
 | `/subrat:pr-raise [base]` | Full pipeline: lint + tests + API dump + staff review, then Graphite PR with Jira links |
-| `/subrat:pr-review [pr\|question]` | Auto-detects stack/content-type and routes to the matching specialist (`android-staff`, `ios-staff`, `frontend-staff`, `backend-staff`, `ai-staff`, or `general-staff`) plus additive `qa-staff`/`analytics-staff` lenses; runs a quality gate, scores change risk to recommend review depth (intensity+model), scopes findings to actually-changed lines, and stages your selected findings as a pending GitHub review for you to submit |
+| `/subrat:pr-review [pr\|question] [low\|med\|high]` | Auto-detects stack/content-type and routes to the matching specialist (`android-staff`, `ios-staff`, `frontend-staff`, `backend-staff`, `ai-staff`, or `general-staff`) plus additive `qa-staff`/`analytics-staff` lenses; runs a quality gate, defaults review depth to med (accepts `low\|med\|high`; high-risk diffs auto-escalate to high) and maps the model from the depth, scopes findings to actually-changed lines, and stages your selected findings as a pending GitHub review for you to submit |
 | `/subrat:pr-ci-check [:modules]` | Run ktlint + lint + tests + apiDump scoped to changed modules |
 | `/subrat:pr-ci-fix [pr]` | Diagnose and fix CI failures locally |
 | `/subrat:pr-comments-fix [pr]` | Fetch and fix unresolved PR review comments |
