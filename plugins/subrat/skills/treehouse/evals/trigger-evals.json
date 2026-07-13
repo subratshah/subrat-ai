@@ -1,0 +1,70 @@
+[
+  {
+    "query": "acquire a pooled worktree for this crew task instead of spinning up a brand new one",
+    "should_trigger": true
+  },
+  {
+    "query": "can you reuse a worktree instead of creating a new one every time the fleet dispatches a task?",
+    "should_trigger": true
+  },
+  {
+    "query": "release this worktree back to the pool so another task can pick it up later",
+    "should_trigger": true
+  },
+  {
+    "query": "check worktree pool status — show me which slots are idle and which are in-use",
+    "should_trigger": true
+  },
+  {
+    "query": "what's the state of the worktree pool right now?",
+    "should_trigger": true
+  },
+  {
+    "query": "the fleet orchestrator needs isolated worktrees for a dozen crew tasks this session — set up a pool we can keep recycling instead of creating and tearing down worktrees every time",
+    "should_trigger": true
+  },
+  {
+    "query": "mark .claude/worktrees/slot-3 idle again and clear its owner now that the crew task is done",
+    "should_trigger": true
+  },
+  {
+    "query": "before dispatching the next batch of fleet tasks, list every entry in .pool-state.json with path/status/owner/age",
+    "should_trigger": true
+  },
+  {
+    "query": "we're running a long orchestration session with many parallel crew tasks — grab a worktree from the pool for each one and hand it back when done",
+    "should_trigger": true
+  },
+  {
+    "query": "acquire slot for owner 'lint-sweep', resetting it to trunk if it's a reused slot",
+    "should_trigger": true
+  },
+  {
+    "query": "isolate this one PR fix in a worktree and clean it up after I'm done",
+    "should_trigger": false
+  },
+  {
+    "query": "give me a scratch worktree to test this branch real quick",
+    "should_trigger": false
+  },
+  {
+    "query": "create a worktree for this quick change, I just need it for a few minutes",
+    "should_trigger": false
+  },
+  {
+    "query": "spin up an isolated workspace so I can rebase this one branch without touching my current checkout",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the status of my open PRs right now?",
+    "should_trigger": false
+  },
+  {
+    "query": "run lint on the android repo",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the CI failures on PR #4788",
+    "should_trigger": false
+  }
+]

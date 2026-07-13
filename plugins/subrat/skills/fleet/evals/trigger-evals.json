@@ -1,0 +1,70 @@
+[
+  {
+    "query": "run this as a fleet: add input validation to the SignupForm component and separately investigate why the ProfileUpload endpoint times out on large files",
+    "should_trigger": true
+  },
+  {
+    "query": "captain this — I need three things done: migrate the LegacyAuth module off the old SDK, add a feature flag for the new checkout flow, and audit whether PaymentRetryQueue can drop messages",
+    "should_trigger": true
+  },
+  {
+    "query": "dispatch crew for: fix the memory leak in ImageCache, write tests for the new DiscountEngine, and scout out whether the old CouponValidator is still referenced anywhere",
+    "should_trigger": true
+  },
+  {
+    "query": "spin up a fleet to handle this sprint's cleanup — remove the deprecated NetworkClientV1, add retry logic to NetworkClientV2, and just read through the OfflineSync module to see if it needs the same treatment",
+    "should_trigger": true
+  },
+  {
+    "query": "orchestrate these with a gate: implement dark mode for the SettingsScreen, fix the crash in NotificationCenter, and investigate whether AnalyticsLogger is thread-safe — some of these need review, some can just commit",
+    "should_trigger": true
+  },
+  {
+    "query": "I've got a handful of code changes to make across different modules and I want them isolated in their own worktrees, with some auto-raised as PRs and others just committed locally for me to review — can you captain this?",
+    "should_trigger": true
+  },
+  {
+    "query": "run a fleet: add rate limiting to the SearchAPI, add unit tests for RateLimiter, and investigate if the existing CircuitBreaker config is too aggressive — set it up so the rate limiting change goes straight to a PR but the test addition just commits locally",
+    "should_trigger": true
+  },
+  {
+    "query": "dispatch a crew to handle the Q3 tech debt list: refactor OrderValidator, remove the unused ShippingEstimator class, and check whether LegacyInventorySync has any remaining callers",
+    "should_trigger": true
+  },
+  {
+    "query": "I need this run under a standing push policy — implement the new onboarding checklist UI, patch the XSS issue in the comment renderer, and look into whether the old CommentSanitizer is still imported anywhere",
+    "should_trigger": true
+  },
+  {
+    "query": "can you grep for all usages of the old FeatureFlag.LEGACY_CHECKOUT flag across the whole repo AND check the Jira ticket KAMIKAZE-1042 for acceptance criteria?",
+    "should_trigger": false
+  },
+  {
+    "query": "run a lint check on PaymentCore and pull the latest sprint stories from the KAMIKAZE board at the same time",
+    "should_trigger": false
+  },
+  {
+    "query": "raise a PR for my current branch — run lint, tests, and create the PR",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the null-pointer crash in NotificationService",
+    "should_trigger": false
+  },
+  {
+    "query": "review my local diff and give me feedback before I raise a PR",
+    "should_trigger": false
+  },
+  {
+    "query": "parallelize these read-only checks: review PR #4821, scan for failing tests in CheckoutFlow, and check KAMIKAZE-1042 for updated acceptance criteria",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the status of all my open PRs right now?",
+    "should_trigger": false
+  },
+  {
+    "query": "acquire a pooled worktree for owner 'lint-sweep'",
+    "should_trigger": false
+  }
+]

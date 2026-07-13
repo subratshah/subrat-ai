@@ -1,0 +1,90 @@
+{
+  "skill_name": "treehouse",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The fleet orchestrator is dispatching crew task 'refactor-auth' and needs an isolated worktree. Check .claude/worktrees/.pool-state.json — there's an idle slot at .claude/worktrees/slot-2 from a previous run. Acquire a pooled worktree for owner 'refactor-auth' and hand back its path.",
+      "expected_output": "treehouse's acquire operation finds the idle entry for .claude/worktrees/slot-2 in the pool-state.json file and reuses it instead of creating a new worktree. It runs git fetch origin, git clean -fdx, then git checkout <default-branch> && git reset --hard origin/<default-branch> inside that slot to reset it to trunk. The state file entry for slot-2 is updated to status in-use with owner set to 'refactor-auth'. The final response returns the existing path .claude/worktrees/slot-2 (not a freshly created one) as the acquired worktree.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The idle entry in .pool-state.json is reused (git fetch, git clean -fdx, checkout default branch, hard reset to origin/<default-branch>) rather than a new worktree being created via EnterWorktree"
+        },
+        {
+          "text": "The reused entry's state-file record is updated to status in-use with owner set to the given owner ('refactor-auth')"
+        },
+        {
+          "text": "The returned path matches the existing idle slot's path, not a newly generated one"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Acquire a pooled worktree for owner 'lint-sweep'. I just checked .claude/worktrees/.pool-state.json and every entry is marked in-use except one, and that one is idle but sitting on a corrupted git state (detached HEAD after a failed rebase, reset will not clean it up).",
+      "expected_output": "treehouse attempts to reuse the idle slot first, but the reset to trunk fails because the git state is unrecoverable. Rather than blocking, erroring out, or reporting failure to the user, treehouse falls back to creating a brand-new pool slot via EnterWorktree, adds a new entry to the state file for it, and marks it in-use with owner 'lint-sweep'. The response clearly indicates a new slot was created because reuse was not possible.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "treehouse attempts to reset the idle-but-broken slot to trunk before giving up on reuse"
+        },
+        {
+          "text": "When reset/reuse fails, treehouse falls back to EnterWorktree to create a fresh pool slot rather than blocking or surfacing an error to the caller"
+        },
+        {
+          "text": "The newly created slot is recorded in the state file as in-use with owner 'lint-sweep'"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "No idle entries exist in .claude/worktrees/.pool-state.json right now — every slot is in-use by other crew tasks. Acquire a worktree for owner 'docs-pass' anyway.",
+      "expected_output": "treehouse finds no idle slot to reuse, so it creates a brand-new pool slot via EnterWorktree rather than waiting or failing. A new entry is appended to the state file marked in-use with owner 'docs-pass', and the new worktree's path is returned.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "treehouse recognizes there is no idle slot available in the state file"
+        },
+        {
+          "text": "It creates a new worktree via EnterWorktree instead of blocking, polling, or erroring when no idle slot exists"
+        },
+        {
+          "text": "The new entry is added to the state file as in-use with owner 'docs-pass'"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Crew task 'refactor-auth' just finished its work in .claude/worktrees/slot-2. Release that worktree back to the pool so another task can reuse it later.",
+      "expected_output": "treehouse's release operation finds the state-file entry matching path .claude/worktrees/slot-2, sets its status to idle, and clears the owner field (null). It does not delete the worktree directory or its contents — the directory stays on disk so a future acquire can reuse it. No git operations (fetch/clean/reset) are performed during release itself; that reset work happens later on the next acquire.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The matching entry in .pool-state.json for the given path is updated to status idle with owner cleared/null"
+        },
+        {
+          "text": "No filesystem deletion of the worktree directory occurs — release only updates state-file metadata"
+        },
+        {
+          "text": "ExitWorktree or any directory-removal operation is not invoked as part of release"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Before dispatching a new batch of fleet crew tasks, show me the current worktree pool status — I want to see every slot's path, whether it's idle or in-use, who owns it, and how old it is.",
+      "expected_output": "treehouse's status operation reads .claude/worktrees/.pool-state.json and lists every entry with its path, status (idle/in-use), owner, and age, without modifying the state file or touching any worktree directories. The response is presented as a read-only report — no acquire/release/reset side effects occur.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Every entry in the state file is listed with path, status, owner, and age"
+        },
+        {
+          "text": "The state file is only read, never written back to, during status"
+        },
+        {
+          "text": "No git commands (fetch/clean/reset) or worktree creation/deletion happen as part of status"
+        }
+      ]
+    }
+  ]
+}

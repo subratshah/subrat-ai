@@ -2,7 +2,7 @@
 name: fleet
 description: Persistent captain/crew orchestrator for a multi-part, code-producing ask on the current repo/session — decomposes into ship (code-change) and scout (investigate-only) tasks, confirms the split with the user, dispatches each into its own pooled worktree, and routes finished ship tasks through a per-project gate level (local / branch / pull-request) before calling anything done. Use for asks like "add an update command across these areas of the codebase", "investigate X and also fix Y and Z", or any request that needs several isolated, potentially code-writing workstreams running under one standing policy for how far each is allowed to go (commit only vs. push a branch vs. run the full review pipeline and open a PR). Trigger on "run this as a fleet", "captain this", "dispatch crew for", "spin up a fleet", "orchestrate these with a gate", "some of these need review, some can just commit". Distinct from `parallel-agents`: parallel-agents is ad hoc fan-out with no worktree isolation and no gate policy — reach for `fleet` instead of `parallel-agents` when tasks write code and need isolation + an explicit ship/scout split + a configurable push/PR gate before anything lands.
 argument-hint: "[multi-part ask to decompose into ship/scout tasks]"
-allowed-tools: [Bash, Read, Glob, Grep, Agent, AskUserQuestion, TodoWrite, EnterWorktree, ExitWorktree]
+allowed-tools: [Bash, Read, Glob, Grep, Agent, AskUserQuestion, TodoWrite]
 ---
 
 # Fleet
@@ -78,7 +78,7 @@ Read `fleetGateLevel` from `.claude/subrat-config.json` in the current repo:
 
 For **every** task, ship or scout:
 
-1. `pool-acquire(owner="fleet-<task-id>")` per `references/worktree-pool.md` — get an isolated,
+1. Invoke the `treehouse` skill (`acquire owner="fleet-<task-id>"`) — get an isolated,
    reset-to-trunk worktree path before the crewmate agent does anything.
 2. Dispatch the crewmate `Agent` with `run_in_background: true`, its prompt scoped to exactly its
    ownership scope, working inside the acquired worktree path. Ownership contract: *"You OWN:
@@ -88,7 +88,7 @@ For **every** task, ship or scout:
      locally inside the worktree (do not push — pushing is the gate's job in Step 5).
 3. Immediately call `TodoWrite` with one todo per task (id + kind), all `in_progress`.
 4. On each task's completion notification:
-   - `pool-release(<worktree-path>)` per `references/worktree-pool.md` — always release, scout or
+   - Invoke the `treehouse` skill (`release path=<worktree-path>`) — always release, scout or
      ship, success or failure, so the slot returns to the pool.
    - Flip that task's todo to `completed`.
 
@@ -132,4 +132,4 @@ synthesize one final report:
 - `branch` and `PR` both push; both must pass `references/push-gate.md`'s confirmation
   before the actual push/submit call (`PR` gets this for free via `pr-raise`'s own gate).
 - Do not modify `plugins/subrat/commands/pr-raise.md`, `plugins/subrat/skills/parallel-agents/SKILL.md`,
-  or `plugins/subrat/references/worktree-pool.md` — this skill only calls into them.
+  or `plugins/subrat/skills/treehouse/SKILL.md` — this skill only calls into them.
