@@ -19,3 +19,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Convert 7 agents to skills that don't need isolated context
 - Convert 9 commands to skills, remove thin wrappers
 - Rename 4 agents for clarity, update help and README
+
+## [2.0.0] - 2026-07-13
+
+### Added
+- Add Workflow/PushNotification/Monitor/TodoWrite tools, improve skill discoverability, fix allowed-tools and add guardrail rules *(plugins)*
+- Add evals and trigger-optimized descriptions for all 14 subrat skills *(evals)*
+- Add step to confirm share format before posting *(dd-dashboard-check)*
+- Make pr-review/pr-raise stack-adaptive across any language *(pr-review)*
+- Add qa-staff and analytics-staff as additive concern lenses *(pr-review)*
+- Add portfolio EM concierge skill; rename daily-status to project-status *(engg-manager)*
+- Add worktree pool manager reference *(worktree-pool)*
+- Add plan-artifact skill for interactive HTML planning *(plan-artifact)*
+- Add fleet orchestrator skill with gate levels *(fleet)*
+- Pr-review depth defaults to med, drop interactive prompt *(pr-review)*
+- Promote worktree-pool reference doc to invocable skill *(treehouse)*
+
+### Fixed
+- Full codebase consistency pass — guardrails, tool lists, phantom fields, merged test workflow *(audit)*
+
+### Changed
+- Consolidate 5 plugins into single subrat plugin
+- Rename skill, simplify orchestration, add .gitignore *(parallel-agents)*
+- Collapse coordinator agents into commands, extract shared references
