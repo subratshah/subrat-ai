@@ -26,8 +26,7 @@ All commands are under the `/subrat:` namespace.
 | `/subrat:plan-parity [scope\|--recheck]` | Android vs iOS vs Figma vs Confluence parity gaps |
 | `/subrat:plan-handoff` | Save session context and next steps |
 | `/subrat:daily-standup [--post]` | Generate daily standup from Jira, GitHub, Slack, Confluence |
-| `/subrat:project-status [name]` | Aggregate cross-source status for a team initiative |
-| `/subrat:daily-status [name]` | Deprecated alias for `/subrat:project-status` (backward compatibility only) |
+| `/subrat:project-status [name]` | Aggregate cross-source status for a team initiative; maintains a status file (program status) and a companion plan file (roadmap + TODOs) |
 | `/subrat:dd-dashboard-check [url] [--baseline <Nd>] [--slack <channel>]` | Datadog dashboard health check — current (24h) vs 7-14d baseline, ✅/⚠️/🔴 health card |
 | `/subrat:ask-em [question]` | Routes EM questions to the right workflow, or falls back to a point-in-time initiative snapshot |
 | `/subrat:project-snapshot [initiative]` | Point-in-time delivery-health snapshot of one initiative (defaults to the last one asked about) |

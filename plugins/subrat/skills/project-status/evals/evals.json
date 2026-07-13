@@ -4,10 +4,11 @@
     {
       "id": 1,
       "prompt": "Please provide a status update on the Checkout redesign initiative. I need to know what has changed since the last time we checked — specifically any Jira ticket movements, Confluence doc updates, Slack discussions, and open GitHub PRs.",
-      "expected_output": "A structured delta report covering Jira (ticket status changes, new tickets, blockers), Confluence (new or updated pages), Slack (key discussions with channel links), and GitHub (PRs opened/merged/closed). A state file is written or updated at .claude/status-updates/state.md with a prepended changelog entry and updated metadata including last_checked timestamp and incremented check_count.",
+      "expected_output": "A structured delta report covering Jira (ticket status changes, new tickets, blockers), Confluence (new or updated pages), Slack (key discussions with channel links), and GitHub (PRs opened/merged/closed). A per-initiative state file is written or updated at .claude/status/<slug>-state.md (e.g. checkout-redesign-state.md) with YAML frontmatter, a prepended changelog entry, and updated last_checked/check_count. A companion plan file .claude/plans/<slug>-plan.md is also created/updated with Context, Source references, Roadmap/Phases, and a P0/P1/P2 Execution Plan checklist.",
       "files": [],
       "assertions": [
-        { "text": "A state file is created or updated at .claude/status-updates/state.md" },
+        { "text": "A state file is created or updated at .claude/status/<slug>-state.md, not a generic state.md" },
+        { "text": "A companion plan file is created or updated at .claude/plans/<slug>-plan.md with a roadmap and a priority-grouped (P0/P1/P2) TODO checklist" },
         { "text": "Output contains a delta or 'what changed' section with per-source breakdowns (Jira, Confluence, Slack, GitHub)" },
         { "text": "Jira data is referenced in the output" }
       ]
@@ -15,10 +16,11 @@
     {
       "id": 2,
       "prompt": "hey what's the latest on the feed personalization feature? check status and update the tracker",
-      "expected_output": "The skill searches Jira, Confluence, Slack, and GitHub for updates on the feed personalization feature since the last check. It presents a delta report showing what changed (new tickets, merged PRs, Slack discussions, doc updates). It then updates .claude/status-updates/state.md — merging new info into the Summary section and prepending a new changelog entry. If no state file exists, it creates one.",
+      "expected_output": "The skill searches Jira, Confluence, Slack, and GitHub for updates on the feed personalization feature since the last check. It presents a delta report showing what changed (new tickets, merged PRs, Slack discussions, doc updates). It then updates .claude/status/<slug>-state.md — merging new info into the Summary section, updating the Open Items table, and prepending a new changelog entry. It also updates the companion .claude/plans/<slug>-plan.md with any new engineering action items (grouped P0/P1/P2), rather than enumerating them in the state file's Open Items table. If no state or plan file exists for this initiative, it creates both.",
       "files": [],
       "assertions": [
-        { "text": "A state file is created or updated at .claude/status-updates/state.md" },
+        { "text": "A state file is created or updated at .claude/status/<slug>-state.md, not a generic state.md" },
+        { "text": "A companion plan file is created or updated at .claude/plans/<slug>-plan.md" },
         { "text": "Slack is referenced as a data source in the output" },
         { "text": "Output contains a delta or 'what changed' section" }
       ]
@@ -26,12 +28,34 @@
     {
       "id": 3,
       "prompt": "pull latest on VEGA redesign — last checked was ~3 days ago, want to see if anything moved in jira or slack since then",
-      "expected_output": "The skill reads the existing state file for VEGA redesign, uses last_checked to scope all searches to the past 3 days, then searches Jira (Rovo search for ticket changes), Confluence (page updates), Slack (messages after last_checked date), and GitHub (PRs/issues) in parallel. It outputs a delta report for the period and writes an updated state file at .claude/status-updates/state.md with a new changelog entry timestamped to now.",
+      "expected_output": "The skill reads the existing state file for VEGA redesign at .claude/status/vega-redesign-state.md (or similar slug), uses last_checked to scope all searches to the past 3 days, then searches Jira (Rovo search for ticket changes), Confluence (page updates), Slack (messages after last_checked date), and GitHub (PRs/issues) in parallel. It outputs a delta report for the period and writes an updated state file with a new changelog entry timestamped to now.",
       "files": [],
       "assertions": [
         { "text": "Jira data is referenced in the output" },
         { "text": "Slack is referenced as a data source in the output" },
-        { "text": "A state file is created or updated at .claude/status-updates/state.md" }
+        { "text": "A state file is created or updated at .claude/status/<slug>-state.md, not a generic state.md" }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "check status on the checkout redesign initiative, and also give me an update on the vega redesign initiative",
+      "expected_output": "Since two different initiatives already have separate tracked state, the skill resolves each independently: .claude/status/checkout-redesign-state.md and .claude/status/vega-redesign-state.md are each read and updated with their own delta report, changelog entry, and frontmatter — neither overwrites the other, and neither is written to a shared generic state.md. Each initiative's companion plan file (.claude/plans/checkout-redesign-plan.md and .claude/plans/vega-redesign-plan.md) is likewise resolved and updated independently.",
+      "files": [],
+      "assertions": [
+        { "text": "Two distinct per-initiative state files are used/updated, one per initiative" },
+        { "text": "No generic .claude/status/state.md file is created or referenced" },
+        { "text": "Two distinct per-initiative plan files are used/updated, one per initiative, not a shared generic plan.md" }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "check status on the payments-migration initiative — there's an open PR with a few CI failures and some review comments the author already flagged as needing fixes before merge",
+      "expected_output": "The skill updates .claude/status/payments-migration-state.md's Open Items table with a single program-level pointer row noting the PR is blocked (e.g. 'PR #123 blocked pre-merge — CI failing, review comments outstanding; engineering detail in plans/payments-migration-plan.md') rather than enumerating each CI failure or review comment as a separate Open Items row. The individual CI failures, review comments, and author-flagged fix-before-merge items are instead written as a P0/P1/P2 checklist in .claude/plans/payments-migration-plan.md's Execution Plan section. The two files cross-link to each other.",
+      "files": [],
+      "assertions": [
+        { "text": "The state file's Open Items table does not enumerate individual CI failures or review comments as separate rows — engineering detail is delegated to the plan file via a pointer" },
+        { "text": "The plan file contains a priority-grouped (P0/P1/P2) checklist listing the individual CI failures and review comments" },
+        { "text": "The state file and plan file cross-link to each other" }
       ]
     }
   ]
