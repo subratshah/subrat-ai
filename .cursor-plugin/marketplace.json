@@ -1,0 +1,16 @@
+{
+  "name": "subrat-ai",
+  "owner": {
+    "name": "Subrat Shah"
+  },
+  "metadata": {
+    "description": "Agent skills and engineering workflows by Subrat"
+  },
+  "plugins": [
+    {
+      "name": "subrat",
+      "source": "./plugins/subrat",
+      "description": "Software engineering skills for PR workflows, code review, planning, project tracking, and testing."
+    }
+  ]
+}

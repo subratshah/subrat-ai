@@ -1,0 +1,37 @@
+{
+  "name": "subrat",
+  "version": "3.0.0",
+  "description": "Multi-stack engineering skills for project setup, planning, PR workflows, code review, project tracking, and testing.",
+  "author": {
+    "name": "Subrat Shah"
+  },
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "planning",
+    "pr-review",
+    "testing",
+    "graphite",
+    "setup",
+    "project-tracking",
+    "daily-standup"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Subrat",
+    "shortDescription": "Setup, planning, PR, review, tracking, and testing skills.",
+    "longDescription": "Reusable engineering skills for configuring projects, linking Claude and Codex guidance, planning work, reviewing PRs, checking CI, tracking delivery, and improving test coverage.",
+    "developerName": "Subrat Shah",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Configure this project or link my Claude and Codex guidance.",
+      "Review this pull request without making changes.",
+      "Plan implementation for this ticket."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

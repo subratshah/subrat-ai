@@ -1,0 +1,21 @@
+{
+  "name": "subrat-ai",
+  "description": "Agent skills and engineering workflows by Subrat",
+  "interface": {
+    "displayName": "Subrat AI"
+  },
+  "plugins": [
+    {
+      "name": "subrat",
+      "source": {
+        "source": "local",
+        "path": "./plugins/subrat"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

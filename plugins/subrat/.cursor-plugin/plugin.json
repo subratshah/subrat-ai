@@ -1,0 +1,21 @@
+{
+  "name": "subrat",
+  "displayName": "Subrat",
+  "version": "3.0.0",
+  "description": "Multi-stack engineering skills for project setup, planning, PR workflows, code review, project tracking, and testing.",
+  "author": {
+    "name": "Subrat Shah"
+  },
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "planning",
+    "pr-review",
+    "testing",
+    "graphite",
+    "setup",
+    "project-tracking",
+    "daily-standup"
+  ],
+  "skills": "./skills/"
+}
