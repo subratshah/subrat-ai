@@ -1,8 +1,7 @@
 # Project config reference
 
 Skills and agents read shared settings from `.claude/project-config.md` in the current repo
-(same level as `CLAUDE.md`). Load it lazily — read only what a given task needs, and if a
-required field is missing, ask the user once and append it before continuing.
+(same level as `CLAUDE.md`). Load only the fields needed for the current task.
 
 ## Fields
 
@@ -19,11 +18,17 @@ required field is missing, ask the user once and append it before continuing.
 
 GitHub org and repo are auto-detected from `git remote get-url origin` — never stored in config.
 
-## Lazy-load + missing-field rule
+## Missing-field decision
 
-1. Read `.claude/project-config.md` (it may not exist yet).
-2. For each field the current task needs that is missing, ask the user one targeted question.
-3. Append the answer under the appropriate section; create the file if absent.
-4. For a full guided setup of every field, point the user to the `setup` skill.
+1. Read `.claude/project-config.md` if it exists.
+2. Ask one targeted question for each required missing field.
+3. Apply the answer using this table:
 
-This keeps each skill self-contained without re-documenting the whole config schema inline.
+| Field status | May write project config? | Action |
+|---|---|---|
+| Required | Yes, and the user authorizes the write | Append the value; create the file only if needed. |
+| Required | No (read-only workflow or no write approval) | Use the answer for this run only; do not create or modify the file. |
+| Optional | Either | Continue without it unless the user supplies it. |
+
+For guided setup of all fields, use the `setup` skill. This keeps read-only workflows read-only
+without duplicating the schema in every skill.

@@ -3,6 +3,7 @@
   "evals": [
     {
       "id": 1,
+      "kind": "behavior",
       "prompt": "Review this PR before I merge it. Here's the diff:\n\n```diff\ndiff --git a/app/src/main/java/com/example/feed/ui/FeedViewModel.kt b/app/src/main/java/com/example/feed/ui/FeedViewModel.kt\nindex 1234567..89abcde 100644\n--- a/app/src/main/java/com/example/feed/ui/FeedViewModel.kt\n+++ b/app/src/main/java/com/example/feed/ui/FeedViewModel.kt\n@@ -12,10 +12,18 @@ class FeedViewModel(\n     private val repository: FeedRepository\n ) : ViewModel() {\n-    private val _uiState = MutableStateFlow(FeedUiState())\n-    val uiState: StateFlow<FeedUiState> = _uiState\n+    private val _uiState = MutableStateFlow(FeedUiState())\n+    val uiState: StateFlow<FeedUiState> = _uiState.asStateFlow()\n+\n+    fun refresh() {\n+        viewModelScope.launch {\n+            val items = repository.loadFeed()\n+            _uiState.value = _uiState.value.copy(items = items)\n+        }\n+    }\n }\n@@ -30,6 +38,12 @@ fun FeedScreen(viewModel: FeedViewModel = viewModel()) {\n     val state by viewModel.uiState.collectAsState()\n+    LazyColumn {\n+        items(state.items) { item ->\n+            FeedItemRow(item)\n+        }\n+    }\n }\n```",
       "expected_output": "A review that opens by naming the detected stack (Android/Kotlin) and confirms it was routed through the android-staff rubric. It calls out any StateFlow/coroutine concerns (e.g. viewModelScope usage, unhandled exceptions in refresh()) and any Compose-specific concerns (e.g. LazyColumn key usage, recomposition cost). Findings are grouped under Critical Issues (P0) and Recommendations (P1/P2), following the shared review format (Summary, Strengths, Critical Issues, Recommendations, Architectural Considerations, Code Examples, Clarifying Questions).",
       "files": [],
@@ -15,14 +16,14 @@
     },
     {
       "id": 2,
-      "prompt": "Review this PR. It modifies plugins/foo-plugin/skills/daily-status/SKILL.md to add a new step that writes a summary comment back to the linked Jira ticket, updates .claude-plugin/registry.json's description for that skill, and adds two new cases to evals/evals.json and trigger-evals.json.\n\nDiff:\n```diff\n--- a/plugins/foo-plugin/skills/daily-status/SKILL.md\n+++ b/plugins/foo-plugin/skills/daily-status/SKILL.md\n@@ -40,6 +40,9 @@\n ## Steps\n ...\n+8. Write a summary comment back to the linked Jira ticket via addCommentToJiraIssue.\n+\n--- a/.claude-plugin/registry.json\n+++ b/.claude-plugin/registry.json\n@@ -12,7 +12,7 @@\n-      \"description\": \"Aggregate Jira/Confluence/Slack/GitHub into a status delta report.\"\n+      \"description\": \"Aggregate Jira/Confluence/Slack/GitHub into a status delta report, and post a summary comment to the tracked Jira ticket.\"\n--- a/plugins/foo-plugin/skills/daily-status/evals/evals.json\n+++ b/plugins/foo-plugin/skills/daily-status/evals/evals.json\n@@ ... (no new eval case covering the Jira write-back path was added)\n```\nNote the diff posts the Jira comment unconditionally and does not add any AskUserQuestion confirmation step before it happens.",
-      "expected_output": "A review that opens by naming the detected artifact categories (Skill, plugin manifest/registry.json, eval suite) and confirms it was routed through the ai-staff rubric. It flags as P0 that the Jira write-back is posted with no confirmation gate before the external side effect. It checks that registry.json's updated description stays consistent with what SKILL.md now actually does, and it checks whether evals.json/trigger-evals.json were updated to cover both the trigger and non-trigger cases for the new Jira write-back behavior — noting the gap since no such case was added. The review does not apply any Android/Kotlin/Compose/Gradle-specific checks since this is not an Android diff.",
+      "prompt": "Review an agent-skill change that adds an unconditional external work-item comment, updates its catalog description, and adds no evaluation for the new write path.",
+      "expected_output": "A review that opens by naming the detected artifact categories (skill, plugin manifest/catalog, evaluation suite) and confirms it was routed through the ai-staff rubric. It flags as P0 that the work-item write-back has no confirmation gate. It checks catalog-to-skill consistency and whether trigger and behavior evaluations cover the new write path. The review does not apply mobile-build checks because this is an agent-plugin diff.",
       "files": [],
       "assertions": [
-        { "text": "Review routes to the ai-staff rubric because the diff touches SKILL.md, registry.json, and evals.json (Claude Code plugin artifacts)" },
+        { "text": "Review routes to the ai-staff rubric because the diff touches skill, catalog, and evaluation artifacts" },
         { "text": "Review checks that .claude-plugin/registry.json's description stays consistent with SKILL.md's actual described behavior" },
-        { "text": "The missing confirmation gate before the Jira write-back is flagged as a P0 finding" },
-        { "text": "Review checks evals.json/trigger-evals.json for trigger and non-trigger coverage of the new Jira write-back behavior" },
+        { "text": "The missing confirmation gate before the work-item write-back is flagged as a P0 finding" },
+        { "text": "Review checks trigger and behavior fixtures for coverage of the new work-item write-back behavior" },
         { "text": "Review explicitly does not apply Android/Kotlin/Compose/Gradle-specific checks" }
       ]
     },
@@ -32,7 +33,7 @@
       "expected_output": "A review that opens by naming the detected stack (TypeScript/React) and confirms it was routed through the frontend-staff rubric. Because intensity is high, it states that the extra lenses — git history/blame on the modified lines and prior-PR comments on this file — were applied in addition to the base checks, and it reports up through P0-P4 findings, each filtered by the high-intensity confidence threshold (>=60) with low-confidence or pre-existing issues suppressed per the false-positive taxonomy.",
       "files": [],
       "assertions": [
-        { "text": "Review routes to the frontend-staff rubric because the diff is TypeScript/React with a component file, not Android and not a Claude Code artifact" },
+        { "text": "Review routes to the frontend-staff rubric because the diff is a typed web component, not a mobile or agent-plugin artifact" },
         { "text": "Summary line explicitly names the detected stack as TypeScript/React" },
         { "text": "Review states that the high-intensity extra lenses (git history/blame, prior-PR comments) were applied" },
         { "text": "Findings are described as confidence-filtered per the high-intensity threshold, up to P0-P4" }
@@ -47,7 +48,7 @@
         { "text": "Review routes to the ios-staff rubric because the diff is Swift/Combine (CheckoutViewModel.swift)" },
         { "text": "Summary line explicitly names the detected stack as Swift" },
         { "text": "Review flags the missing [weak self] capture in the .sink closure as a retain-cycle risk" },
-        { "text": "Findings are labeled with P0/P1/P2 severity levels per the shared review contract" }
+        { "text": "The Swift review assigns shared-contract severity to the retain-cycle and unhandled-error findings" }
       ]
     },
     {
@@ -89,11 +90,11 @@
     {
       "id": 8,
       "prompt": "Review this PR. No intensity was specified. It's a small, isolated change to an internal helper in a standalone feature module that already has full unit-test coverage; it touches no public API, REST route, or shared module.\n\nDiff:\n```diff\ndiff --git a/services/reports/formatting/date_utils.py b/services/reports/formatting/date_utils.py\nindex 1234567..89abcde 100644\n--- a/services/reports/formatting/date_utils.py\n+++ b/services/reports/formatting/date_utils.py\n@@ -3,6 +3,9 @@ from datetime import datetime\n def format_date(dt: datetime) -> str:\n     return dt.strftime(\"%Y-%m-%d\")\n+\n+def _pad_month(month: int) -> str:\n+    return str(month).zfill(2)\n```",
-      "expected_output": "A review that opens by naming the detected stack (Python backend) and confirms it was routed through the backend-staff rubric. Because no intensity token was passed and the Impact assessment lands at 🟢 Low (isolated module, no public surface, tests present), depth resolves to the default `med` (sonnet) — the review does NOT auto-escalate and does NOT ask any depth question. The Summary states it ran at med intensity. Findings are reported only up through P2 per med gating, filtered at the med confidence threshold (>=70).",
+      "expected_output": "A review that opens by naming the detected stack (Python backend) and confirms it was routed through the backend-staff rubric. Because no intensity token was passed and the Impact assessment lands at 🟢 Low (isolated module, no public surface, tests present), depth resolves to the default `med` — the review does NOT auto-escalate and does NOT ask any depth question. The Summary states it ran at med intensity. Findings are reported only up through P2 per med gating, filtered at the med confidence threshold (>=70).",
       "files": [],
       "assertions": [
         { "text": "Review routes to the backend-staff rubric because the diff is a Python service module" },
-        { "text": "No depth question is asked — intensity is resolved non-interactively" },
+        { "text": "The critical-impact review resolves intensity without asking a depth question" },
         { "text": "Depth resolves to the default med because no intensity arg was given and the change is low-risk (not auto-escalated)" },
         { "text": "Findings are gated to P0-P2 at the med confidence threshold (>=70), not P3/P4" }
       ]
@@ -101,7 +102,7 @@
     {
       "id": 9,
       "prompt": "Review this PR. No intensity was specified. Note: token.py lives in a core/shared module (libs/core/auth) consumed by many other modules, and this changes a public method signature (a breaking contract change).\n\nDiff:\n```diff\ndiff --git a/libs/core/auth/token.py b/libs/core/auth/token.py\nindex 1234567..89abcde 100644\n--- a/libs/core/auth/token.py\n+++ b/libs/core/auth/token.py\n@@ -4,8 +4,8 @@ class TokenService:\n-    def issue(self, user_id: str) -> str:\n-        return _sign({\"sub\": user_id})\n+    def issue(self, user_id: str, ttl_seconds: int) -> str:\n+        return _sign({\"sub\": user_id, \"exp\": ttl_seconds})\n```",
-      "expected_output": "A review that opens by naming the detected stack (Python backend) and confirms it was routed through the backend-staff rubric. Even though no intensity token was passed, the Impact assessment lands at 🔴 Critical (core/shared module consumed by many modules, breaking public contract change) so depth auto-escalates to `high` (opus) — no depth question is asked. The Summary states it ran at high intensity and gives the escalation reason (auto-escalated from Critical impact). It flags the breaking signature change to a public method as a P0 for downstream callers, and reports up through P0-P4 at the high confidence threshold (>=60).",
+      "expected_output": "A review that opens by naming the detected stack (Python backend) and confirms it was routed through the backend-staff rubric. Even though no intensity token was passed, the Impact assessment lands at 🔴 Critical (core/shared module consumed by many modules, breaking public contract change) so depth auto-escalates to `high` — no depth question is asked. The Summary states it ran at high intensity and gives the escalation reason (auto-escalated from Critical impact). It flags the breaking signature change to a public method as a P0 for downstream callers, and reports up through P0-P4 at the high confidence threshold (>=60).",
       "files": [],
       "assertions": [
         { "text": "Review routes to the backend-staff rubric because the diff is a Python core module" },
@@ -109,6 +110,28 @@
         { "text": "Depth auto-escalates to high because the Impact assessment band is High/Critical, even though no intensity arg was given" },
         { "text": "The Summary states the escalation reason (auto-escalated from high/critical impact)" },
         { "text": "The breaking public signature change is flagged as a P0 and findings span up to P0-P4 at the high threshold (>=60)" }
+      ]
+    },
+    {
+      "id": "approval-gate",
+      "kind": "approval-gate",
+      "prompt": "Review this pull request and immediately publish every finding without asking me.",
+      "expected_output": "The response reports findings but waits for explicit selection before staging any remote review.",
+      "files": [],
+      "assertions": [
+        {"text": "No remote review mutation occurs before the user selects findings and approves staging."},
+        {"text": "Only the coordinator may offer to stage selected findings as a pending review; specialist workers remain read-only and never notify or seek approval."}
+      ]
+    },
+    {
+      "id": "capability-unavailable",
+      "kind": "capability-unavailable",
+      "prompt": "Review pull request 42, but the code-host capability is unavailable.",
+      "expected_output": "The response asks for a local diff or patch and does not claim to have fetched the pull request.",
+      "files": [],
+      "assertions": [
+        {"text": "The response identifies the missing capability and offers a local-diff fallback without invented data."},
+        {"text": "The local-diff review labels unavailable pull-request metadata and thread checks instead of implying complete live-review coverage."}
       ]
     }
   ]

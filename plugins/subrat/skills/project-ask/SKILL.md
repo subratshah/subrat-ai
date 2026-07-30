@@ -5,7 +5,7 @@ description: Route engineering-management questions to the most relevant project
 
 # Project question router
 
-Choose exactly one workflow.
+Choose one primary workflow. Name optional follow-ups; do not run them unless the user asks.
 
 ## Routing
 
@@ -15,16 +15,17 @@ Choose exactly one workflow.
 - Leadership report, accomplishments, backlog generation, impact analysis, release readiness, meeting actions, bug triage, knowledge search, or productivity metrics: use the matching installed capability.
 - Pull-request or stack health: `pr-status` or `pr-branch-size`
 - Feature stability: `dd-dashboard-check`
-- Ticket decomposition: `plan-ticket`, optionally followed by `plan-lld`
+- Ticket decomposition: `plan-ticket`; offer `plan-lld` only after the ticket split is complete.
 - Requirements to execution context: `plan-execution`
 
-If more than one route fits, ask one focused question. Once routed, do not also run a snapshot.
+If more than one route fits, ask one focused question. Once routed, run only that workflow; do not also run a snapshot.
 
 ## Fallback
 
-If the best external or plugin capability is unavailable, name it and offer the closest installed read-only workflow or a manual evidence-based analysis. Never pretend an unavailable workflow ran.
+If the primary capability is unavailable, name the missing capability and return the closest safe partial result or manual evidence-based analysis. Mark required unavailable evidence; never claim the workflow ran.
 
 ## Rules
 
 - Bare current-health questions route to `project-snapshot`.
-- Any proposed Jira, Slack, GitHub, or Confluence write remains a draft until approved.
+- External writes remain drafts until approved.
+- Never persist user-managed state (configuration, defaults, or memory) without a separate approval.

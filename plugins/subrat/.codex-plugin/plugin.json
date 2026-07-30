@@ -1,7 +1,7 @@
 {
   "name": "subrat",
   "version": "3.0.0",
-  "description": "Multi-stack engineering skills for project setup, planning, PR workflows, code review, project tracking, and testing.",
+  "description": "Engineering workflows for planning, pull requests, delivery tracking, and testing.",
   "author": {
     "name": "Subrat Shah"
   },
@@ -19,8 +19,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Subrat",
-    "shortDescription": "Setup, planning, PR, review, tracking, and testing skills.",
-    "longDescription": "Reusable engineering skills for configuring projects, linking Claude and Codex guidance, planning work, reviewing PRs, checking CI, tracking delivery, and improving test coverage.",
+    "shortDescription": "Planning, PR, delivery, and testing workflows.",
+    "longDescription": "Reusable workflows for project setup, planning, pull requests, delivery tracking, and testing.",
     "developerName": "Subrat Shah",
     "category": "Productivity",
     "capabilities": [
@@ -28,7 +28,7 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Configure this project or link my Claude and Codex guidance.",
+      "Configure this project or link supported global guidance.",
       "Review this pull request without making changes.",
       "Plan implementation for this ticket."
     ],

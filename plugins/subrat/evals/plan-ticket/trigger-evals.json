@@ -1,0 +1,10 @@
+[
+  {
+    "query": "I need you to break a parent work item into implementation-ready child items after approval.",
+    "should_trigger": true
+  },
+  {
+    "query": "Summarize this finished plan without creating a new plan or changing any files.",
+    "should_trigger": false
+  }
+]

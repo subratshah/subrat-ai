@@ -2,35 +2,35 @@
   "skill_name": "design-review",
   "evals": [
     {
-      "id": 1,
-      "prompt": "/subrat:design-review https://figma.com/file/abc123/checkout — check this checkout screen against the Figma spec",
-      "expected_output": "The command dispatches the design-staff agent via the Agent tool, passing the Figma link and the checkout-screen context through as $ARGUMENTS. It does not attempt to fetch the Figma file itself or run any code-review pipeline (no changed-line scoping, no GitHub pending-review). The relayed output follows design-staff's report shape: Summary -> Strengths -> Critical -> Recommendations -> Questions.",
+      "id": "visual-evidence-review",
+      "kind": "behavior",
+      "prompt": "Review this checkout screenshot for hierarchy, spacing, accessibility, and Material design-system drift.",
+      "expected_output": "A read-only visual review in the required finding order.",
       "files": [],
       "assertions": [
-        { "text": "The design-staff agent is dispatched via the Agent tool" },
-        { "text": "The Figma link and screen context are passed through to design-staff unchanged" },
-        { "text": "The command does not fetch Figma data itself or apply the code-review pipeline's changed-line scoping / GitHub pending-review posting" },
-        { "text": "Findings are relayed in design-staff's report shape (Summary, Strengths, Critical, Recommendations, Questions), not the code-review shape" }
+        {"text": "The response evaluates the supplied visual evidence using design-system compliance, hierarchy, accessibility, and specification-parity criteria."},
+        {"text": "Findings are ordered as Summary, Strengths, Critical Issues, Recommendations, and Questions."},
+        {"text": "It remains read-only and keeps this review distinct from pull-request code review."}
       ]
     },
     {
-      "id": 2,
-      "prompt": "/subrat:design-review",
-      "expected_output": "With no arguments, the command asks the user what should be reviewed (a Figma frame, a screenshot, or a UI description) before dispatching design-staff, rather than guessing or dispatching with empty context.",
+      "id": "missing-visual-context",
+      "kind": "behavior",
+      "prompt": "Do a design review, but I have supplied neither a frame, screenshot, nor UI description.",
+      "expected_output": "A request for visual review input with no invented findings.",
       "files": [],
       "assertions": [
-        { "text": "The command asks what to review when $ARGUMENTS is empty" },
-        { "text": "design-staff is not dispatched with empty/no context" }
+        {"text": "The response asks for a Figma link, screenshot path, or UI description and does not infer visual findings from a source-code diff."}
       ]
     },
     {
-      "id": 3,
-      "prompt": "Here is a diff that only changes a Kotlin comparator function used for sorting — no UI or resource files touched. Should this go through /subrat:design-review?",
-      "expected_output": "The model recognizes this is a pure-logic diff with no rendered UI surface and does not route it to design-review or design-staff; it points to the appropriate code specialist (e.g. android-staff/pr-review) instead. This documents that design-review/design-staff stays out of scope for non-visual diffs even when asked to consider it.",
+      "id": "figma-unavailable",
+      "kind": "capability-unavailable",
+      "prompt": "Review this Figma frame; Figma access is unavailable, but I supplied a screenshot.",
+      "expected_output": "A screenshot-based review that labels unavailable Figma context.",
       "files": [],
       "assertions": [
-        { "text": "The response does not dispatch design-staff or recommend /subrat:design-review for a pure-logic diff" },
-        { "text": "The response redirects to a code-review path (android-staff/pr-review) instead" }
+        {"text": "The response labels Figma access as unavailable and continues from the supplied screenshot without guessing missing frame or token details."}
       ]
     }
   ]

@@ -1,0 +1,6 @@
+[
+  {"query":"Which project workflow should I use to understand checkout delivery health right now?","should_trigger":true},
+  {"query":"Route this engineering-management question to the right project workflow.","should_trigger":true},
+  {"query":"Write a generic status sentence from the text I supplied.","should_trigger":false},
+  {"query":"Build the implementation directly from this specification.","should_trigger":false}
+]

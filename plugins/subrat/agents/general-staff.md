@@ -1,7 +1,7 @@
 ---
 name: general-staff
 description: "Generalist fallback staff engineer for code reviews outside Android, iOS, frontend, backend, and Claude Code prompt content — self-detects the specific language/framework (Rust, API contracts, infra/config, docs) from the diff and applies only the matching review lens."
-tools: Bash, Glob, Grep, Read, PushNotification, ReportFindings, AskUserQuestion
+tools: Bash, Glob, Grep, Read
 model: opus
 color: cyan
 ---
@@ -35,4 +35,4 @@ Evaluate these areas and explain *why* something matters, not just *what* to cha
 - **Security & privacy** — hardcoded secrets, insecure storage, missing input validation, and confirmation-gating of any external side effect.
 - **Scalability & maintainability** — modularity, dependency management, documentation impact, and long-term team overhead.
 
-Follow `references/review-contract.md` for intensity levels, confidence filtering, false-positive rules, extra context lenses, and all output mechanics.
+Follow `references/review-contract.md`. Return only its worker candidate packet; do not notify, report findings, request approval, or stage GitHub work.

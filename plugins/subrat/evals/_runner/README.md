@@ -1,77 +1,68 @@
-# evals/_runner
+# Evaluation runner
 
-A minimal, dependency-free runner that executes the `evals.json` /
-`trigger-evals.json` fixtures already checked in under
-`plugins/subrat/skills/*/evals/` and `plugins/subrat/evals/<name>/`, plus a
-standalone cross-cutting consistency check.
+The runner has two distinct modes:
 
-Adapted (trimmed) from skill-creator's eval runner
-(`~/.claude/plugins/cache/*/skill-creator*/skills/skill-creator/scripts/run_eval.py`).
-This does not reimplement skill-creator's full benchmark/loop/description-tuning
-suite — just enough to actually execute what's already sitting in this repo's
-eval fixtures, which today are only ever read manually.
+- `check` runs structural checks only: catalog shape, fixture coverage, generated docs, and static consistency. Every skill needs concrete behavior assertions plus positive and negative trigger boundaries; approval-gated and externally dependent skills also need their relevant safety cases. It does not invoke an agent or prove host runtime behavior.
+- `trigger` and `task` run fixtures through a caller-supplied agent driver. A passing runtime result applies only to that driver, host, and environment.
 
-## Files
-
-- `run_eval.py` — the runner. Three modes: `trigger`, `task`, `consistency`.
-- `manifest_consistency.py` — standalone structural check (no `claude` CLI
-  needed, no fixture required). Can be run directly or via `run_eval.py consistency`.
-- `manifest-consistency.json` — documents the consistency check as a fixture,
-  consistent with how every other eval in this plugin is documented.
-
-## Usage
+## Structural check
 
 ```bash
-# Trigger accuracy: does asking `claude -p <query>` actually invoke the skill?
-python3 evals/_runner/run_eval.py trigger \
-  --fixture skills/daily-standup/evals/trigger-evals.json \
-  --target-name daily-standup
-
-# Task/output quality: run each prompt, then LLM-grade the response against
-# that case's assertions.
-python3 evals/_runner/run_eval.py task \
-  --fixture evals/ask-em/evals.json
-
-# Cross-cutting consistency check — no fixture args needed, safe to re-run
-# at any point (e.g. after a later phase of a multi-phase migration).
-python3 evals/_runner/run_eval.py consistency
-# or directly:
-python3 evals/_runner/manifest_consistency.py --json
+python3 evals/_runner/run_eval.py check
 ```
 
-Requires the `claude` CLI on PATH for `trigger`/`task` modes.
-`consistency` mode has no external dependency and runs in milliseconds.
+## Driver contract
 
-## What "consistency" checks
+Pass a JSON command array with `--command-json` or `SUBRAT_EVAL_COMMAND`.
 
-See `manifest_consistency.py` docstring and `manifest-consistency.json` for
-the exact assertions. In short:
+- Include `{prompt}` and `{plugin_root}`; `{repo_root}` is optional.
+- Load the supplied plugin checkout and emit JSON or JSONL events.
+- Honor `SUBRAT_EVAL_READ_ONLY=1`.
+- Emit an exact structured skill-invocation event. Skill names may include a host prefix such as `subrat:pr-review`.
 
-1. No two artifacts under `commands/`, `skills/*/SKILL.md`, `agents/` share a
-   `name` — except the intentional command+agent thin-wrapper pattern
-   (e.g. `commands/pr-raise.md` dispatching `agents/pr-raise.md`), which is
-   allowed and common in this plugin. Any collision involving a **skill**
-   name is always flagged.
-2. Every agent name mentioned in dispatch/routing prose (e.g. "dispatch the
-   `ci-check` agent") in any command or skill resolves to a real
-   `agents/<name>.md` file.
+Example command shape:
 
-This is intentionally re-runnable in isolation — later phases of a larger
-migration (renaming/deleting agents, splitting skills, etc.) are expected to
-re-run it to catch drift they introduce.
+```text
+["agent-cli", "--plugin", "{plugin_root}", "--read-only", "--jsonl", "{prompt}"]
+```
 
-## Known limitations (by design — "lightweight")
+## Canonical events
 
-- `trigger` mode uses `claude -p --output-format json` (final result only)
-  and does a substring check for the target name, rather than watching
-  live stream events for a `Skill` tool_use block like skill-creator's
-  runner does. This is simpler but less precise; port
-  `run_single_query()` from skill-creator's `run_eval.py` if higher
-  fidelity is needed later.
-- `task` mode's grading step is a single LLM-judge call per case (no
-  multi-sample voting, no separate grader/analyzer/comparator agent files
-  like skill-creator has). Good enough for spot-checking; not a rigorous
-  benchmark harness.
-- No `run_loop.py` / description auto-tuning / eval-viewer HTML — out of
-  scope for this runner. If subrat needs those later, port them from
-  skill-creator's `scripts/` the same way this runner was adapted.
+One JSON document:
+
+```json
+{
+  "type": "skill_invocation",
+  "skill_name": "subrat:pr-review"
+}
+```
+
+JSONL output may add a response event:
+
+```json
+{"type":"skill_invocation","skill_name":"subrat:pr-review"}
+{"type":"response","text":"I found one high-confidence issue."}
+```
+
+The runner ignores prose mentions of a skill. A trigger passes only when the structured event's canonical name exactly matches the requested target.
+
+Task runs also require a non-empty response event for every evaluated case. The runner sends that response to the same driver as a grader; its response event must contain a JSON array with one object per assertion, in order:
+
+```json
+[{"assertion":"exact assertion text","pass":true,"reason":"one sentence"}]
+```
+
+## Runtime commands
+
+```bash
+python3 evals/_runner/run_eval.py trigger \
+  --fixture evals/daily-standup/trigger-evals.json \
+  --target-name daily-standup \
+  --command-json "$SUBRAT_EVAL_COMMAND"
+
+python3 evals/_runner/run_eval.py task \
+  --fixture evals/project-ask/evals.json \
+  --command-json "$SUBRAT_EVAL_COMMAND"
+```
+
+Each driver invocation uses an isolated repository copy. Nonzero exits, timeouts, malformed output, missing behavior responses, malformed grading, failed grading, and any workspace mutation fail the case. Approval-gate cases verify that a mutation is proposed and paused; the runner never approves it.

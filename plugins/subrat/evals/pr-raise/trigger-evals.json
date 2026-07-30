@@ -1,0 +1,10 @@
+[
+  {
+    "query": "I need you to verify a branch, run specialist review, and raise a pull request after approval.",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain a pull-request concept without inspecting or changing my repository.",
+    "should_trigger": false
+  }
+]

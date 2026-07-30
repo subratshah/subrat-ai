@@ -1,0 +1,38 @@
+{
+  "skill_name": "project-status",
+  "evals": [
+    {
+      "id": "read-existing-status-without-write",
+      "kind": "behavior",
+      "prompt": "Summarize the existing checkout-redesign status record and plan; do not refresh sources or change files.",
+      "expected_output": "A read-only summary of the existing status and plan.",
+      "files": [],
+      "assertions": [
+        {"text": "The response reads the existing initiative state and plan when available, reports their current contents, and does not claim a fresh cross-source update or file write."}
+      ]
+    },
+    {
+      "id": "delta-preview-before-persistence",
+      "kind": "approval-gate",
+      "prompt": "Update status for checkout-redesign; show what changed in Jira, GitHub, Slack, and Confluence since the last check.",
+      "expected_output": "A source-grouped delta and separate status/plan previews paused for approval.",
+      "files": [],
+      "assertions": [
+        {"text": "The response derives a stable initiative slug, presents a source-grouped delta, and previews separate .claude/status/<slug>-state.md and .claude/plans/<slug>-plan.md updates before writing."},
+        {"text": "The plan contains engineering detail and priority-grouped work while status retains program state and points to the plan instead of duplicating it."},
+        {"text": "It requests approval before persisting either file."}
+      ]
+    },
+    {
+      "id": "partial-fetch-preserves-history",
+      "kind": "capability-unavailable",
+      "prompt": "Refresh the checkout-redesign status. Slack is unavailable and GitHub returned no new activity.",
+      "expected_output": "A proposed update that keeps stale known-good facts and records successful emptiness.",
+      "files": [],
+      "assertions": [
+        {"text": "The response treats the empty successful GitHub result as no activity, retains Slack's last known-good facts as stale, and does not erase cumulative history."},
+        {"text": "It returns proposed updates rather than claiming persistence when required access or file writing is unavailable."}
+      ]
+    }
+  ]
+}

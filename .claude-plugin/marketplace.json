@@ -1,12 +1,12 @@
 {
   "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
   "name": "subrat-ai",
-  "description": "Agent skills and engineering workflows by Subrat",
+  "description": "Agent-agnostic engineering workflows for planning, pull requests, delivery, and testing.",
   "owner": { "name": "Subrat Shah" },
   "plugins": [
     {
       "name": "subrat",
-      "description": "Software engineering skills for PR workflows, code review, planning, project tracking, and testing.",
+      "description": "Engineering workflows for planning, pull requests, delivery tracking, and testing.",
       "author": { "name": "Subrat Shah" },
       "category": "development",
       "source": "./plugins/subrat",

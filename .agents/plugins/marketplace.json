@@ -1,6 +1,6 @@
 {
   "name": "subrat-ai",
-  "description": "Agent skills and engineering workflows by Subrat",
+  "description": "Agent-agnostic engineering workflows for planning, pull requests, delivery, and testing.",
   "interface": {
     "displayName": "Subrat AI"
   },

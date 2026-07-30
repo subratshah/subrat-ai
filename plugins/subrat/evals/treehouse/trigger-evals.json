@@ -1,0 +1,10 @@
+[
+  {
+    "query": "I need you to acquire, release, and reuse pooled worktrees for isolated concurrent tasks.",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain what agent workflows are without invoking or changing one.",
+    "should_trigger": false
+  }
+]

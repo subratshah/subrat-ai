@@ -1,0 +1,10 @@
+[
+  {
+    "query": "I need you to show branch diff statistics and flag pull requests that are difficult to review.",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain a pull-request concept without inspecting or changing my repository.",
+    "should_trigger": false
+  }
+]

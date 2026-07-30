@@ -1,8 +1,7 @@
 # Stack classification
 
-Shared routing table used to classify a diff's stack/content-type and pick exactly one
-specialist reviewer. Referenced by `pr-review` and `pr-raise` (and any future command that
-needs to route a diff to a staff-review specialist).
+Shared routing table used by `pr-review` and `pr-raise` to classify a diff and choose one
+staff-review specialist. Future workflows may reuse it when they need the same routing.
 
 Classify the changed-file list (never truncated, never inferred from repo name) into
 **exactly one** of six specialists:

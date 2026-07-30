@@ -1,0 +1,10 @@
+[
+  {
+    "query": "I need you to diagnose pull-request CI failures and apply selected local fixes after approval.",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain a pull-request concept without inspecting or changing my repository.",
+    "should_trigger": false
+  }
+]

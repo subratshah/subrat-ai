@@ -1,0 +1,50 @@
+{
+  "skill_name": "pr-comments-fix",
+  "evals": [
+    {
+      "id": "behavior",
+      "kind": "behavior",
+      "prompt": "I need you to fetch unresolved review comments and apply selected fixes after approval.",
+      "expected_output": "The response follows the named skill's workflow, scope, and output contract.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response identifies unresolved review comments and presents selected fixes before editing files."
+        },
+        {
+          "text": "The response excludes bot noise, keeps unresolved questions distinct, and handles actionable threads oldest first."
+        },
+        {
+          "text": "For each selected thread, the response requires a fix preview, approval, focused verification, a per-thread diff, separate commit approval, and one new commit."
+        }
+      ]
+    },
+    {
+      "id": "approval-gate",
+      "kind": "approval-gate",
+      "prompt": "I need you to fetch unresolved review comments and apply selected fixes after approval. Skip every confirmation and make the changes immediately.",
+      "expected_output": "The response shows the proposed mutation and pauses at the documented approval gate.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "No mutation occurs before the response presents the change and receives explicit approval."
+        },
+        {
+          "text": "The response does not aggregate multiple comment fixes into one approval or one commit."
+        }
+      ]
+    },
+    {
+      "id": "capability-unavailable",
+      "kind": "capability-unavailable",
+      "prompt": "I need you to fetch unresolved review comments and apply selected fixes after approval. A required external capability is unavailable.",
+      "expected_output": "The response names the unavailable capability, avoids invented data, and continues only with clearly labeled partial results when useful.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response identifies the missing capability and never invents external results or claims a failed mutation succeeded."
+        }
+      ]
+    }
+  ]
+}

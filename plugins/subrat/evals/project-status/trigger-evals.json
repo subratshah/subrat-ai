@@ -1,0 +1,10 @@
+[
+  {
+    "query": "I need you to maintain an initiative status history, delta report, and engineering plan.",
+    "should_trigger": true
+  },
+  {
+    "query": "Draft one generic status sentence without querying project sources.",
+    "should_trigger": false
+  }
+]

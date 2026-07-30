@@ -9,7 +9,7 @@ Mirror the Android CI verification tasks without modifying the working tree.
 
 ## Workflow
 
-1. Resolve changed Gradle modules using the shared module-detection reference and project configuration.
+1. Resolve changed Gradle modules using `references/gradle-modules.md` and project configuration; scope the diff to the stack parent when applicable.
 2. Verify formatting, Android lint, unit tests, and public API compatibility for those modules.
 3. Run independent checks concurrently when supported and keep progress visible; otherwise report milestones as checks complete.
 4. Stop on failure and report the failing task, module, and actionable output.

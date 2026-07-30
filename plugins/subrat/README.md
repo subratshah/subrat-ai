@@ -1,74 +1,101 @@
 # subrat plugin
 
-Multi-stack engineering toolkit (Android, iOS, frontend, backend) — PR pipeline, code review, planning, daily workflow, and testing.
+Agent-agnostic engineering workflows with one canonical skill body per capability.
 
-All commands are under the `/subrat:` namespace.
+## Skills
 
-## Commands
+<!-- BEGIN GENERATED:SKILL-CATALOG -->
 
-| Command | Purpose |
-|---------|---------|
-| `/subrat:help` | List all available commands grouped by domain |
-| `/subrat:pr-raise [base]` | Full pipeline: lint + tests + API dump + staff review, then Graphite PR with Jira links |
-| `/subrat:pr-review [pr\|question] [low\|med\|high]` | Auto-detects stack/content-type and routes to the matching specialist (`android-staff`, `ios-staff`, `frontend-staff`, `backend-staff`, `ai-staff`, or `general-staff`) plus additive `qa-staff`/`analytics-staff` lenses; runs a quality gate, defaults review depth to med (accepts `low\|med\|high`; high-risk diffs auto-escalate to high) and maps the model from the depth, scopes findings to actually-changed lines, and stages your selected findings as a pending GitHub review for you to submit |
-| `/subrat:pr-ci-check [:modules]` | Run ktlint + lint + tests + apiDump scoped to changed modules |
-| `/subrat:pr-ci-fix [pr]` | Diagnose and fix CI failures locally |
-| `/subrat:pr-comments-fix [pr]` | Fetch and fix unresolved PR review comments |
-| `/subrat:pr-rebase [--push]` | Rebase Graphite stack using parallel worktree agents |
-| `/subrat:pr-pre-push [base]` | Pre-push summary gate before any `gt submit` or `git push` |
-| `/subrat:test-improve [file\|:module]` | Write missing unit tests for changed code |
-| `/subrat:design-review [figma-link\|screenshot-path\|ui-description]` | Typed-only entry point for a deep design/UI review — dispatches `design-staff` directly (not part of auto-routing) |
-| `/subrat:analytics-impl [spec\|url] [ios-path]` | Map an analytics spec doc to code, then write the events on approval |
-| `/subrat:plan-ticket <ticket>` | Break a Jira story into child tickets |
-| `/subrat:plan-execution [prd] [hld] [figma]` | Generate execution-plan.md from Confluence/Figma |
-| `/subrat:plan-lld [ticket\|spec]` | Gap analysis + Low-Level Design before coding |
-| `/subrat:plan-spec` | Interview → complete feature spec |
-| `/subrat:plan-parity [scope\|--recheck]` | Android vs iOS vs Figma vs Confluence parity gaps |
-| `/subrat:plan-handoff` | Save session context and next steps |
-| `/subrat:daily-standup [--post]` | Generate daily standup from Jira, GitHub, Slack, Confluence |
-| `/subrat:project-status [name]` | Aggregate cross-source status for a team initiative; maintains a status file (program status) and a companion plan file (roadmap + TODOs) |
-| `/subrat:dd-dashboard-check [url] [--baseline <Nd>] [--slack <channel>]` | Datadog dashboard health check — current (24h) vs 7-14d baseline, ✅/⚠️/🔴 health card |
-| `/subrat:ask-em [question]` | Routes EM questions to the right workflow, or falls back to a point-in-time initiative snapshot |
-| `/subrat:project-snapshot [initiative]` | Point-in-time delivery-health snapshot of one initiative (defaults to the last one asked about) |
-| `/subrat:pr-status [branch]` | Full Graphite stack health: CI, reviews, conflicts |
-| `/subrat:pr-sync-desc [ticket] [pr]` | Sync a Jira story into an existing PR description |
-| `/subrat:pr-branch-size [base]` | Diff stats + large-PR warning |
-| `/subrat:parallel-agents` | Orchestrate independent work across parallel background agents |
-| `/subrat:setup [--reset]` | Initialize `.claude/project-config.md` |
-| `/subrat:restore-backup` | Restore `~/.claude` commands/agents/skills from a backup |
+_Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run `plugin_maintenance.py docs --write`._
 
-## Agents
+### Pull requests
 
-| Agent | Model | Purpose |
-|-------|-------|---------|
-| `android-staff` | opus | Senior Android code review with P0/P1/P2 severity |
-| `ios-staff` | opus | Senior iOS code review (Swift/SwiftUI/UIKit) |
-| `frontend-staff` | opus | Senior frontend code review (React/Vue/Angular) |
-| `backend-staff` | opus | Senior backend code review (Python/Java/Go services) |
-| `ai-staff` | opus | Claude Code plugin/skill/agent/prompt review |
-| `general-staff` | opus | Generalist fallback code review (Rust/API contracts/infra/docs), self-detects sub-stack |
-| `design-staff` | opus | Deep design/UI review — not code review (mobile-heavy: Compose + SwiftUI rendering, Figma parity), invoke-only |
-| `qa-staff` | opus | Test strategy/quality review — additive concern lens (engages when tests change); delegates test authoring to test-coverage |
-| `analytics-staff` | opus | Analytics/instrumentation review + spec-to-code implementation — additive concern lens (engages when tracking changes) |
-| `ci-check` | sonnet | Runs lint + tests + apiDump scoped to changed modules |
-| `rebase-branch` | sonnet | Rebases one branch in an isolated worktree; dispatched in parallel (one per branch) by `/subrat:pr-rebase` |
-| `test-coverage` | sonnet | Audits test gaps, then — with approval — writes the missing unit tests |
-| `engg-manager` | sonnet | Headless single-initiative delivery-health synthesis (dispatched by project-snapshot) |
-
-## Playgrounds
-
-| Playground | Purpose |
+| Skill | Purpose |
 |---|---|
-| [`architecture-rethink.html`](../../.claude/playgrounds/architecture-rethink.html) | Interactive decision-guide + architecture visualizer for this plugin's own command/skill/agent migration — walk the archetype decision model and see the before/after capability map |
+| `pr-raise` | Verify a branch, run specialist review, and raise a pull request after approval. |
+| `pr-review` | Route a pull-request diff to the right specialist and report confidence-filtered findings. |
+| `pr-ci-check` | Run read-only Android CI checks against the changed Gradle modules. |
+| `pr-ci-fix` | Diagnose pull-request CI failures and apply selected local fixes after approval. |
+| `pr-comments-fix` | Fetch unresolved review comments and apply selected fixes after approval. |
+| `pr-pre-push` | Summarize commits, checks, and risks before an explicitly approved push. |
+| `pr-rebase` | Restack a branch stack onto trunk with explicit conflict and push gates. |
+| `pr-status` | Report branch-stack health, verification state, reviews, and conflicts. |
+| `pr-sync-desc` | Draft a work-item-backed pull-request description and update it only after approval. |
+| `pr-branch-size` | Show branch diff statistics and flag pull requests that are difficult to review. |
 
-## Setup
+### Planning
 
-Run `/subrat:setup` in any project to create `.claude/project-config.md` with your Jira project key, Slack channel, GitHub reviewer, Gradle root, and Figma file key.
+| Skill | Purpose |
+|---|---|
+| `plan-ticket` | Break a parent work item into implementation-ready child items after approval. |
+| `plan-execution` | Turn requirements and designs into durable execution context for future sessions. |
+| `plan-lld` | Resolve requirement gaps and produce a low-level design before implementation. |
+| `plan-spec` | Interview the user and write a decision-complete feature specification. |
+| `plan-parity` | Compare platform implementations, designs, and requirements to identify parity gaps. |
+| `plan-handoff` | Write a concise session handoff with decisions, state, and next actions. |
+| `plan-artifact` | Render competing plan options as an interactive browser annotation artifact. |
+
+### Projects
+
+| Skill | Purpose |
+|---|---|
+| `project-ask` | Route engineering-management questions to the most relevant project workflow. |
+| `project-snapshot` | Give a point-in-time delivery-health briefing for one initiative. |
+| `project-status` | Maintain an initiative status history, delta report, and engineering plan. |
+| `project-tracker` | Build a browsable HTML command center for one initiative from live sources. |
+
+### Delivery
+
+| Skill | Purpose |
+|---|---|
+| `daily-standup` | Draft a daily standup from work items, code reviews, messages, and knowledge activity. |
+| `dd-dashboard-check` | Compare current service health with a baseline and draft a shareable health card. |
+
+### Quality
+
+| Skill | Purpose |
+|---|---|
+| `analytics-impl` | Map an analytics specification to code and implement selected events after approval. |
+| `design-review` | Review a design frame, screenshot, or UI description with the design specialist. |
+| `test-improve` | Audit test gaps and write selected Android unit tests after approval. |
+| `fact-check` | Verify claims against current primary sources and the actual environment. |
+
+### Utilities
+
+| Skill | Purpose |
+|---|---|
+| `parallel-agents` | Partition independent work across subagents with disjoint ownership and live progress. |
+| `fleet` | Run isolated ship and scout workstreams under a user-approved delivery gate. |
+| `treehouse` | Acquire, release, and reuse pooled worktrees for isolated concurrent tasks. |
+| `setup` | Initialize project configuration or link two existing global guidance files. |
+| `help` | List the plugin skills by workflow family and explain how to invoke them. |
+| `btw` | Run an explicit aside in a non-blocking sidecar while the primary task continues. |
+
+<!-- END GENERATED:SKILL-CATALOG -->
+
+## Discovery contract
+
+- `skills/<name>/SKILL.md` is the only workflow implementation.
+- Host manifests expose that directory through native discovery.
+- `skill-catalog.json` supplies public names, outcomes, capabilities, mutation policy, and eval locations. Static checks validate structure and fixture coverage; runtime behavior depends on the host driver.
+- `agents/` remains the specialist-agent root for this release.
+- `references/tool-fallbacks.md` defines honest degradation when an external capability is unavailable.
+
+No installer may copy or wrap skill bodies, expose the removed command surface, promote repository-local guidance into user-global guidance, or create speculative skill and agent roots.
+
+## Global guidance
+
+The `setup` skill may create one mutually exclusive link between two existing supported global-guidance files. It validates the source and target, rejects cycles, and requires approval before replacement. Cursor-style global guidance remains documentation-only until a verified file target exists.
+
+## Quality and release
+
+```bash
+python3 scripts/plugin_maintenance.py check
+python3 scripts/plugin_maintenance.py docs --write
+```
+
+The maintenance script is the sole writer for marked skill tables in this file and the `help` skill. `VERSION` is authoritative for release `3.0.0`; the root `CHANGELOG.md` records the breaking migration.
 
 ## Requirements
 
-- `gh` CLI authenticated
-- `gt` (Graphite) CLI for stacked PR commands
-- Atlassian MCP plugin for Jira/Confluence operations
-- Slack MCP plugin for standup posting
-- Figma MCP plugin for parity checks
+Individual skills declare semantic capabilities in `skill-catalog.json` and explain any project-specific prerequisites in their own instructions. Missing external capabilities follow `references/tool-fallbacks.md`.

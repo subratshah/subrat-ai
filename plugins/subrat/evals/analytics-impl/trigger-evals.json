@@ -1,6 +1,6 @@
 [
   {"query": "turn this analytics spec doc into an implementation: ./specs/checkout-analytics.md", "should_trigger": true},
-  {"query": "here's a Confluence page with the event tracking spec, implement the events it describes", "should_trigger": true},
+  {"query": "here's a knowledge-base page with the event tracking spec, implement the events it describes", "should_trigger": true},
   {"query": "map this analytics spec to code and write the missing events", "should_trigger": true},
   {"query": "implement the analytics events from this spec and check parity against our iOS repo", "should_trigger": true},
   {"query": "I have a tracking plan doc, can you add the missing instrumentation for it", "should_trigger": true},

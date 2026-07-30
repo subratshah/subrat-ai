@@ -1,0 +1,10 @@
+[
+  {
+    "query": "I need you to audit test gaps and write selected Android unit tests after approval.",
+    "should_trigger": true
+  },
+  {
+    "query": "Correct the grammar in this sentence without reviewing code or external evidence.",
+    "should_trigger": false
+  }
+]

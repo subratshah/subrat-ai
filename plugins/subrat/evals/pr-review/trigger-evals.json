@@ -15,7 +15,7 @@
   {"query": "what did John comment on my PR", "should_trigger": false},
   {"query": "write tests for this module", "should_trigger": false},
   {"query": "show me the status of my PR stack", "should_trigger": false},
-  {"query": "sync my PR description with the Jira ticket", "should_trigger": false},
+  {"query": "sync my pull-request description with its linked work item", "should_trigger": false},
   {"query": "run ktlint and lint checks before I push", "should_trigger": false},
   {"query": "give me a pre-push summary of my commits", "should_trigger": false},
   {"query": "how big is my PR diff, is it too large to review", "should_trigger": false}

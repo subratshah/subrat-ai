@@ -1,0 +1,6 @@
+[
+  {"query":"Give me a point-in-time delivery-health briefing for checkout-redesign.","should_trigger":true},
+  {"query":"How is the initiative doing right now across Jira, PRs, Slack, and docs?","should_trigger":true},
+  {"query":"Maintain a weekly status history and engineering plan for checkout-redesign.","should_trigger":false},
+  {"query":"Draft a generic update without checking project sources.","should_trigger":false}
+]

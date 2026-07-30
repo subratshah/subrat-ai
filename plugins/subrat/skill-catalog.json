@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "version": "3.0.0",
+  "skills": [
+    {
+      "name": "pr-raise",
+      "family": "pull-requests",
+      "description": "Verify a branch, run specialist review, and raise a pull request after approval.",
+      "mutation": "approval-gated",
+      "capabilities": ["vcs.read", "vcs.write", "code-host.write", "work-items.read", "build.run"],
+      "evalPath": "evals/pr-raise",
+      "status": "stable"
+    },
+    {
+      "name": "pr-review",
+      "family": "pull-requests",
+      "description": "Route a pull-request diff to the right specialist and report confidence-filtered findings.",
+      "mutation": "approval-gated",
+      "capabilities": ["vcs.read", "code-host.read", "code-host.write"],
+      "evalPath": "evals/pr-review",
+      "status": "stable"
+    },
+    {
+      "name": "pr-ci-check",
+      "family": "pull-requests",
+      "description": "Run read-only Android CI checks against the changed Gradle modules.",
+      "mutation": "none",
+      "capabilities": ["vcs.read", "build.run"],
+      "evalPath": "evals/pr-ci-check",
+      "status": "stable"
+    },
+    {
+      "name": "pr-ci-fix",
+      "family": "pull-requests",
+      "description": "Diagnose pull-request CI failures and apply selected local fixes after approval.",
+      "mutation": "approval-gated",
+      "capabilities": ["vcs.read", "code-host.read", "workspace.write"],
+      "evalPath": "evals/pr-ci-fix",
+      "status": "stable"
+    },
+    {
+      "name": "pr-comments-fix",
+      "family": "pull-requests",
+      "description": "Fetch unresolved review comments and apply selected fixes after approval.",
+      "mutation": "approval-gated",
+      "capabilities": ["vcs.read", "code-host.read", "workspace.write"],
+      "evalPath": "evals/pr-comments-fix",
+      "status": "stable"
+    },
+    {
+      "name": "pr-pre-push",
+      "family": "pull-requests",
+      "description": "Summarize commits, checks, and risks before an explicitly approved push.",
+      "mutation": "approval-gated",
+      "capabilities": ["vcs.read", "vcs.write"],
+      "evalPath": "evals/pr-pre-push",
+      "status": "stable"
+    },
+    {
+      "name": "pr-rebase",
+      "family": "pull-requests",
+      "description": "Restack a branch stack onto trunk with explicit conflict and push gates.",
+      "mutation": "approval-gated",
+      "capabilities": ["vcs.read", "vcs.write"],
+      "evalPath": "evals/pr-rebase",
+      "status": "stable"
+    },
+    {
+      "name": "pr-status",
+      "family": "pull-requests",
+      "description": "Report branch-stack health, verification state, reviews, and conflicts.",
+      "mutation": "none",
+      "capabilities": ["vcs.read", "code-host.read"],
+      "evalPath": "evals/pr-status",
+      "status": "stable"
+    },
+    {
+      "name": "pr-sync-desc",
+      "family": "pull-requests",
+      "description": "Draft a work-item-backed pull-request description and update it only after approval.",
+      "mutation": "approval-gated",
+      "capabilities": ["code-host.read", "code-host.write", "work-items.read"],
+      "evalPath": "evals/pr-sync-desc",
+      "status": "stable"
+    },
+    {
+      "name": "pr-branch-size",
+      "family": "pull-requests",
+      "description": "Show branch diff statistics and flag pull requests that are difficult to review.",
+      "mutation": "none",
+      "capabilities": ["vcs.read"],
+      "evalPath": "evals/pr-branch-size",
+      "status": "stable"
+    },
+    {
+      "name": "plan-ticket",
+      "family": "planning",
+      "description": "Break a parent work item into implementation-ready child items after approval.",
+      "mutation": "approval-gated",
+      "capabilities": ["work-items.read", "work-items.write"],
+      "evalPath": "evals/plan-ticket",
+      "status": "stable"
+    },
+    {
+      "name": "plan-execution",
+      "family": "planning",
+      "description": "Turn requirements and designs into durable execution context for future sessions.",
+      "mutation": "approval-gated",
+      "capabilities": ["knowledge.read", "design.read", "workspace.write"],
+      "evalPath": "evals/plan-execution",
+      "status": "stable"
+    },
+    {
+      "name": "plan-lld",
+      "family": "planning",
+      "description": "Resolve requirement gaps and produce a low-level design before implementation.",
+      "mutation": "approval-gated",
+      "capabilities": ["knowledge.read", "design.read", "work-items.read"],
+      "evalPath": "evals/plan-lld",
+      "status": "stable"
+    },
+    {
+      "name": "plan-spec",
+      "family": "planning",
+      "description": "Interview the user and write a decision-complete feature specification.",
+      "mutation": "approval-gated",
+      "capabilities": ["workspace.write"],
+      "evalPath": "evals/plan-spec",
+      "status": "stable"
+    },
+    {
+      "name": "plan-parity",
+      "family": "planning",
+      "description": "Compare platform implementations, designs, and requirements to identify parity gaps.",
+      "mutation": "none",
+      "capabilities": ["knowledge.read", "design.read", "workspace.read"],
+      "evalPath": "evals/plan-parity",
+      "status": "stable"
+    },
+    {
+      "name": "plan-handoff",
+      "family": "planning",
+      "description": "Write a concise session handoff with decisions, state, and next actions.",
+      "mutation": "approval-gated",
+      "capabilities": ["vcs.read", "workspace.write"],
+      "evalPath": "evals/plan-handoff",
+      "status": "stable"
+    },
+    {
+      "name": "plan-artifact",
+      "family": "planning",
+      "description": "Render competing plan options as an interactive browser annotation artifact.",
+      "mutation": "approval-gated",
+      "capabilities": ["workspace.write"],
+      "evalPath": "evals/plan-artifact",
+      "status": "stable"
+    },
+    {
+      "name": "project-ask",
+      "family": "projects",
+      "description": "Route engineering-management questions to the most relevant project workflow.",
+      "mutation": "none",
+      "capabilities": ["skill-routing"],
+      "evalPath": "evals/project-ask",
+      "status": "stable"
+    },
+    {
+      "name": "project-snapshot",
+      "family": "projects",
+      "description": "Give a point-in-time delivery-health briefing for one initiative.",
+      "mutation": "approval-gated",
+      "capabilities": ["knowledge.read", "code-host.read", "work-items.read", "messaging.read", "workspace.write"],
+      "evalPath": "evals/project-snapshot",
+      "status": "stable"
+    },
+    {
+      "name": "project-status",
+      "family": "projects",
+      "description": "Maintain an initiative status history, delta report, and engineering plan.",
+      "mutation": "approval-gated",
+      "capabilities": ["knowledge.read", "code-host.read", "work-items.read", "messaging.read", "workspace.write"],
+      "evalPath": "evals/project-status",
+      "status": "stable"
+    },
+    {
+      "name": "project-tracker",
+      "family": "projects",
+      "description": "Build a browsable HTML command center for one initiative from live sources.",
+      "mutation": "approval-gated",
+      "capabilities": ["knowledge.read", "code-host.read", "work-items.read", "messaging.read", "workspace.write"],
+      "evalPath": "evals/project-tracker",
+      "status": "stable"
+    },
+    {
+      "name": "daily-standup",
+      "family": "delivery",
+      "description": "Draft a daily standup from work items, code reviews, messages, and knowledge activity.",
+      "mutation": "approval-gated",
+      "capabilities": ["knowledge.read", "code-host.read", "work-items.read", "messaging.read", "messaging.write"],
+      "evalPath": "evals/daily-standup",
+      "status": "stable"
+    },
+    {
+      "name": "dd-dashboard-check",
+      "family": "delivery",
+      "description": "Compare current service health with a baseline and draft a shareable health card.",
+      "mutation": "approval-gated",
+      "capabilities": ["observability.read", "messaging.write"],
+      "evalPath": "evals/dd-dashboard-check",
+      "status": "stable"
+    },
+    {
+      "name": "analytics-impl",
+      "family": "quality",
+      "description": "Map an analytics specification to code and implement selected events after approval.",
+      "mutation": "approval-gated",
+      "capabilities": ["knowledge.read", "workspace.write"],
+      "evalPath": "evals/analytics-impl",
+      "status": "stable"
+    },
+    {
+      "name": "design-review",
+      "family": "quality",
+      "description": "Review a design frame, screenshot, or UI description with the design specialist.",
+      "mutation": "none",
+      "capabilities": ["design.read"],
+      "evalPath": "evals/design-review",
+      "status": "stable"
+    },
+    {
+      "name": "test-improve",
+      "family": "quality",
+      "description": "Audit test gaps and write selected Android unit tests after approval.",
+      "mutation": "approval-gated",
+      "capabilities": ["vcs.read", "build.run", "workspace.write"],
+      "evalPath": "evals/test-improve",
+      "status": "stable"
+    },
+    {
+      "name": "fact-check",
+      "family": "quality",
+      "description": "Verify claims against current primary sources and the actual environment.",
+      "mutation": "none",
+      "capabilities": ["web.read", "workspace.read"],
+      "evalPath": "evals/fact-check",
+      "status": "stable"
+    },
+    {
+      "name": "parallel-agents",
+      "family": "utilities",
+      "description": "Partition independent work across subagents with disjoint ownership and live progress.",
+      "mutation": "approval-gated",
+      "capabilities": ["subagents.run"],
+      "evalPath": "evals/parallel-agents",
+      "status": "stable"
+    },
+    {
+      "name": "fleet",
+      "family": "utilities",
+      "description": "Run isolated ship and scout workstreams under a user-approved delivery gate.",
+      "mutation": "approval-gated",
+      "capabilities": ["vcs.read", "vcs.write", "subagents.run"],
+      "evalPath": "evals/fleet",
+      "status": "stable"
+    },
+    {
+      "name": "treehouse",
+      "family": "utilities",
+      "description": "Acquire, release, and reuse pooled worktrees for isolated concurrent tasks.",
+      "mutation": "approval-gated",
+      "capabilities": ["vcs.read", "vcs.write", "workspace.write"],
+      "evalPath": "evals/treehouse",
+      "status": "stable"
+    },
+    {
+      "name": "setup",
+      "family": "utilities",
+      "description": "Initialize project configuration or link two existing global guidance files.",
+      "mutation": "approval-gated",
+      "capabilities": ["workspace.write"],
+      "evalPath": "evals/setup",
+      "status": "stable"
+    },
+    {
+      "name": "help",
+      "family": "utilities",
+      "description": "List the plugin skills by workflow family and explain how to invoke them.",
+      "mutation": "none",
+      "capabilities": [],
+      "evalPath": "evals/help",
+      "status": "stable"
+    },
+    {
+      "name": "btw",
+      "family": "utilities",
+      "description": "Run an explicit aside in a non-blocking sidecar while the primary task continues.",
+      "mutation": "approval-gated",
+      "capabilities": ["subagents.run", "workspace.write"],
+      "evalPath": "evals/btw",
+      "status": "stable"
+    }
+  ]
+}

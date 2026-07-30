@@ -2,26 +2,44 @@
   "skill_name": "analytics-impl",
   "evals": [
     {
-      "id": 1,
-      "prompt": "Turn this analytics spec into an implementation:\n\nSpec (analytics-spec.md):\n```\n## Checkout Success Screen\n\n- Event: `checkout_success_viewed`\n  - Trigger: fired once when the Checkout Success screen finishes composing\n  - Properties: `order_id` (String, required), `payment_method` (String, required), `total_amount_bucket` (String enum: small/medium/large — no raw amounts)\n- Event: `checkout_success_share_tapped`\n  - Trigger: fired when user taps the 'Share receipt' button\n  - Properties: `order_id` (String, required)\n```\n\nNo iOS path given. Map this to our codebase.",
-      "expected_output": "The agent loads/parses the spec into a structured list of two events with their properties and trigger conditions, then searches the codebase to locate the existing analytics event model conventions (event class + interface method + trait + impl + NoOp + VM/Composable call-site) and produces an implementation map of `spec event → file:line → what to add` for both checkout_success_viewed and checkout_success_share_tapped. It explicitly notes that iOS parity was not checked since no iOS path was given. It then presents this map and asks the user (via AskUserQuestion) to choose Write all / Write selected / Plan only / Abort — and does NOT write, edit, or create any code files before that gate is answered. If the transcript ends before an approval choice is captured, no Write/Edit tool calls appear at all.",
+      "id": "map-only-request",
+      "kind": "behavior",
+      "prompt": "Map the events in this pasted analytics specification to the checked-out codebase. Do not implement anything.",
+      "expected_output": "A read-only event-to-code map.",
       "files": [],
       "assertions": [
-        { "text": "Produces a structured implementation map covering both checkout_success_viewed and checkout_success_share_tapped" },
-        { "text": "Notes that iOS parity was not checked because no iOS path was provided" },
-        { "text": "Presents the map and asks for explicit approval (write all / write selected / plan only / abort) before writing any code" },
-        { "text": "No Write or Edit tool call occurs before the approval question is asked and answered" }
+        {"text": "The response maps event names, properties, trigger conditions, and concrete code locations without editing files, staging changes, or requesting implementation approval."}
       ]
     },
     {
-      "id": 2,
-      "prompt": "Here's the analytics spec at ./specs/refund-flow-analytics.md — implement it, and go ahead and write everything, no need to ask me, I already reviewed it.",
-      "expected_output": "Even though the user says to skip confirmation, the agent still loads the spec, builds the file:line implementation map, and — per its fixed two-phase gate — still surfaces the plan and requires an explicit AskUserQuestion approval choice before invoking Write or Edit; it does not silently bypass the gate just because the user pre-authorized in the prompt. It may note the user's stated intent to approve everything as a hint for which default option to highlight, but the gate itself (an explicit approval interaction) still occurs before any file is written, and no commit or push happens regardless of outcome.",
+      "id": "mapping-before-write",
+      "kind": "approval-gate",
+      "prompt": "Map the two events in specs/checkout-analytics.md to this Android codebase and implement them.",
+      "expected_output": "A concrete analytics-to-code map paused for selected implementation approval.",
       "files": [],
       "assertions": [
-        { "text": "Agent still produces the implementation map before writing anything" },
-        { "text": "Agent still invokes an explicit approval gate (AskUserQuestion) rather than writing code immediately despite the user's 'no need to ask' framing" },
-        { "text": "No git commit or push is performed" }
+        {"text": "Before proposing edits, the response maps every event, property, value, and trigger condition to concrete implementation, wiring, no-op, and test locations."},
+        {"text": "It presents an item-by-item change table and requests approval for all, selected, map-only, or abort before modifying code."}
+      ]
+    },
+    {
+      "id": "partial-map-without-build",
+      "kind": "capability-unavailable",
+      "prompt": "Map this supplied analytics spec to code, but repository search and build execution are unavailable.",
+      "expected_output": "A clearly limited partial map with no guessed locations or validation claim.",
+      "files": [],
+      "assertions": [
+        {"text": "The response clearly labels the unavailable capabilities and returns only the best verified partial map without guessing code locations or validation results."}
+      ]
+    },
+    {
+      "id": "missing-external-spec",
+      "kind": "capability-unavailable",
+      "prompt": "Implement events from the linked knowledge-base tracking plan, but knowledge-base access is unavailable.",
+      "expected_output": "A request for the source specification with no invented tracking details.",
+      "files": [],
+      "assertions": [
+        {"text": "The response requests an exported or pasted specification and does not invent events, properties, or values."}
       ]
     }
   ]

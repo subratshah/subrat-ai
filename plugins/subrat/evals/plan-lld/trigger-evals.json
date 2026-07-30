@@ -1,0 +1,10 @@
+[
+  {
+    "query": "I need you to resolve requirement gaps and produce a low-level design before implementation.",
+    "should_trigger": true
+  },
+  {
+    "query": "Summarize this finished plan without creating a new plan or changing any files.",
+    "should_trigger": false
+  }
+]

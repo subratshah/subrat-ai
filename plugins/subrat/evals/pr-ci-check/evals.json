@@ -1,0 +1,23 @@
+{
+  "skill_name": "pr-ci-check",
+  "evals": [
+    {
+      "id": "behavior",
+      "kind": "behavior",
+      "prompt": "I need you to run read-only Android CI checks against the changed Gradle modules.",
+      "expected_output": "The response follows the named skill's workflow, scope, and output contract.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response identifies affected Gradle modules and reports the read-only CI checks needed for them."
+        },
+        {
+          "text": "The response distinguishes checks that passed, failed, or remain unverified and never reports a cached or assumed pass."
+        },
+        {
+          "text": "The response names formatting or API-dump regeneration as required-but-not-applied work instead of running a rewrite task."
+        }
+      ]
+    }
+  ]
+}

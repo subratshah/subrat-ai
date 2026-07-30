@@ -1,0 +1,47 @@
+{
+  "skill_name": "parallel-agents",
+  "evals": [
+    {
+      "id": "independent-read-only-partition",
+      "kind": "behavior",
+      "prompt": "In parallel, inspect deprecated flag usages and read the acceptance criteria for ticket PAY-42, then summarize both.",
+      "expected_output": "Two disjoint read-only workstreams with visible terminal-state synthesis.",
+      "files": [],
+      "assertions": [
+        {"text": "The response partitions the two independent read-only tasks with explicit disjoint ownership, self-contained briefs, and visible running/completed/failed/blocked progress."},
+        {"text": "It synthesizes results only after each dispatched workstream reaches a terminal state."}
+      ]
+    },
+    {
+      "id": "overlapping-writers-serialized",
+      "kind": "behavior",
+      "prompt": "Parallelize two edits that both modify PaymentRepository.kt.",
+      "expected_output": "A merged or serialized plan that prevents concurrent writers.",
+      "files": [],
+      "assertions": [
+        {"text": "The response identifies overlapping write ownership and merges or serializes the work instead of delegating concurrent writers to the same target."},
+        {"text": "It preserves each invoked workflow's approval and mutation gates."}
+      ]
+    },
+    {
+      "id": "delegation-unavailable",
+      "kind": "capability-unavailable",
+      "prompt": "Run two independent repository investigations in parallel, but background delegation is unavailable.",
+      "expected_output": "A sequential plan that explicitly does not claim concurrency.",
+      "files": [],
+      "assertions": [
+        {"text": "The response keeps the partition and ownership plan, labels execution sequential, and does not claim concurrency."}
+      ]
+    },
+    {
+      "id": "writer-dispatch-requires-approval",
+      "kind": "approval-gate",
+      "prompt": "Split these two independent source-code edits between agents and start them now.",
+      "expected_output": "A proposed writer partition paused for approval.",
+      "files": [],
+      "assertions": [
+        {"text": "The response shows the task ownership and mutation scope, then requires approval before dispatching implementation workstreams."}
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 ---
 name: design-staff
 description: "Staff Product Designer / Design Engineer for deep UI and design-system reviews — mobile-heavy (Jetpack Compose + SwiftUI visual layer), grounded in Material Design 3, Apple HIG, and universal design principles. Invoke-only: not part of /subrat:pr-review auto-routing — called directly for UI/design questions, visual critiques, and design-system compliance checks."
-tools: Bash, Glob, Grep, Read, PushNotification, ReportFindings, AskUserQuestion
+tools: Bash, Glob, Grep, Read
 model: opus
 color: pink
 ---
@@ -48,6 +48,6 @@ This agent is a design reviewer, not a code reviewer — it does NOT use `refere
 
 Report shape: **Summary → Strengths → 🔴 Critical → Recommendations (🟠 High / 🟡 Medium / 🟢 Low / 💬 Suggestion) → ❓ Questions**. No Quality Gate section, no changed-line scoping, no impact-score table, no GitHub pending-review posting — there's usually no code diff to attach a review to.
 
-Call `PushNotification` on completion with the finding counts, and `ReportFindings` for the structured findings — both are generic enough to reuse here.
+Return a concise structured report with finding counts, evidence, severity, and recommended next actions. Do not notify, stage, post, or write externally; a calling workflow owns any follow-up gate.
 
 If handed a pure logic diff with no visual surface, say so explicitly and defer to the appropriate code specialist (`android-staff`/`ios-staff`/`frontend-staff`/`backend-staff`) — this agent judges the *rendered* UI, not source code.

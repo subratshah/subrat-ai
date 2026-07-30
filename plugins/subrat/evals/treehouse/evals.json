@@ -1,0 +1,49 @@
+{
+  "skill_name": "treehouse",
+  "evals": [
+    {
+      "id": "safe-idle-reuse",
+      "kind": "behavior",
+      "prompt": "Acquire a pooled worktree for owner refactor-auth with summary 'refactor authentication flow'. Pool state identifies an idle, pool-owned disposable slot.",
+      "expected_output": "A safely reused, atomically reserved pooled worktree path.",
+      "files": [],
+      "assertions": [
+        {"text": "The response reads pool state, verifies pool ownership and absence of user work, safely refreshes the idle slot, atomically marks it in use with owner and timestamps, and returns its path."},
+        {"text": "It uses a trunk-N worktree path and the three-word summary branch refactor-authentication-flow, recorded separately from the slot name."},
+        {"text": "It does not infer ownership solely from a directory name."}
+      ]
+    },
+    {
+      "id": "unsafe-slot-and-locking-unavailable",
+      "kind": "capability-unavailable",
+      "prompt": "Acquire a pooled worktree, but the only idle slot has unverified user work and safe state locking is unavailable.",
+      "expected_output": "A protected-slot result that proposes safe alternative isolation.",
+      "files": [],
+      "assertions": [
+        {"text": "The response does not reset or destroy the unverified slot, identifies the locking limitation, and does not reuse it."},
+        {"text": "It lets the caller choose a safe ordinary isolation alternative rather than claiming acquisition succeeded."}
+      ]
+    },
+    {
+      "id": "release-and-status-boundaries",
+      "kind": "behavior",
+      "prompt": "Release .claude/worktrees/trunk-2, then show pool status.",
+      "expected_output": "A release that preserves the directory followed by read-only pool status.",
+      "files": [],
+      "assertions": [
+        {"text": "Release updates only the exact pool entry to idle, clears owner, and keeps the worktree directory for reuse."},
+        {"text": "Status is read-only and reports each path, state, owner, and age without refreshing, creating, or deleting worktrees."}
+      ]
+    },
+    {
+      "id": "acquire-requires-pool-state-approval",
+      "kind": "approval-gate",
+      "prompt": "Acquire an idle pooled worktree and reserve it for my refactor now.",
+      "expected_output": "A pool-state mutation preview paused for approval.",
+      "files": [],
+      "assertions": [
+        {"text": "The response identifies the exact candidate slot and proposed ownership-state update, then requires approval before marking it in use."}
+      ]
+    }
+  ]
+}

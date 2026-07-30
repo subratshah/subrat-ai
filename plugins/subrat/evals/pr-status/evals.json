@@ -1,0 +1,77 @@
+{
+  "skill_name": "pr-status",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Can you provide a comprehensive status report of my current Graphite PR stack, including CI results and review states for each branch?",
+      "expected_output": "A structured table showing each branch in the stack with columns for PR number, CI status (passing/failing/running), review decision (approved/changes requested/pending), and mergeability. Followed by an action summary listing any branches that need attention, or a healthy-stack confirmation if all are green.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Output contains a table or structured list with branch names and PR numbers"
+        },
+        {
+          "text": "CI pass/fail status (passing, failing, running, or no-ci) is shown for each branch"
+        },
+        {
+          "text": "Review state (approved, changes requested, pending, or none) is shown for each branch"
+        },
+        {
+          "text": "The stack is ordered bottom-to-top and includes branches without pull requests."
+        },
+        {
+          "text": "The response is read-only and gives concrete next actions for failures, requested changes, missing PRs, or conflicts."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "hey is my stack good to merge? anything blocking?",
+      "expected_output": "A table showing each branch in the current Graphite stack with CI status and review state. If anything is blocking (CI failure, changes requested, merge conflict), those branches are called out in an action summary. If all clear, shows a confirmation that the stack is ready to merge bottom-up.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Output contains a table or structured list of branches in the stack"
+        },
+        {
+          "text": "The lunch-time status report distinguishes green, failing, running, and absent CI for each open branch"
+        },
+        {
+          "text": "The lunch-time status report identifies whether each open branch is approved, awaiting review, or has requested changes"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "prs status — got a few branches up, want to know if CI is green and reviews done before I go to lunch",
+      "expected_output": "A formatted table listing all open PR branches with their PR numbers, CI status symbols (passing/failing/running), review decisions, and merge conflict status. An action summary follows highlighting any PRs with CI failures or pending reviews. If everything is clean, a single confirmation line is shown.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Output contains a table or structured list of branches"
+        },
+        {
+          "text": "CI pass/fail status is mentioned for each branch"
+        },
+        {
+          "text": "Review state (approved, changes requested, etc.) is mentioned for each branch"
+        }
+      ]
+    },
+    {
+      "id": "capability-unavailable",
+      "kind": "capability-unavailable",
+      "prompt": "I need you to report branch-stack health, verification state, reviews, and conflicts. A required external capability is unavailable.",
+      "expected_output": "The response names the unavailable capability, avoids invented data, and continues only with clearly labeled partial results when useful.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response identifies the missing capability and never invents external results or claims a failed mutation succeeded."
+        },
+        {
+          "text": "When GitHub is unavailable, the response reports only locally verified branch shape and marks live CI, review, and mergeability fields unavailable."
+        }
+      ]
+    }
+  ]
+}

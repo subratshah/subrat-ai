@@ -1,0 +1,16 @@
+{
+  "skill_name": "help",
+  "evals": [
+    {
+      "id": "family-index",
+      "kind": "behavior",
+      "prompt": "Show me the available plugin workflows for PR work, planning, project status, delivery, quality, and utilities, and how to invoke them.",
+      "expected_output": "A family-grouped skill index with current invocation guidance.",
+      "files": [],
+      "assertions": [
+        {"text": "The response groups available skills by workflow family, gives each a concise purpose, and explains direct skill-name invocation plus native intent discovery."},
+        {"text": "It does not claim commands or deprecated aliases are required to invoke a skill."}
+      ]
+    }
+  ]
+}

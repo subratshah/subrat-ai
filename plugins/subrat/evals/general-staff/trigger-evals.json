@@ -12,6 +12,6 @@
   {"query": "review this Python Flask handler that queries the payments database", "should_trigger": false},
   {"query": "review this Java Spring Boot controller change", "should_trigger": false},
   {"query": "review this Angular service and component diff", "should_trigger": false},
-  {"query": "review this SKILL.md and agent frontmatter change for a Claude Code plugin", "should_trigger": false},
+  {"query": "review this SKILL.md and agent-frontmatter change for an agent plugin", "should_trigger": false},
   {"query": "review the test file changes for flakiness and mocking discipline", "should_trigger": false}
 ]

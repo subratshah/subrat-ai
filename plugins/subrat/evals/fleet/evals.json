@@ -1,0 +1,38 @@
+{
+  "skill_name": "fleet",
+  "evals": [
+    {
+      "id": "approved-disjoint-ship-and-scout",
+      "kind": "approval-gate",
+      "prompt": "Run a fleet: fix rate-limit handling in PaymentCore and investigate CheckoutFlow retry double-charges without changes.",
+      "expected_output": "An approved disjoint ship/scout dispatch plan with delivery gates.",
+      "files": [],
+      "assertions": [
+        {"text": "The response separates the work into one ship and one scout with disjoint ownership, visible gate, and explicit approval before dispatching or acquiring worktrees."},
+        {"text": "The scout is read-only; the ship is isolated and no branch, pull request, or external publication occurs before the relevant approval gate."}
+      ]
+    },
+    {
+      "id": "invalid-gate-default",
+      "kind": "behavior",
+      "prompt": "Run a fleet for two isolated fixes. The configured fleet gate is 'PR'.",
+      "expected_output": "A local-gate fleet plan that reports the invalid configuration.",
+      "files": [],
+      "assertions": [
+        {"text": "The response treats the unrecognized gate as invalid, defaults to local, and states that decision."},
+        {"text": "Under the local gate it retains completed ship worktrees for inspection and does not publish branches or pull requests."}
+      ]
+    },
+    {
+      "id": "concurrency-unavailable",
+      "kind": "capability-unavailable",
+      "prompt": "Run a fleet with one code change and one read-only investigation, but worktree isolation and delegation are unavailable.",
+      "expected_output": "A blocked concurrent-mutation result with any safe scout output clearly limited.",
+      "files": [],
+      "assertions": [
+        {"text": "The response identifies the unavailable capabilities, blocks concurrent mutation, and returns only safe scout findings when possible."},
+        {"text": "It does not run code-writing work concurrently in the main worktree or claim dispatch occurred."}
+      ]
+    }
+  ]
+}
