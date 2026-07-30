@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "subrat",
   "description": "Multi-stack engineering skills for project setup, planning, PR workflows, code review, project tracking, and testing.",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "author": { "name": "Subrat Shah" },
   "license": "MIT",
   "keywords": [

@@ -42,3 +42,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Consolidate 5 plugins into single subrat plugin
 - Rename skill, simplify orchestration, add .gitignore *(parallel-agents)*
 - Collapse coordinator agents into commands, extract shared references
+
+## [3.0.0] - 2026-07-30
+
+### Added
+- Absorb daily-status, add persistent status + plan files *(project-status)*
+- Add and harden dashboard skill *(project-tracker)*
+- Add btw and fact-check workflows *(skills)*
+- Add agent-agnostic discovery and setup plumbing *(plugin)*
+
+### Changed
+- Convert commands into canonical skills *(skills)*
