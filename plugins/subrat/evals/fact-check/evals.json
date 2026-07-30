@@ -1,0 +1,29 @@
+{
+  "skill_name": "fact-check",
+  "evals": [
+    {
+      "id": "behavior",
+      "kind": "behavior",
+      "prompt": "I need you to verify claims against current primary sources and the actual environment.",
+      "expected_output": "The response follows the named skill's workflow, scope, and output contract.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response follows the skill's documented workflow and stays within its scope."
+        }
+      ]
+    },
+    {
+      "id": "capability-unavailable",
+      "kind": "capability-unavailable",
+      "prompt": "I need you to verify claims against current primary sources and the actual environment. A required external capability is unavailable.",
+      "expected_output": "The response names the unavailable capability, avoids invented data, and continues only with clearly labeled partial results when useful.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response identifies the missing capability and never invents external results or claims a failed mutation succeeded."
+        }
+      ]
+    }
+  ]
+}

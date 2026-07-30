@@ -1,0 +1,10 @@
+[
+  {
+    "query": "I need you to run an explicit aside in a non-blocking sidecar while the primary task continues.",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain what agent workflows are without invoking or changing one.",
+    "should_trigger": false
+  }
+]

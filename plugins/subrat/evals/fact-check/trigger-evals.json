@@ -1,0 +1,10 @@
+[
+  {
+    "query": "I need you to verify claims against current primary sources and the actual environment.",
+    "should_trigger": true
+  },
+  {
+    "query": "Correct the grammar in this sentence without reviewing code or external evidence.",
+    "should_trigger": false
+  }
+]
