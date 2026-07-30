@@ -1,0 +1,1075 @@
+/* ==========================================================================
+   project-tracker dashboard — shared stylesheet
+   Ink/terminal theme (default) with a light-mode fallback via
+   prefers-color-scheme. Plain, dependency-free CSS — works via file://.
+   ========================================================================== */
+
+:root {
+  --ink: #0B1014;
+  --panel: #12191F;
+  --line: #1E2A33;
+  --line-2: #243440;
+  --text: #DCE3E8;
+  --muted: #6B7A86;
+  --muted-2: #8A99A6;
+
+  --accent: #2E9BFF;
+  --signal: #3DDC84;
+  --amber: #F5A623;
+  --red: #ff5f57;
+  --orange: #F58A23;
+  --purple: #9B7BFF;
+
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Type scale — deliberate steps, not ad-hoc per-element sizes */
+  --fs-micro: 10.5px;
+  --fs-xs: 11.5px;
+  --fs-sm: 12.5px;
+  --fs-base: 14.5px;
+  --fs-md: 15.5px;
+  --fs-lg: 19px;
+  --fs-xl: 26px;
+  --fs-display: 32px;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 28px;
+  --sp-7: 40px;
+
+  --content-max: 1960px;
+  --main-max: 1440px;
+  --prose-max: 1268px;
+  --rail-w: 300px;
+
+  /* Source icons — single definition per source, referenced by both the
+     sidebar filter-tab icons and the inline cross-reference link icons so
+     there is exactly one place to change a source's icon. Jira and
+     Confluence share the atlassian.net favicon (not visually distinct). */
+  --icon-github: url("https://www.google.com/s2/favicons?sz=32&domain=github.com");
+  --icon-slack: url("https://www.google.com/s2/favicons?sz=32&domain=slack.com");
+  --icon-jira: url("https://www.google.com/s2/favicons?sz=32&domain=atlassian.net");
+  --icon-confluence: url("https://www.google.com/s2/favicons?sz=32&domain=atlassian.net");
+  --icon-microsoft: url("https://www.google.com/s2/favicons?sz=32&domain=microsoft.com");
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --ink: #F5F6F8;
+    --panel: #FFFFFF;
+    --line: #E2E5EA;
+    --line-2: #D3D8DF;
+    --text: #1B1E24;
+    --muted: #6B7280;
+    --muted-2: #4B5563;
+
+    /* accent/status hues stay the same across themes */
+  }
+}
+
+/* Explicit theme override via the toggle button — wins over prefers-color-scheme
+   regardless of OS setting, because a class on <html> is more specific than :root. */
+html.theme-light {
+  --ink: #F5F6F8;
+  --panel: #FFFFFF;
+  --line: #E2E5EA;
+  --line-2: #D3D8DF;
+  --text: #1B1E24;
+  --muted: #6B7280;
+  --muted-2: #4B5563;
+}
+
+html.theme-dark {
+  --ink: #0B1014;
+  --panel: #12191F;
+  --line: #1E2A33;
+  --line-2: #243440;
+  --text: #DCE3E8;
+  --muted: #6B7A86;
+  --muted-2: #8A99A6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: var(--fs-base);
+  color: var(--text);
+  background-color: var(--ink);
+  background-image: radial-gradient(1200px 600px at 78% -10%, #12243340 0%, transparent 60%);
+  background-repeat: no-repeat;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: light) {
+  body {
+    background-image: none;
+  }
+}
+
+/* ==========================================================================
+   App shell — left sidebar (nav + page filters) + content column
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  flex: none;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  font-family: var(--sans);
+}
+
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.sidebar-config-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+
+.sidebar-config-link:hover {
+  color: var(--text);
+  background-color: var(--panel);
+}
+
+.sidebar-config-link.active {
+  color: var(--accent);
+  background-color: rgba(46, 155, 255, 0.08);
+}
+
+.sidebar-brand {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -.01em;
+  color: var(--text);
+  margin: 0 0 var(--sp-4) 10px;
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-label {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin: 0 0 8px 10px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 8px;
+  transition: color .15s ease, background-color .15s ease;
+}
+
+.sidebar-nav a:hover {
+  color: var(--text);
+  background-color: var(--panel);
+}
+
+/* Active VIEW gets a fully-filled, high-contrast tab — deliberately a
+   stronger treatment than .filter-tab.active's subtle left-border tint,
+   so navigation reads as primary and filtering reads as secondary. */
+.sidebar-nav a.active {
+  color: #fff;
+  background-color: var(--accent);
+}
+
+.content-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Page wrap — every page uses a working column + a sticky right-hand
+   "on this page" outline rail (see .outline-rail), rather than staggering
+   content into a multi-column grid. .main-col's measure differs by page
+   type: --main-max for scannable entry-row lists (needs room for a title
+   + status chip on one line), --prose-max for memory.html's long-form
+   write-ups (kept comfortably wide, not squeezed to a narrow column).
+   ========================================================================== */
+
+.page-wrap {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-6) var(--sp-7);
+}
+
+.page-wrap.with-rail {
+  max-width: calc(var(--main-max) + var(--rail-w) + var(--sp-6));
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-6);
+}
+
+.page-wrap.with-rail .main-col {
+  max-width: var(--main-max);
+  flex: 1;
+  min-width: 0;
+}
+
+.page-wrap.with-rail.prose {
+  max-width: calc(var(--prose-max) + var(--rail-w) + var(--sp-6));
+}
+
+.page-wrap.with-rail.prose .main-col {
+  max-width: var(--prose-max);
+}
+
+.page-title {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  margin: 0 0 var(--sp-1);
+}
+
+.page-subtitle {
+  color: var(--muted);
+  font-size: var(--fs-md);
+  margin: 0 0 var(--sp-5);
+}
+
+/* ==========================================================================
+   Outline rail — sticky "on this page" jump list, present on every page.
+   Purely additive navigation that puts the width freed up by a
+   comfortably-measured main column to use, instead of stretching content
+   edge to edge or staggering it into a multi-column grid.
+   ========================================================================== */
+
+.outline-rail {
+  width: var(--rail-w);
+  flex: none;
+  position: sticky;
+  top: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  max-height: calc(100vh - var(--sp-6) * 2);
+  overflow-y: auto;
+}
+
+.outline-rail .rail-label {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  font-size: var(--fs-micro);
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin: 0 0 var(--sp-2) 10px;
+}
+
+.outline-rail a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.outline-rail a:hover {
+  color: var(--text);
+  background-color: var(--panel);
+}
+
+.outline-rail a.rail-detail {
+  padding: 4px 10px 4px 24px;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--muted-2);
+}
+
+.outline-rail a.active {
+  color: var(--accent);
+  background-color: rgba(46, 155, 255, 0.08);
+  border-left-color: var(--accent);
+}
+
+@media (max-width: 1200px) {
+  .outline-rail {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Theme switch — left = Light, right = Dark. Click/keyboard toggles;
+   thumb position + label emphasis reflect the effective theme.
+   ========================================================================== */
+
+.theme-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 4px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+
+.theme-toggle:hover {
+  background-color: var(--panel);
+}
+
+.theme-toggle .ts-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+
+.theme-toggle .ts-label.active {
+  color: var(--accent);
+}
+
+.theme-toggle .ts-track {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  flex: none;
+  border-radius: 999px;
+  background-color: var(--line);
+  border: 1px solid var(--line-2);
+}
+
+.theme-toggle .ts-thumb {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--text);
+  transition: left .15s ease;
+}
+
+.theme-toggle[data-theme="dark"] .ts-thumb {
+  left: 17px;
+}
+
+/* ==========================================================================
+   Filter tabs — monospace, sidebar-mounted (tasks.html / open-items.html)
+   Visually distinct from .sidebar-nav (mono vs sans) despite shared
+   left-border active indicator.
+   ========================================================================== */
+
+.sidebar-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.filter-tab {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-size: 11.5px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+}
+
+.filter-tab.active {
+  background-color: rgba(46, 155, 255, 0.08);
+  border-left: 2px solid var(--accent);
+}
+
+/* Color-code each filter tab like its matching status chip, so the filter
+   list itself previews the color you're about to filter by. "All" keeps
+   the neutral accent treatment since it has no single status color. */
+.filter-tab[data-filter="all"] { color: var(--muted); }
+.filter-tab[data-filter="all"].active { color: var(--accent); }
+
+.filter-tab[data-filter="blocked"] { color: var(--red); }
+.filter-tab[data-filter="open"] { color: var(--amber); }
+.filter-tab[data-filter="in_progress"] { color: var(--accent); }
+.filter-tab[data-filter="done"],
+.filter-tab[data-filter="resolved"] { color: var(--signal); }
+.filter-tab[data-filter="at_risk"] { color: var(--orange); }
+.filter-tab[data-filter="fyi"] { color: var(--purple); }
+.filter-tab[data-filter="open,at_risk,fyi"] { color: var(--amber); }
+.filter-tab[data-filter="done,resolved"] { color: var(--signal); }
+
+/* Source filters use the recognizable source color and favicon so the
+   currently selected data origin is legible before users read its label. */
+.filter-tab[data-filter="github"] { color: #bfc8d2; }
+.filter-tab[data-filter="slack"] { color: #e01e5a; }
+.filter-tab[data-filter="jira"] { color: #2684ff; }
+.filter-tab[data-filter="confluence"] { color: #579dff; }
+
+.filter-icon {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-radius: 3px;
+}
+
+.sidebar-filter-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filter-reset {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  color: var(--muted-2);
+  background: transparent;
+  font: 15px/16px var(--mono);
+  cursor: pointer;
+  transition: color .15s ease, transform .15s ease;
+}
+
+.filter-reset:hover { color: var(--accent); transform: rotate(-35deg); }
+
+.status-icon {
+  background: none;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: center;
+}
+
+.filter-tab[data-filter="github"] .filter-icon { background-image: var(--icon-github); }
+.filter-tab[data-filter="slack"] .filter-icon { background-image: var(--icon-slack); }
+.filter-tab[data-filter="jira"] .filter-icon { background-image: var(--icon-jira); }
+.filter-tab[data-filter="confluence"] .filter-icon { background-image: var(--icon-confluence); }
+
+.filter-tab[data-filter="blocked"].active { background-color: rgba(255, 95, 87, 0.1); border-left-color: var(--red); }
+.filter-tab[data-filter="open"].active { background-color: rgba(245, 166, 35, 0.1); border-left-color: var(--amber); }
+.filter-tab[data-filter="in_progress"].active { background-color: rgba(46, 155, 255, 0.1); border-left-color: var(--accent); }
+.filter-tab[data-filter="done"].active,
+.filter-tab[data-filter="resolved"].active { background-color: rgba(61, 220, 132, 0.1); border-left-color: var(--signal); }
+.filter-tab[data-filter="at_risk"].active { background-color: rgba(245, 138, 35, 0.1); border-left-color: var(--orange); }
+.filter-tab[data-filter="fyi"].active { background-color: rgba(155, 123, 255, 0.1); border-left-color: var(--purple); }
+.filter-tab[data-filter="open,at_risk,fyi"].active { background-color: rgba(245, 166, 35, 0.1); border-left-color: var(--amber); }
+.filter-tab[data-filter="done,resolved"].active { background-color: rgba(61, 220, 132, 0.1); border-left-color: var(--signal); }
+.filter-tab[data-filter="github"].active { background-color: rgba(191, 200, 210, 0.1); border-left-color: #bfc8d2; }
+.filter-tab[data-filter="slack"].active { background-color: rgba(224, 30, 90, 0.12); border-left-color: #e01e5a; }
+.filter-tab[data-filter="jira"].active { background-color: rgba(38, 132, 255, 0.12); border-left-color: #2684ff; }
+.filter-tab[data-filter="confluence"].active { background-color: rgba(87, 157, 255, 0.12); border-left-color: #579dff; }
+
+/* Preserve the sidebar's filter layout on views without source-backed rows.
+   Those controls stay visible, but disabled and visually neutral. */
+.filter-tab:disabled,
+.filter-tab:disabled:hover {
+  color: var(--muted-2);
+  background-color: transparent;
+  border-left-color: transparent;
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.filter-tab:disabled .filter-icon { filter: grayscale(1); opacity: .6; }
+
+.filter-reset:disabled,
+.filter-reset:disabled:hover {
+  color: var(--muted-2);
+  border-color: var(--line);
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+/* ==========================================================================
+   Status chips — outlined mono chips
+   Color map: blocked=red, open=amber, in_progress=accent,
+   done/resolved=signal, at_risk=orange, fyi=purple.
+   ========================================================================== */
+
+.chip {
+  display: inline-block;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.chip.blocked {
+  color: var(--red);
+  border-color: rgba(255, 95, 87, 0.3);
+  background-color: rgba(255, 95, 87, 0.08);
+}
+
+.chip.open {
+  color: var(--amber);
+  border-color: rgba(245, 166, 35, 0.3);
+  background-color: rgba(245, 166, 35, 0.08);
+}
+
+.chip.in_progress {
+  color: var(--accent);
+  border-color: rgba(46, 155, 255, 0.3);
+  background-color: rgba(46, 155, 255, 0.08);
+}
+
+.chip.done,
+.chip.resolved {
+  color: var(--signal);
+  border-color: rgba(61, 220, 132, 0.3);
+  background-color: rgba(61, 220, 132, 0.08);
+}
+
+.chip.at_risk {
+  color: var(--orange);
+  border-color: rgba(245, 138, 35, 0.3);
+  background-color: rgba(245, 138, 35, 0.08);
+}
+
+.chip.fyi {
+  color: var(--purple);
+  border-color: rgba(155, 123, 255, 0.3);
+  background-color: rgba(155, 123, 255, 0.08);
+}
+
+/* ==========================================================================
+   Cards / rows / panels — 12px radius (chips stay 6px, handled above)
+   ========================================================================== */
+
+.card,
+.panel,
+.entry-row,
+.tile,
+details.mementry {
+  border-radius: 12px;
+}
+
+.card,
+.panel {
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  padding: 12px 16px;
+}
+
+/* ==========================================================================
+   Entry row component (tasks.html / open-items.html / status.html rows)
+
+   Expected HTML shape:
+   <div class="entries-grid">
+     <div class="entry-row" data-status="blocked">
+       <span class="chevron"></span>
+       <span class="entry-id">T0.1</span>
+       <span class="entry-title">Title text</span>
+       <span class="chip blocked">Blocked</span>
+     </div>
+     <div class="entry-body">
+       <div class="bullet">bullet one</div>
+       <div class="bullet">bullet two</div>
+       <div class="bullet">bullet three</div>
+     </div>
+     ... (repeat per entry)
+   </div>
+
+   Toggle by adding/removing the "expanded" class on .entry-row (JS), and
+   toggle "expanded" on the sibling .entry-body to reveal it. The chevron
+   glyph swaps automatically based on .entry-row.expanded.
+
+   Single-column list (not a multi-column grid) — a page's own "on this
+   page" outline rail (see .outline-rail) is the wide-screen affordance
+   instead, so the list itself reads top-to-bottom without staggering.
+
+   Collapsed: a plain neutral row, closed on all 4 corners — quick to scan,
+   no color noise. Expanded: the row becomes a tinted header band (colored
+   by status, echoing its chip) sitting flush atop its .entry-body, which
+   renders bullets as divided rows — together they read as one card with
+   two zones, not two separate boxes.
+   ========================================================================== */
+
+.entries-grid {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--sp-5);
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--panel);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+
+.entry-row:hover {
+  border-color: var(--line-2);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .6);
+}
+
+.entry-row.expanded {
+  margin-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  border-bottom: none;
+}
+
+.entry-row[data-status="blocked"] { background-color: rgba(255, 95, 87, 0.1); }
+.entry-row[data-status="open"] { background-color: rgba(245, 166, 35, 0.1); }
+.entry-row[data-status="in_progress"] { background-color: rgba(46, 155, 255, 0.1); }
+.entry-row[data-status="done"],
+.entry-row[data-status="resolved"] { background-color: rgba(61, 220, 132, 0.1); }
+.entry-row[data-status="at_risk"] { background-color: rgba(245, 138, 35, 0.1); }
+.entry-row[data-status="fyi"] { background-color: rgba(155, 123, 255, 0.1); }
+
+.entry-row .chevron {
+  font-family: var(--mono);
+  font-size: 1.3em;
+  color: var(--muted);
+  width: 1em;
+  flex: none;
+  transition: color .15s ease;
+}
+
+button.chevron {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.entry-row .chevron::before {
+  content: "▸";
+}
+
+.entry-row.expanded .chevron::before {
+  content: "▾";
+}
+
+.entry-row.expanded .chevron {
+  color: var(--accent);
+}
+
+.entry-row .entry-id {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--muted-2);
+  flex: none;
+}
+
+.entry-row .entry-title {
+  flex: 1;
+  font-size: var(--fs-base);
+}
+
+/* Source-site icon + short label in the header, left of the status chip
+   — see the domain-matched favicon rules further down for the actual
+   icon per site. Click is intercepted by JS so it opens the source
+   without also toggling the row. */
+.entry-row .entry-src {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(46, 155, 255, .4);
+  text-underline-offset: 2px;
+  gap: 2px;
+}
+
+.entry-row .entry-src:hover {
+  text-decoration-color: var(--accent);
+}
+
+.entry-row .entry-src::before {
+  margin-right: 4px;
+}
+
+.entry-body {
+  display: none;
+  margin: 0 0 var(--sp-4);
+  padding: var(--sp-1) var(--sp-4) var(--sp-1) 44px;
+  border: 1px solid var(--line);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  background-color: var(--panel);
+  font-size: var(--fs-base);
+  color: var(--text);
+}
+
+.entry-row.expanded + .entry-body {
+  display: block;
+}
+
+.entry-body .bullet {
+  padding: 4px 0;
+  line-height: 1.55;
+}
+
+.entry-body .bullet::before {
+  content: "- ";
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Stat tiles (status.html)
+   ========================================================================== */
+
+.tilegrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-4);
+}
+
+.tile {
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  padding: var(--sp-5);
+  text-align: center;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+
+.tile:hover {
+  border-color: var(--line-2);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, .6);
+}
+
+.tile .v,
+.tile-count {
+  display: block;
+  font-family: var(--mono);
+  color: var(--accent);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.tile .l,
+.tile-label {
+  display: block;
+  font-family: var(--sans);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  margin-top: var(--sp-1);
+}
+
+/* ==========================================================================
+   Section headers — dividers for open-items.html sections and
+   tasks.html P0/P1/P2/T3 groups
+   ========================================================================== */
+
+.sechead {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  letter-spacing: .06em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--sp-2);
+  margin: var(--sp-6) 0 var(--sp-4);
+}
+
+.sechead:first-child {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   Memory details (memory.html <details>/<summary> entries)
+   ========================================================================== */
+
+details.mementry {
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-4);
+  transition: border-color .15s ease;
+}
+
+details.mementry:hover {
+  border-color: var(--line-2);
+}
+
+details.mementry summary {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  cursor: pointer;
+}
+
+details.mementry .gist {
+  font-family: var(--sans);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  margin-top: var(--sp-1);
+}
+
+details.mementry .body {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+details.mementry .body p {
+  margin: 0 0 12px;
+}
+
+details.mementry .body ol {
+  padding-left: 20px;
+  margin: 0 0 12px;
+}
+
+details.mementry .body ol li {
+  margin-bottom: 8px;
+}
+
+details.mementry .body ol li:last-child {
+  margin-bottom: 0;
+}
+
+/* Plain bullet list — these lines aren't independently expandable (unlike
+   .entry-row), so they get a simple "› " marker, compact and undivided
+   (matching .entry-body .bullet's density) rather than any interactive
+   affordance. .bullet-list is the standalone version for pages that
+   aren't inside a mementry (e.g. config.html, meetings.html). */
+details.mementry .body ul,
+.bullet-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 12px;
+}
+
+details.mementry .body ul li,
+.bullet-list li {
+  position: relative;
+  padding: 4px 0 4px 20px;
+}
+
+details.mementry .body ul li::before,
+.bullet-list li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Code — inline <code> and <pre><code> blocks. Without this, long tokens
+   (JWTs, curl one-liners) overflow the content column horizontally.
+   ========================================================================== */
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background-color: var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  word-break: break-word;
+}
+
+pre {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #0d1116;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre;
+  word-break: normal;
+  color: #DCE3E8;
+}
+
+/* ==========================================================================
+   Links — cross-refs (theme-aware via variables)
+   ========================================================================== */
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(46, 155, 255, .4);
+  text-underline-offset: 2px;
+  transition: text-decoration-color .15s ease;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* ==========================================================================
+   Source favicons — a small site icon before any external link, matched
+   by hostname via an attribute selector so no HTML changes are needed
+   per-link. Internal cross-refs (tasks.html#T.., memory.html#M.., etc.)
+   don't match any of these and stay icon-free.
+   ========================================================================== */
+
+a[href*="github.com"]::before,
+a[href*="slack.com"]::before,
+a[href*="atlassian.net"]::before,
+a[href*="teams.microsoft.com"]::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 5px;
+  vertical-align: -2px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border-radius: 3px;
+}
+
+a[href*="github.com"]::before { background-image: var(--icon-github); }
+a[href*="slack.com"]::before { background-image: var(--icon-slack); }
+/* atlassian.net hostname can't be distinguished as Jira vs. Confluence, so this shared
+   cross-reference icon uses the Jira mark (the dominant atlassian.net link type here). */
+a[href*="atlassian.net"]::before { background-image: var(--icon-jira); }
+a[href*="teams.microsoft.com"]::before { background-image: var(--icon-microsoft); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.entry-row:focus-visible,
+.filter-tab:focus-visible,
+.theme-toggle:focus-visible {
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .app-shell { display: block; }
+
+  .sidebar {
+    position: sticky;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: var(--sp-3) var(--sp-4);
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-3);
+    overflow: visible;
+    background-color: color-mix(in srgb, var(--ink) 94%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+  .sidebar-top {
+    min-width: 0;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .sidebar-top > div:first-child { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+  .sidebar-brand { margin: 0; padding: 0; border: none; white-space: nowrap; }
+  .sidebar-nav, .sidebar-filters { flex-direction: row; overflow-x: auto; }
+  .sidebar-nav a, .filter-tab { white-space: nowrap; }
+  .sidebar-label { display: none; }
+  .sidebar-filter-label { display: flex; margin: 0; }
+  .sidebar-bottom { margin: 0; padding: 0; border: none; flex-direction: row; align-items: center; }
+  .theme-toggle { width: auto; padding: var(--sp-2); }
+  .page-wrap { padding: var(--sp-5) var(--sp-4) var(--sp-6); }
+}
+
+@media (max-width: 640px) {
+  .sidebar { align-items: flex-start; }
+  .sidebar-top { flex-direction: column; align-items: stretch; }
+  .sidebar-top > div:first-child { justify-content: space-between; }
+  .sidebar-nav { padding-bottom: 2px; }
+  .sidebar-filters { padding-top: var(--sp-1); }
+  .sidebar-bottom { display: none; }
+  .page-title { font-size: var(--fs-xl); }
+  .page-subtitle { font-size: var(--fs-base); }
+  .entry-row { align-items: flex-start; gap: var(--sp-2); padding: var(--sp-3); }
+  .entry-row .entry-src { order: 4; }
+  .entry-row .chip { margin-left: auto; }
+  .entry-body { padding-left: var(--sp-4); }
+  .tilegrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+  .tile { padding: var(--sp-4); }
+}

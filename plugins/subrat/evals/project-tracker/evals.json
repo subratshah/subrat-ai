@@ -1,0 +1,38 @@
+{
+  "skill_name": "project-tracker",
+  "evals": [
+    {
+      "id": "first-run-requested-artifacts",
+      "kind": "approval-gate",
+      "prompt": "Build a browsable HTML tracker for checkout-redesign from Jira, GitHub, Slack, and Confluence.",
+      "expected_output": "A preview of all requested tracker artifacts paused for approval.",
+      "files": [],
+      "assertions": [
+        {"text": "The response identifies the per-initiative config, snapshot, and six dashboard pages as requested artifacts and previews their paths and changes before creating or replacing them."},
+        {"text": "It asks for missing required source inputs and requires approval before writing config, snapshot, or rendered pages."},
+        {"text": "It does not update unrelated project configuration or user-managed state."}
+      ]
+    },
+    {
+      "id": "refresh-cache-and-failure",
+      "kind": "behavior",
+      "prompt": "Refresh the existing checkout-redesign tracker. GitHub changed, Slack is unavailable, and Jira returned successfully with no activity.",
+      "expected_output": "A cache-preserving refresh plan with source freshness and delta.",
+      "files": [],
+      "assertions": [
+        {"text": "The response refreshes only changed sources, records successful empty Jira activity as no activity, and preserves cached Slack records as stale rather than erasing them."},
+        {"text": "It describes rendering from the structured snapshot only and reports source freshness plus the one-line delta."}
+      ]
+    },
+    {
+      "id": "unavailable-file-access",
+      "kind": "capability-unavailable",
+      "prompt": "Build the checkout-redesign tracker, but file and browser access are unavailable.",
+      "expected_output": "A proposed artifact result with no claimed generation.",
+      "files": [],
+      "assertions": [
+        {"text": "The response returns a clearly labeled proposed snapshot or dashboard path and does not claim files were generated."}
+      ]
+    }
+  ]
+}

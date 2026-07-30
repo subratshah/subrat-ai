@@ -1,0 +1,220 @@
+# Data → page mapping
+
+The contract between fetched source data and rendered HTML. Keeps SKILL.md lean — read this
+before generating any page.
+
+## Status vocabulary (shared across all pages)
+
+| status | color | chip class | meaning |
+|---|---|---|---|
+| `blocked` | red | `chip blocked` | stuck on someone/something external |
+| `open` | amber | `chip open` | not started / unresolved |
+| `in_progress` | blue (accent) | `chip in_progress` | actively being worked |
+| `done` / `resolved` | green (signal) | `chip done` / `chip resolved` | finished — `done` for tasks, `resolved` for open-items |
+| `at_risk` | orange | `chip at_risk` | on track but flagged |
+| `fyi` | purple | `chip fyi` | informational only (e.g. config.html source-type tags) |
+
+Never invent a new status value — every row's `data-status` must be one of the seven values above so
+`app.js`'s filter buttons and `style.css`'s chip/filter-tab color rules apply without edits.
+
+## ID prefix per page (the cross-ref backbone)
+
+- `tasks.html` → `T<group>.<n>` — `T0.x` P0/urgent, `T1.x` high, `T2.x` medium, `T3.x`
+  initiative-level. Group = priority, derived from Jira priority field / PR urgency labels. A
+  task item that's PR-only (no Jira key, e.g. a standalone review comment) still gets a
+  `T<group>.<n>` id; that id is stored in `snapshot.json`'s `prs[].id` field — exactly like a
+  ticket's id lives in `tickets[].id` — and persists across syncs, never renumbered.
+- `open-items.html` → `O<section>.<n>` — one number per divider section (`O1.x` cross-team asks,
+  `O2.x` reviewer questions, `O3.x` design/product opens, `O4.x` eng decisions in flight).
+- `memory.html` → `M<n>` (flat, monotonically increasing) or `M<n>.<m>` for closely related
+  sub-facts discovered in the same sync.
+- `status.html` → re-surfaces canonical items with an `s-` prefix on the DOM id
+  (e.g. `id="s-T0.4"`) so the same T-id can appear on two pages without a duplicate DOM id; the
+  visible id text links back to the canonical page (`<a href="tasks.html#T0.4">T0.4</a>`).
+- `config.html` → `G1..` GitHub, `S1..` Slack, `J1..` Jira, `C1..` Confluence — one id per
+  configured source-of-truth entry (a repo, a channel, an epic, a space/page). These assignments
+  live in `snapshot.json`'s `config_entry_ids` map, keyed by a local id built from the source
+  (`jira:<epic>`, `github:<owner/repo>`, `slack:<channel-id>`, `confluence:<space>:<page-id>`)
+  mapping to the display id (`J1`/`G1`/`S1`/`C1`) — not re-derived from `config.md`'s list
+  position each render, since that would let reordering/removing a source silently renumber the
+  rest. New sources get new ids appended; existing ones never change.
+
+IDs are assigned once and kept stable across re-syncs (an item that was `T1.2` stays `T1.2` even
+if its status changes) — mint new ids only for genuinely new items, never renumber existing ones.
+
+## Entry-row shape (tasks.html / open-items.html / status.html)
+
+```html
+<div class="entries-grid">
+  <div class="entry-row" data-status="blocked" data-source="github" id="T0.4">
+    <span class="chevron"></span>
+    <span class="entry-id">T0.4</span>
+    <span class="entry-title">Kiruba review: queries.graphql feature-team slug for @hidden</span>
+    <a class="entry-src" href="https://github.com/OWNER/REPO/pull/123#discussion_r456" target="_blank" rel="noopener" aria-label="Source">PR #123</a>
+    <span class="chip blocked">Blocked</span>
+  </div>
+  <div class="entry-body">
+    <div class="bullet">One-line detail of the item.</div>
+    <div class="bullet">Owner: <name></div>
+    <div class="bullet">Timestamp: <ISO date></div>
+    <div class="bullet"><a href="open-items.html#O2.1">#O2.1</a> — cross-ref if relevant.</div>
+  </div>
+</div>
+```
+
+`.entry-src` is optional (omit the whole `<a>` if the item has no single canonical source link).
+`data-source` is always one of `github`/`slack`/`jira`/`confluence` — a ticket is always `jira`,
+a PR is always `github`; an `open_items[]` entry varies by where it originated. Toggle behavior
+(click row → `.expanded` + reveal `.entry-body`) and filtering are handled entirely by
+`assets/app.js` — never add a per-page `<script>`.
+At load, `app.js` replaces the visual chevron with a native keyboard-operable toggle button,
+including `aria-expanded` and an `aria-controls` link to the body. Keep each row directly
+followed by its `.entry-body` so this relationship stays valid.
+
+## Memory entry shape (memory.html — shared expandable card pattern)
+
+```html
+<div class="entries-grid">
+  <div class="entry-row" data-status="fyi" id="M14">
+    <span class="chevron"></span><span class="entry-id">M14</span>
+    <span class="entry-title">One-line durable fact headline</span>
+    <span class="chip fyi">Fact</span>
+  </div>
+  <div class="entry-body">
+    <div class="bullet">One-sentence abstract — source thread/PR, date.</div>
+    <div class="bullet">Full write-up point one.</div>
+    <div class="bullet">Full write-up point two.</div>
+  </div>
+</div>
+```
+
+Add `expanded` to the newest 1-2 fact rows on each generation so the dashboard opens with the
+latest context visible; older facts stay collapsed. **Merge, never overwrite** — memory accumulates
+across syncs; re-running the skill must not delete or renumber prior `M`-ids.
+
+## Config entry shape (config.html)
+
+One entry-row-style block per configured source (`G/S/J/C` ids), `.entry-body` holding "what to
+filter on" detail, plus plain `.bullet-list` blocks for the keyword list and people roster —
+mirrors `config.md`'s structure exactly (see below).
+
+## Page-by-page content rules
+
+- **tasks.html** — Jira epic children + gated PRs (a PR counts only if it references an
+  epic-child Jira key in its title/branch/body — do not include unrelated PRs from the repo).
+  Group entries under `.sechead` dividers by `T0`/`T1`/`T2`/`T3`. Filter tabs (same unified set as
+  open-items.html — see below): `blocked / open,at_risk,fyi / in_progress / done,resolved`.
+- **open-items.html** — things blocked on *someone else's* action (cross-team asks, PR-reviewer
+  questions still awaiting reply, design/product questions, eng decisions in flight). Never
+  duplicate a tasks.html item here — if an item is genuinely both, it belongs on whichever side
+  currently blocks progress. Filter tabs (same unified set as tasks.html):
+  `blocked / open,at_risk,fyi / in_progress / done,resolved`.
+- **memory.html** — durable facts that don't expire when a ticket closes (architecture decisions,
+  confirmed API behavior, historical context), rendered with the same expandable card pattern as
+  Tasks and Meetings. Not a task, not a to-do — if it would go stale when a PR merges, it belongs
+  in tasks.html instead.
+- **meetings.html** — deduped recaps rendered as chronological expandable `.entry-row` /
+  `.entry-body` pairs. Use `id="section-<n>"`, the meeting date as `.entry-id`, its title as
+  `.entry-title`, and a purple `chip fyi` labelled `Recap` (or `RCA` / `QA` where clearer).
+  Place the concise recap bullets in `.entry-body`; use the standard Status filter set.
+- **status.html** — landing page. `.tilegrid` of `.tile` stat cards (counts by status from
+  `snapshot.json.counts_by_status`), a **curated** re-surfaced list (only `blocked`/`at_risk` +
+  open P0 items, `s-`-prefixed, linking to the canonical page), and the changelog (from the
+  snapshot diff — added/removed/status-changed since last sync). Never enumerate the full item
+  list here — that's what tasks.html/open-items.html are for.
+- **config.html** — the `config.md` manifest rendered as entry rows, grouped by source type.
+
+Status filter-section markup (`{{FILTER_SECTION}}`; required on every page — `assets/app.js`
+wires click handlers off `.filter-tab` + `data-filter`, `style.css` styles `.active`):
+
+```html
+<div>
+  <div class="sidebar-label sidebar-filter-label">Status <button class="filter-reset" data-reset-facet="status" aria-label="Clear Status filter" title="Reset Status filter">↺</button></div>
+  <div class="sidebar-filters" id="filter-tabs" data-facet="status">
+    <button class="filter-tab" data-filter="blocked"><span class="filter-icon status-icon" aria-hidden="true">✕</span>Blocked</button>
+    <button class="filter-tab" data-filter="open,at_risk,fyi"><span class="filter-icon status-icon" aria-hidden="true">○</span>Open</button>
+    <button class="filter-tab" data-filter="in_progress"><span class="filter-icon status-icon" aria-hidden="true">◐</span>In Progress</button>
+    <button class="filter-tab" data-filter="done,resolved"><span class="filter-icon status-icon" aria-hidden="true">✓</span>Done</button>
+  </div>
+</div>
+```
+
+No status filter is selected on first load, so every row is visible. The ↺ control beside the
+Status label clears the active filter. Every page shares this unified Status filter list — the
+exact four buttons, in this fixed order: `blocked / open,at_risk,fyi / in_progress /
+done,resolved`. Combined values match any underlying status. A page whose data never populates a
+value simply shows zero rows when clicked; do not prune the list per page.
+
+## Source filter tab markup (every page)
+
+A second, independent `{{SOURCE_FILTER_SECTION}}` — GitHub / Slack / Jira / Confluence — appears
+above the Status group on every page. Its container carries `data-facet="source"` (the status container carries `data-facet="status"`) so
+`assets/app.js`'s generalized `wireFilters()` can tell which row
+attribute (`data-status` vs `data-source`) each group filters on:
+
+```html
+<div>
+  <div class="sidebar-label sidebar-filter-label">Source <button class="filter-reset" data-reset-facet="source" aria-label="Clear Source filter" title="Reset Source filter">↺</button></div>
+  <div class="sidebar-filters" id="source-filter-tabs" data-facet="source">
+    <button class="filter-tab" data-filter="github"><span class="filter-icon" aria-hidden="true"></span>GitHub</button>
+    <button class="filter-tab" data-filter="slack"><span class="filter-icon" aria-hidden="true"></span>Slack</button>
+    <button class="filter-tab" data-filter="jira"><span class="filter-icon" aria-hidden="true"></span>Jira</button>
+    <button class="filter-tab" data-filter="confluence"><span class="filter-icon" aria-hidden="true"></span>Confluence</button>
+  </div>
+</div>
+```
+
+No source filter is selected on first load; the ↺ control beside Source clears its active filter.
+Button order is always **GitHub, Slack, Jira, Confluence** — fixed, not alphabetical, not pruned
+to only the sources present in that page's data. When both filter groups are present they
+combine via **AND** — e.g. selecting "Blocked" + "Jira" shows only blocked items whose
+`data-source="jira"`.
+On memory.html, meetings.html, and config.html, preserve this entire source section but add
+`disabled aria-disabled="true"` to every source button and its reset control; disabled controls
+stay visible but are muted and do not filter rows.
+
+Every source icon — both the sidebar `.filter-icon`s and the inline cross-reference link icons
+(`a[href*="github.com"]::before`, etc.) — is defined once as a CSS custom property in
+`assets/style.css`'s `:root` block (`--icon-github`, `--icon-slack`, `--icon-jira`,
+`--icon-confluence`, `--icon-microsoft`), each pointing at Google's public favicon service
+(`https://www.google.com/s2/favicons?sz=32&domain=<domain>`). All rules that need a given
+source's icon reference the matching variable via `background-image: var(--icon-<source>)`
+rather than repeating the URL — change the icon for a source in one place and it updates
+everywhere. This requires network access to render correctly. Jira and Confluence both resolve
+to the `atlassian.net` domain, so `--icon-jira` and `--icon-confluence` are the same URL and the
+two are not visually distinct from each other.
+
+## `config.md` manifest shape (data-source registry)
+
+```markdown
+---
+initiative: <name>
+slug: <slug>
+purpose: data-source manifest for project-tracker (machine/skill-consumed, not prose)
+last_updated: <date>
+---
+
+## Jira
+- Epic: <KEY> — <one-line description>
+- Project: <KEY>, JQL override (optional): `<jql>`
+- Keywords: `<kw1>`, `<kw2>`
+
+## GitHub
+- `<owner>/<repo>` — branch `<branch>` (optional PR filter: only PRs referencing an epic-child key)
+
+## Slack
+- `#<channel>` — `<channel-id>` — <purpose>
+- Search keywords: `<kw1>`, `<kw2>`
+
+## Confluence
+- Space `<KEY>` page `<id>` (<title>)
+
+## People
+- <name> — <role>
+```
+
+## `snapshot.json` shape (structured state — see SKILL.md "Shared data contract" for the full schema)
+
+Rendering reads exclusively from `snapshot.json` — never re-derive HTML content by re-fetching
+mid-render. Fetch → normalize → write `snapshot.json` → render is a strict pipeline; rendering
+never talks to Jira/GitHub/Slack/Confluence directly.

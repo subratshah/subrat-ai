@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  project-tracker page shell — tokenized skeleton for every generated page.
+
+  Fill {{...}} tokens when writing each real page (status.html, tasks.html,
+  open-items.html, memory.html, meetings.html, config.html):
+    {{TITLE}}          — <title> text, e.g. "Tasks — <Initiative>"
+    {{INITIATIVE_NAME}} — the sidebar-brand text, the initiative's display
+                          name (not the slug), same on every page.
+    {{PAGE_TITLE}}      — .page-title text, e.g. "Tasks"
+    {{PAGE_SUBTITLE}}   — .page-subtitle text — state this page's ownership
+                          boundary (e.g. "Code-level only — blocked-on-others
+                          items live in Open Items").
+    {{ACTIVE_*}}        — one token per nav link (ACTIVE_STATUS, ACTIVE_TASKS,
+                          ACTIVE_OPEN_ITEMS, ACTIVE_MEMORY, ACTIVE_MEETINGS,
+                          ACTIVE_CONFIG). Fill the current page's token with
+                          class="active"; render every other as an empty string.
+    {{SOURCE_FILTER_SECTION}} — REQUIRED complete filter section, rendered
+                          above {{FILTER_SECTION}} on every page. Source
+                          filtering is active only on tasks/open-items/status;
+                          on memory/meetings/config, keep the controls visible
+                          but render every button and its ↺ reset with
+                          `disabled aria-disabled="true"`. Buttons are always,
+                          in this fixed order:
+                          github/slack/jira/confluence — never reordered or
+                          pruned to what's present in the data. The ↺ reset
+                          control clears the source facet. Combines
+                          with {{FILTER_SECTION}} via AND (app.js), not OR.
+    {{FILTER_SECTION}}  — REQUIRED complete status-filter section on every
+                          page. Its order is fixed and never pruned:
+                          blocked/open,at_risk,fyi/in_progress/done,resolved.
+                          The ↺ reset control restores all rows — see
+                          data-mapping.md.
+    {{CONTENT}}         — the page body: .entries-grid of .entry-row/
+                          .entry-body pairs (tasks/open-items/status/memory/
+                          meetings), or the config entry rows (config.html)
+                          — see references/data-mapping.md.
+    {{OUTLINE_ITEMS}}   — "On this page" jump links, one per major section/
+                          group heading in {{CONTENT}}. `app.js` augments each
+                          section with its card-level links at runtime, so do
+                          not hand-maintain a duplicate card index.
+                          e.g.: <a href="#T0">P0 — Merge Blockers</a>
+                                <a href="#T1">P1 — Pre-merge Quality</a>
+
+  Every page loads the same style.css/theme.js/app.js — do not inline CSS/JS
+  per page, and do not add a page-specific <script> block (app.js owns all
+  row-toggle / filter / hash-deep-link behavior for every page).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Tracker navigation">
+      <div class="sidebar-top">
+        <div>
+          <div class="sidebar-brand">{{INITIATIVE_NAME}}</div>
+          <div class="sidebar-nav">
+            <a href="status.html" {{ACTIVE_STATUS}}>📊 Status</a>
+            <a href="tasks.html" {{ACTIVE_TASKS}}>✅ Tasks</a>
+            <a href="open-items.html" {{ACTIVE_OPEN_ITEMS}}>📥 Open Items</a>
+            <a href="memory.html" {{ACTIVE_MEMORY}}>🧠 Memory</a>
+            <a href="meetings.html" {{ACTIVE_MEETINGS}}>🗓️ Meetings</a>
+          </div>
+        </div>
+        {{SOURCE_FILTER_SECTION}}
+        {{FILTER_SECTION}}
+      </div>
+      <div class="sidebar-bottom">
+        <a href="config.html" class="sidebar-config-link" {{ACTIVE_CONFIG}}>⚙️ Config</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-label="Toggle theme">
+          <span class="ts-label ts-light">Light</span>
+          <span class="ts-track"><span class="ts-thumb"></span></span>
+          <span class="ts-label ts-dark">Dark</span>
+        </button>
+      </div>
+    </nav>
+    <div class="content-col">
+      <!-- Add class "prose" only for genuinely long-form, prose-first pages.
+           The standard tracker pages use the shared scan-friendly card measure. -->
+      <div class="page-wrap with-rail">
+        <div class="main-col">
+          <h1 class="page-title">{{PAGE_TITLE}}</h1>
+          <p class="page-subtitle">{{PAGE_SUBTITLE}}</p>
+          {{CONTENT}}
+        </div>
+        <nav class="outline-rail" aria-label="On this page">
+          <div class="rail-label">On this page</div>
+          {{OUTLINE_ITEMS}}
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
