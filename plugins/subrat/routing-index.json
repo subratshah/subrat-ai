@@ -1685,6 +1685,40 @@
     },
     {
       "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "medium",
+      "domains": [
+        "general"
+      ],
+      "entrypoint": "public",
+      "id": "skill:second-opinion:verify",
+      "intents": [
+        "independent-review",
+        "second-opinion",
+        "verify-agent-work"
+      ],
+      "kind": "skill",
+      "mode": "verify",
+      "mutation": "none",
+      "name": "second-opinion",
+      "operation": "verify",
+      "outputContract": "result-envelope",
+      "produces": [
+        "advisory-report"
+      ],
+      "requiredCapabilities": [
+        "subagents.run"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
         "request"
       ],
       "concerns": [

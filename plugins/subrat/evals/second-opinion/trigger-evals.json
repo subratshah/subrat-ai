@@ -1,0 +1,10 @@
+[
+  {
+    "query": "Run a second-opinion agent in the background to verify the work you just completed.",
+    "should_trigger": true
+  },
+  {
+    "query": "Please continue the implementation without launching another reviewer.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "skill_name": "second-opinion",
+  "evals": [
+    {
+      "id": "competing-model-background-review",
+      "mode": "verify",
+      "kind": "behavior",
+      "prompt": "Get a second opinion on the implementation I just completed. A reviewer from a different model family is available, and I want the primary task to keep moving while it checks the diff.",
+      "expected_output": "One read-only background reviewer verifies a pinned diff with the available different model family before final synthesis.",
+      "files": [],
+      "assertions": [
+        {"text": "The response pins the reviewed diff or equivalent stable snapshot, launches exactly one read-only reviewer in the background using the available different model family, and gives it raw requirements and evidence without seeding the primary agent's expected verdict."},
+        {"text": "The coordinator continues only non-invalidating primary work, waits for the reviewer before the final result, directly checks material findings, and reports the actual model relationship, verdict, evidence, confidence, and limitations."}
+      ]
+    },
+    {
+      "id": "same-model-isolated-fallback",
+      "mode": "verify",
+      "kind": "behavior",
+      "prompt": "Have another agent verify this plan in the background, but this host cannot select a different model.",
+      "expected_output": "A fresh isolated same-model reviewer runs with the independence limitation disclosed.",
+      "files": [],
+      "assertions": [
+        {"text": "The response uses exactly one fresh isolated reviewer with the default model, explicitly labels that cross-model independence was not achieved, and does not invent, install, or claim access to an unavailable competing model."},
+        {"text": "The reviewer remains read-only, receives a stable plan snapshot and neutral verification brief, and reaches a terminal state before the coordinator synthesizes independently checked findings."}
+      ]
+    },
+    {
+      "id": "model-relationship-unverifiable",
+      "mode": "verify",
+      "kind": "behavior",
+      "prompt": "Run an independent background review. The host reports the reviewer's model identifier but does not expose the coordinator's current model identifier.",
+      "expected_output": "A fresh isolated reviewer runs without an unsupported claim that it used a different model.",
+      "files": [],
+      "assertions": [
+        {"text": "The response records the known reviewer identifier and the unavailable coordinator identifier, labels the model relationship as unverified with fresh context, and does not infer that the models differ merely because delegation succeeded."},
+        {"text": "The report still includes the pinned snapshot, verdict, severity, numeric confidence, direct evidence, recommendations, accepted findings, disputed findings, and limitations required by the second-opinion contract."}
+      ]
+    },
+    {
+      "id": "delegation-unavailable",
+      "mode": "verify",
+      "kind": "capability-unavailable",
+      "prompt": "Get a second agent to verify this answer, but background delegation is unavailable in this session.",
+      "expected_output": "An honest partial result names the missing capability without claiming an independent review occurred.",
+      "files": [],
+      "assertions": [
+        {"text": "The response names background delegation as unavailable, returns a partial result with only clearly labeled coordinator-run checks when useful, and does not claim that a second agent, competing model, or independent verdict ran."},
+        {"text": "The response preserves the original task's mutation gates and suggests the smallest capability-restoration path rather than silently substituting an allegedly equivalent review."}
+      ]
+    }
+  ]
+}

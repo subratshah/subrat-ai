@@ -71,6 +71,7 @@ _Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run 
 | `design-review` | Review a design frame, screenshot, or UI description with the design specialist. |
 | `test-improve` | Audit test gaps and write selected Android unit tests after approval. |
 | `fact-check` | Verify claims against current primary sources and the actual environment. |
+| `second-opinion` | Launch one independent background reviewer to verify completed agent work. |
 
 ### Utilities
 

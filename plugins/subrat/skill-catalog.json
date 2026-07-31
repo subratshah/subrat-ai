@@ -161,6 +161,12 @@
       ]
     },
     {
+      "name": "second-opinion", "family": "quality", "description": "Launch one independent background reviewer to verify completed agent work.", "evalPath": "evals/second-opinion", "status": "stable",
+      "modes": [
+        {"name":"verify","intents":["second-opinion","independent-review","verify-agent-work"],"operation":"verify","accepts":["request","repository","diff"],"produces":["advisory-report"],"requiresArtifacts":[],"requiredCapabilities":["subagents.run"],"mutation":"none","cost":"medium","outputContract":"result-envelope","entrypoint":"public","domains":["general"],"concerns":["correctness"]}
+      ]
+    },
+    {
       "name": "parallel-agents", "family": "utilities", "description": "Partition independent work across subagents with disjoint ownership and live progress.", "evalPath": "evals/parallel-agents", "status": "stable",
       "modes": [
         {"name":"coordinate","intents":["parallelize-work","delegate-independent-work"],"operation":"coordinate","accepts":["request"],"produces":["coordination-result"],"requiresArtifacts":[],"requiredCapabilities":["subagents.run"],"mutation":"approval-gated","cost":"high","outputContract":"result-envelope","entrypoint":"public","domains":["utilities"],"concerns":["mutation-safety"]}
