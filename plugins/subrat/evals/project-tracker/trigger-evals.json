@@ -1,6 +1,26 @@
 [
-  {"query":"Build a browsable HTML command center for checkout-redesign from live project sources.","should_trigger":true},
-  {"query":"Refresh the existing initiative tracker dashboard and show what changed.","should_trigger":true},
-  {"query":"Give a brief point-in-time health summary without creating a dashboard.","should_trigger":false},
-  {"query":"Write a static HTML page unrelated to project tracking.","should_trigger":false}
+  {
+    "query": "Read the cached checkout-redesign tracker and report source freshness without contacting live systems.",
+    "should_trigger": true
+  },
+  {
+    "query": "Initialize a maintained six-page initiative tracker for checkout-redesign.",
+    "should_trigger": true
+  },
+  {
+    "query": "Refresh the existing initiative tracker from changed Jira, GitHub, Slack, and Confluence sources.",
+    "should_trigger": true
+  },
+  {
+    "query": "Give me a brief live project-health synthesis without creating or updating tracker files.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review the visual hierarchy of this static HTML page.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a static HTML landing page unrelated to initiative tracking.",
+    "should_trigger": false
+  }
 ]

@@ -14,9 +14,10 @@ Skills and agents read shared settings from `.claude/project-config.md` in the c
 | `android_gradle_path` | pr-ci-check, pr-ci-fix, pr-rebase, pr-branch-size | dir to run `./gradlew` from; defaults to repo root |
 | `figma_file_key` | plan-parity | optional — from the Figma URL |
 | `ios_path`, `android_path` | plan-parity | optional — cross-platform parity paths |
-| `initiative` | project-snapshot | the last initiative name / Jira epic key checked; sticky default for project-snapshot, updated whenever a different one is named |
 
 GitHub org and repo are auto-detected from `git remote get-url origin` — never stored in config.
+Initiative identity and source scope belong in each tracker's
+`.claude/<slug>/config.md`; there is no sticky global initiative default.
 
 ## Missing-field decision
 

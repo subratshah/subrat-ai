@@ -1,10 +1,15 @@
 # Four-Source Parallel Fetch
 
-Referenced by: `daily-standup`, `project-status`, `project-tracker`, `engg-manager`.
+Referenced by: `daily-standup`, `project-status`, `project-tracker:initialize`,
+`project-tracker:refresh`, and `engg-manager:live-synthesis`.
 
 Referencing workflows pull data from Jira, Confluence, Slack, and GitHub. This file defines the
 shared concurrency, source selection, and de-duplication rules; each workflow supplies its own
 queries and lookback window.
+
+Cached/read modes must not use this fetch contract. An unavailable source is a failure, not an empty
+result; preserve and label known cached facts when the caller owns a cache. A successful empty
+response is `No activity`.
 
 ---
 
@@ -18,7 +23,7 @@ Fire all four source fetches in a single message so they run concurrently. Do no
 
 | Source | Preferred access | Fallback / follow-up | Filter |
 |---|---|---|---|
-| Jira | `searchJiraIssuesUsingJql` for known structured queries | `search` for keyword or initiative sweeps | Read `jira_cloud_id` from project config; default to `your-org.atlassian.net`. |
+| Jira | `searchJiraIssuesUsingJql` for known structured queries | `search` for keyword or initiative sweeps | Resolve `jira_cloud_id` through `project-config.md`. |
 | Confluence | `search` with CQL or keywords | No result is an empty source, not an error. | `type = page`; scope by `lastmodified`; use the Jira cloud ID. |
 | Slack | `slack_search_public` | Read a thread when a result has replies or is a reply. | Add `after:<YYYY-MM-DD>`. |
 | GitHub | `gh pr list`, `gh search prs`, or `gh issue list` | Detect org/repo from `git remote get-url origin`; never store it in config. | Request only needed fields; filter `updatedAt` to the lookback window. |

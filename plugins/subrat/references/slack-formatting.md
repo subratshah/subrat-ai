@@ -27,7 +27,7 @@ Use Slack's link syntax everywhere — never bare URLs, never plain ticket/PR nu
 - Confluence pages: `<https://<jira_cloud_id>/wiki/spaces/.../pages/NNN|Page title>`
 - Slack channels: `<#CHANNEL_ID>` (never plain `#channel-name`)
 
-Read `jira_cloud_id` from `.claude/project-config.md`; default to `your-org.atlassian.net` if absent.
+Resolve `jira_cloud_id` through `project-config.md`.
 
 ## User mentions
 

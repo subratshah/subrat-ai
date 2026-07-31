@@ -16,7 +16,7 @@ Maintain one program-status file and one engineering-plan file per initiative.
 
 ## Gather and synthesize
 
-1. Search Jira, Confluence, Slack, and GitHub concurrently for changes since the last check using `references/four-source-search.md`.
+1. Search Jira, Confluence, Slack, and GitHub concurrently for changes since the last check using `../../references/four-source-search.md`.
 2. If a source is unavailable, retain its last known-good information and mark it stale. A successful empty result means no activity.
 3. Present a source-grouped delta before writing files.
 4. Update `.claude/plans/<slug>-plan.md` with context, source references, phases, priority-grouped engineering tasks, and verification.
