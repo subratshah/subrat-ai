@@ -11,8 +11,12 @@ Review rendered UI or a design reference for design-system compliance, hierarchy
 
 1. Accept a Figma link, screenshot path, or UI description. Ask for one if none is supplied.
 2. When Figma access is available, load the referenced frame and relevant tokens. If it is unavailable, say so and continue from the screenshot or description rather than guessing.
-3. Delegate the review to a design-focused specialist when delegation is available; otherwise perform the same rubric in the current context.
-4. Return findings in this order: Summary, Strengths, Critical Issues, Recommendations, Questions.
+3. When agent delegation is available, send an `AgentRequest v1` to
+   `design-staff:design-review` and use its `artifacts.design-review-report`.
+4. When delegation is unavailable, load `../../agents/design-staff.md` and apply that profile's
+   `design-review` rubric directly in the current context. State that direct-profile fallback was
+   used; do not claim that `design-staff` ran.
+5. Return findings in this order: Summary, Strengths, Critical Issues, Recommendations, Questions.
 
 ## Rules
 
