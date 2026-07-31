@@ -24,6 +24,5 @@ Create a verified, sized story split from a Jira parent and its requirements.
 
 ## Rules
 
-- No Jira write occurs without a full preview and explicit approval.
 - Never guess acceptance criteria or points.
 - Never silently retry a create operation that may already have succeeded.

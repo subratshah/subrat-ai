@@ -21,6 +21,5 @@ Map an analytics specification to exact implementation locations before changing
 ## Rules
 
 - The mapping phase is read-only.
-- Never write before explicit approval.
 - Follow existing project conventions and never commit or push.
 - If code search or build execution is unavailable, report the limitation and return the best verified partial map.

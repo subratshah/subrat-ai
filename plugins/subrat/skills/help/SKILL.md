@@ -5,7 +5,18 @@ description: List the plugin skills by workflow family and explain how to invoke
 
 # Skill help
 
-Use a skill name directly in your request. Native discovery may also select a skill from the intent described in its frontmatter.
+Start with `captain` when you can describe the outcome but do not know which workflow to invoke. It
+discovers the smallest safe route dynamically from catalog v2 capability contracts. Invoke a skill
+name directly when you already know the workflow you need; native discovery may also select a skill
+from the intent described in its frontmatter.
+
+Captain previews a compact route such as `🧭 Route: skill:fact-check:verify`, including its reason,
+mode, and approval gate. It then uses the canonical result label and marks uninvoked suggestions
+with `💡`. Add `--trace` for the expanded routing decision without secrets or raw external content.
+
+Invoke `fleet` directly for complex delivery that requires multiple isolated `ship` and `scout`
+workstreams under one approved gate. Fleet remains the multi-workstream coordinator; Captain is the
+recommended default for a single outcome.
 
 <!-- BEGIN GENERATED:SKILL-CATALOG -->
 
@@ -42,10 +53,8 @@ _Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run 
 
 | Skill | Purpose |
 |---|---|
-| `project-ask` | Route engineering-management questions to the most relevant project workflow. |
-| `project-snapshot` | Give a point-in-time delivery-health briefing for one initiative. |
 | `project-status` | Maintain an initiative status history, delta report, and engineering plan. |
-| `project-tracker` | Build a browsable HTML command center for one initiative from live sources. |
+| `project-tracker` | Read or maintain a browsable initiative command center from configured sources. |
 
 ### Delivery
 
@@ -67,10 +76,12 @@ _Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run 
 
 | Skill | Purpose |
 |---|---|
+| `captain` | Discover and execute the smallest safe capability route for a user request. |
 | `parallel-agents` | Partition independent work across subagents with disjoint ownership and live progress. |
 | `fleet` | Run isolated ship and scout workstreams under a user-approved delivery gate. |
 | `treehouse` | Acquire, release, and reuse pooled worktrees for isolated concurrent tasks. |
 | `setup` | Initialize project configuration or link two existing global guidance files. |
+| `plugin-force-update` | Refresh the local Subrat marketplace snapshots and installed plugin in supported hosts. |
 | `help` | List the plugin skills by workflow family and explain how to invoke them. |
 | `btw` | Run an explicit aside in a non-blocking sidecar while the primary task continues. |
 

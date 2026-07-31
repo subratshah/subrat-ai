@@ -1,0 +1,22 @@
+[
+  {
+    "query": "Captain, route this request through the smallest safe plugin workflow.",
+    "should_trigger": true
+  },
+  {
+    "query": "Use Captain to decide which Subrat skills and specialists should handle this engineering request.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which plugin workflow should coordinate this outcome? Show me the route.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run pr-ci-check on this branch.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain this function without invoking a plugin workflow.",
+    "should_trigger": false
+  }
+]

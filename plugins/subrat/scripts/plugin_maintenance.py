@@ -10,16 +10,35 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import os
 import re
 import sys
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from routing import (
+    build_routing_index,
+    load_vocabulary,
+    render_routing_graph,
+    validate_catalogs,
+)
+
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = PLUGIN_ROOT.parents[1]
 CATALOG_PATH = PLUGIN_ROOT / "skill-catalog.json"
+AGENT_CATALOG_PATH = PLUGIN_ROOT / "agent-catalog.json"
+ROUTING_VOCABULARY_PATH = PLUGIN_ROOT / "routing-vocabulary.json"
+ROUTING_INDEX_PATH = PLUGIN_ROOT / "routing-index.json"
+ROUTING_GRAPH_PATH = PLUGIN_ROOT / "routing-graph.mmd"
 VERSION_PATH = PLUGIN_ROOT / "VERSION"
+MANIFEST_PATHS = (
+    PLUGIN_ROOT / ".claude-plugin" / "plugin.json",
+    PLUGIN_ROOT / ".codex-plugin" / "plugin.json",
+    PLUGIN_ROOT / ".cursor-plugin" / "plugin.json",
+    PLUGIN_ROOT / "gemini-extension.json",
+)
 BEGIN = "<!-- BEGIN GENERATED:SKILL-CATALOG -->"
 END = "<!-- END GENERATED:SKILL-CATALOG -->"
 
@@ -31,15 +50,14 @@ FAMILIES = {
     "quality": "Quality",
     "utilities": "Utilities",
 }
-CATALOG_KEYS = {"schemaVersion", "version", "skills"}
+CATALOG_KEYS = {"schemaVersion", "skills"}
 SKILL_KEYS = {
     "name",
     "family",
     "description",
-    "mutation",
-    "capabilities",
     "evalPath",
     "status",
+    "modes",
 }
 PORTABLE_FRONTMATTER = {
     "name",
@@ -49,12 +67,23 @@ PORTABLE_FRONTMATTER = {
     "metadata",
     "allowed-tools",
 }
+HOST_ADAPTER_SKILLS = {"setup", "plugin-force-update"}
 STALE_PATTERNS = {
     "ask-em": re.compile(r"(?<![a-z0-9-])ask-em(?![a-z0-9-])"),
     "ci-check": re.compile(r"(?<![a-z0-9-])ci-check(?![a-z0-9-])"),
     "test-coverage": re.compile(r"(?<![a-z0-9-])test-coverage(?![a-z0-9-])"),
     "restore-backup": re.compile(r"(?<![a-z0-9-])restore-backup(?![a-z0-9-])"),
     "USER-CALUDE": re.compile(r"USER-CALUDE"),
+    "project-ask": re.compile(r"(?<![a-z0-9-])project-ask(?![a-z0-9-])"),
+    "project-snapshot": re.compile(
+        r"(?<![a-z0-9-])project-snapshot(?![a-z0-9-])"
+    ),
+    "invalidate-cache": re.compile(
+        r"(?<![a-z0-9-])invalidate-cache(?![a-z0-9-])"
+    ),
+    "force-update-plugin": re.compile(
+        r"(?<![a-z0-9-])force-update-plugin(?![a-z0-9-])"
+    ),
 }
 HOST_SPECIFIC_TOKEN = re.compile(
     r"/[A-Za-z0-9_-]+:|\$ARGUMENTS|\b(?:AskUserQuestion|TodoWrite|PushNotification|"
@@ -67,6 +96,7 @@ TAUTOLOGICAL_ASSERTION = re.compile(
 )
 WHITESPACE = re.compile(r"\s+")
 MIN_CONCRETE_ASSERTIONS = 256
+SEMVER = re.compile(r"\d+\.\d+\.\d+\Z")
 EXTERNAL_PREFIXES = {
     "code-host",
     "work-items",
@@ -96,6 +126,103 @@ class Problem:
 
 def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_version(path: Path = VERSION_PATH) -> str:
+    version = path.read_text(encoding="utf-8").strip()
+    if not SEMVER.fullmatch(version):
+        raise ValueError(f"{path}: version must be SemVer X.Y.Z")
+    return version
+
+
+def routing_artifact_contents(
+    skill_catalog: dict[str, Any],
+    agent_catalog: dict[str, Any],
+    version: str,
+) -> tuple[str, str]:
+    index = build_routing_index(skill_catalog, agent_catalog, version)
+    return (
+        json.dumps(index, indent=2, sort_keys=True) + "\n",
+        render_routing_graph(index),
+    )
+
+
+def check_routing_artifacts(
+    skill_catalog: dict[str, Any],
+    agent_catalog: dict[str, Any],
+    vocabulary: dict[str, frozenset[str]],
+    version: str,
+    *,
+    index_path: Path = ROUTING_INDEX_PATH,
+    graph_path: Path = ROUTING_GRAPH_PATH,
+) -> list[Problem]:
+    """Validate authored catalogs and compare, without writing, generated artifacts."""
+    validation = validate_catalogs(skill_catalog, agent_catalog, vocabulary)
+    if validation:
+        return [
+            Problem("routing-catalog", message, AGENT_CATALOG_PATH)
+            for message in validation
+        ]
+    expected_index, expected_graph = routing_artifact_contents(
+        skill_catalog, agent_catalog, version
+    )
+    problems: list[Problem] = []
+    for path, expected, label in (
+        (index_path, expected_index, "routing index"),
+        (graph_path, expected_graph, "routing graph"),
+    ):
+        try:
+            observed = path.read_text(encoding="utf-8")
+        except OSError:
+            problems.append(Problem("routing-generated", f"{label} is missing", path))
+            continue
+        if observed != expected:
+            problems.append(
+                Problem(
+                    "routing-generated",
+                    f"{label} is stale; run routing --write",
+                    path,
+                )
+            )
+    return problems
+
+
+def _atomic_write(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix=f".{path.name}.", suffix=".tmp", dir=path.parent
+    )
+    temporary = Path(temporary_name)
+    try:
+        os.fchmod(descriptor, 0o644)
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as stream:
+            stream.write(content)
+        temporary.replace(path)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
+def write_routing_artifacts(
+    skill_catalog: dict[str, Any],
+    agent_catalog: dict[str, Any],
+    vocabulary: dict[str, frozenset[str]],
+    version: str,
+    *,
+    index_path: Path = ROUTING_INDEX_PATH,
+    graph_path: Path = ROUTING_GRAPH_PATH,
+) -> list[Problem]:
+    """Validate first, then atomically write the two generated routing artifacts."""
+    validation = validate_catalogs(skill_catalog, agent_catalog, vocabulary)
+    if validation:
+        return [
+            Problem("routing-catalog", message, AGENT_CATALOG_PATH)
+            for message in validation
+        ]
+    index, graph = routing_artifact_contents(skill_catalog, agent_catalog, version)
+    _atomic_write(index_path, index)
+    _atomic_write(graph_path, graph)
+    return []
 
 
 def scalar(value: str) -> str:
@@ -216,10 +343,8 @@ def check_catalog(catalog: Any) -> list[Problem]:
     if unknown or missing:
         problems.append(Problem("catalog-schema", f"root missing={sorted(missing)} unknown={sorted(unknown)}", CATALOG_PATH))
         return problems
-    if catalog["schemaVersion"] != 1:
-        problems.append(Problem("catalog-schema", "schemaVersion must be 1", CATALOG_PATH))
-    if not re.fullmatch(r"\d+\.\d+\.\d+", str(catalog["version"])):
-        problems.append(Problem("catalog-schema", "version must be SemVer X.Y.Z", CATALOG_PATH))
+    if catalog["schemaVersion"] != 2:
+        problems.append(Problem("catalog-schema", "schemaVersion must be 2", CATALOG_PATH))
     if not isinstance(catalog["skills"], list) or not catalog["skills"]:
         problems.append(Problem("catalog-schema", "skills must be a non-empty array", CATALOG_PATH))
         return problems
@@ -244,15 +369,15 @@ def check_catalog(catalog: Any) -> list[Problem]:
         names.add(name)
         if item["family"] not in FAMILIES:
             problems.append(Problem("catalog-schema", f"{name}.family is invalid", CATALOG_PATH))
-        if item["mutation"] not in {"none", "approval-gated"}:
-            problems.append(Problem("catalog-schema", f"{name}.mutation is invalid", CATALOG_PATH))
-        capabilities = item["capabilities"]
-        if not isinstance(capabilities, list) or len(capabilities) != len(set(capabilities)):
-            problems.append(Problem("catalog-schema", f"{name}.capabilities must be a unique array", CATALOG_PATH))
-        else:
-            for capability in capabilities:
-                if not isinstance(capability, str) or not re.fullmatch(r"[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)*", capability):
-                    problems.append(Problem("catalog-schema", f"{name} has invalid capability {capability!r}", CATALOG_PATH))
+        modes = item["modes"]
+        if not isinstance(modes, list) or not modes:
+            problems.append(
+                Problem(
+                    "catalog-schema",
+                    f"{name}.modes must be a non-empty array",
+                    CATALOG_PATH,
+                )
+            )
         if item["evalPath"] != f"evals/{name}":
             problems.append(Problem("catalog-schema", f"{name}.evalPath must be evals/{name}", CATALOG_PATH))
         if item["status"] not in {"stable", "preview"}:
@@ -272,6 +397,65 @@ def check_catalog(catalog: Any) -> list[Problem]:
         average = total / len(descriptions)
         if average > 150:
             problems.append(Problem("description-budget", f"average description is {average:.1f} bytes; maximum is 150", CATALOG_PATH))
+    return problems
+
+
+def check_catalog_parity(
+    skill_catalog: dict[str, Any],
+    agent_catalog: dict[str, Any],
+    *,
+    plugin_root: Path = PLUGIN_ROOT,
+) -> list[Problem]:
+    """Keep the canonical authored catalogs and repository trees exact."""
+    problems: list[Problem] = []
+    expected_skill_names = {item["name"] for item in skill_catalog.get("skills", [])}
+    actual_skill_names = {
+        path.parent.name for path in (plugin_root / "skills").glob("*/SKILL.md")
+    }
+    if expected_skill_names != actual_skill_names:
+        problems.append(
+            Problem(
+                "catalog-parity",
+                "skill tree "
+                f"missing={sorted(expected_skill_names - actual_skill_names)} "
+                f"unlisted={sorted(actual_skill_names - expected_skill_names)}",
+                plugin_root / "skills",
+            )
+        )
+
+    expected_agent_names = {item["name"] for item in agent_catalog.get("agents", [])}
+    actual_agent_names = {
+        path.stem for path in (plugin_root / "agents").glob("*.md")
+    }
+    if expected_agent_names != actual_agent_names:
+        problems.append(
+            Problem(
+                "catalog-parity",
+                "agent tree "
+                f"missing={sorted(expected_agent_names - actual_agent_names)} "
+                f"unlisted={sorted(actual_agent_names - expected_agent_names)}",
+                plugin_root / "agents",
+            )
+        )
+
+    expected_eval_paths = {item["evalPath"] for item in skill_catalog.get("skills", [])}
+    actual_eval_paths = {
+        str(path.relative_to(plugin_root))
+        for path in (plugin_root / "evals").iterdir()
+        if path.is_dir()
+        and path.name not in {"_runner", "agents"}
+        and any(path.iterdir())
+    }
+    if expected_eval_paths != actual_eval_paths:
+        problems.append(
+            Problem(
+                "catalog-parity",
+                "skill eval tree "
+                f"missing={sorted(expected_eval_paths - actual_eval_paths)} "
+                f"unlisted={sorted(actual_eval_paths - expected_eval_paths)}",
+                plugin_root / "evals",
+            )
+        )
     return problems
 
 
@@ -302,11 +486,11 @@ def check_skills(catalog: dict[str, Any]) -> list[Problem]:
 
 
 def check_skill_neutrality(catalog: dict[str, Any]) -> list[Problem]:
-    """Keep canonical instructions agent-neutral; setup is the deliberate bridge."""
+    """Keep canonical instructions neutral except explicit host-adapter utilities."""
     problems: list[Problem] = []
     for item in catalog["skills"]:
         name = item["name"]
-        if name == "setup":
+        if name in HOST_ADAPTER_SKILLS:
             continue
         path = PLUGIN_ROOT / "skills" / name / "SKILL.md"
         if not path.is_file():
@@ -321,36 +505,151 @@ def case_kinds(data: dict[str, Any]) -> set[str]:
     return {case.get("kind", "behavior") for case in data.get("evals", []) if isinstance(case, dict)}
 
 
+def external_mode(mode: dict[str, Any]) -> bool:
+    return any(
+        capability.split(".", 1)[0] in EXTERNAL_PREFIXES
+        for capability in mode["requiredCapabilities"]
+    )
+
+
+def resolved_case_modes(
+    case: dict[str, Any], modes: list[dict[str, Any]]
+) -> set[str]:
+    """Resolve explicit mode metadata, with compatibility for older fixtures."""
+    mode_names = {mode["name"] for mode in modes}
+    explicit = case.get("mode")
+    if isinstance(explicit, str):
+        return {explicit} if explicit in mode_names else set()
+    if len(modes) == 1:
+        return set(mode_names)
+
+    identifier = str(case.get("id", "")).strip().casefold()
+    identifier_tokens = set(re.split(r"[^a-z0-9]+", identifier))
+    named = {
+        name
+        for name in mode_names
+        if set(re.split(r"[^a-z0-9]+", name.casefold())) <= identifier_tokens
+    }
+    if named:
+        return named
+
+    kind = case.get("kind", "behavior")
+    if kind == "approval-gate":
+        gated = {
+            mode["name"] for mode in modes if mode["mutation"] == "approval-gated"
+        }
+        if len(gated) == 1:
+            return gated
+    if kind == "capability-unavailable":
+        external = {mode["name"] for mode in modes if external_mode(mode)}
+        if len(external) == 1:
+            return external
+    if kind == "behavior":
+        read_only = {mode["name"] for mode in modes if mode["mutation"] == "none"}
+        if len(read_only) == 1:
+            return read_only
+    return set()
+
+
+def check_mode_coverage(
+    modes: list[dict[str, Any]],
+    cases: list[Any],
+    path: Path,
+    *,
+    subject: str,
+) -> list[Problem]:
+    problems: list[Problem] = []
+    public_modes = [mode for mode in modes if mode["entrypoint"] == "public"]
+    case_modes: list[tuple[dict[str, Any], set[str]]] = []
+    valid_names = {mode["name"] for mode in public_modes}
+    for index, case in enumerate(cases):
+        if not isinstance(case, dict):
+            continue
+        explicit = case.get("mode")
+        if explicit is not None and (
+            not isinstance(explicit, str) or explicit not in valid_names
+        ):
+            problems.append(
+                Problem(
+                    "eval-schema",
+                    f"eval case {index} mode must name a public {subject} mode",
+                    path,
+                )
+            )
+        case_modes.append((case, resolved_case_modes(case, public_modes)))
+
+    for mode in public_modes:
+        name = mode["name"]
+        matching = [
+            case for case, resolved in case_modes if name in resolved
+        ]
+        if not matching:
+            problems.append(
+                Problem(
+                    "eval-coverage",
+                    f"{subject} mode {name!r} requires an eval case",
+                    path,
+                )
+            )
+            continue
+        if mode["mutation"] == "approval-gated" and not any(
+            case.get("kind", "behavior") == "approval-gate" for case in matching
+        ):
+            problems.append(
+                Problem(
+                    "eval-coverage",
+                    f"approval-gated {subject} mode {name!r} requires an approval-gate case",
+                    path,
+                )
+            )
+        if external_mode(mode) and not any(
+            case.get("kind", "behavior") == "capability-unavailable"
+            for case in matching
+        ):
+            problems.append(
+                Problem(
+                    "eval-coverage",
+                    f"external {subject} mode {name!r} requires a capability-unavailable case",
+                    path,
+                )
+            )
+    return problems
+
+
 def normalized_text(value: str) -> str:
     """Compare authored coverage by whitespace- and case-insensitive text."""
     return WHITESPACE.sub(" ", value).strip().casefold()
 
 
-def check_evals(catalog: dict[str, Any]) -> list[Problem]:
+def check_evals(
+    catalog: dict[str, Any], *, plugin_root: Path = PLUGIN_ROOT
+) -> list[Problem]:
     problems: list[Problem] = []
     assertion_count = 0
-    embedded = sorted((PLUGIN_ROOT / "skills").glob("*/evals/*.json"))
+    embedded = sorted((plugin_root / "skills").glob("*/evals/*.json"))
     if embedded:
         problems.append(
             Problem(
                 "eval-drift",
                 "skill-local fixtures duplicate the canonical root eval layout: "
-                + ", ".join(str(path.relative_to(PLUGIN_ROOT)) for path in embedded),
-                PLUGIN_ROOT / "skills",
+                + ", ".join(str(path.relative_to(plugin_root)) for path in embedded),
+                plugin_root / "skills",
             )
         )
     expected_paths = {item["evalPath"] for item in catalog["skills"]}
     actual_paths = {
-        str(path.relative_to(PLUGIN_ROOT))
-        for path in (PLUGIN_ROOT / "evals").iterdir()
-        if path.is_dir() and path.name != "_runner" and any(path.iterdir())
+        str(path.relative_to(plugin_root))
+        for path in (plugin_root / "evals").iterdir()
+        if path.is_dir()
+        and path.name not in {"_runner", "agents"}
+        and any(path.iterdir())
     }
-    extra = actual_paths - expected_paths - {"evals/general-staff"}
+    extra = actual_paths - expected_paths
     if extra:
-        problems.append(Problem("eval-drift", f"unlisted eval directories: {sorted(extra)}", PLUGIN_ROOT / "evals"))
+        problems.append(Problem("eval-drift", f"unlisted eval directories: {sorted(extra)}", plugin_root / "evals"))
     for item in catalog["skills"]:
         name = item["name"]
-        eval_dir = PLUGIN_ROOT / item["evalPath"]
+        eval_dir = plugin_root / item["evalPath"]
         trigger_path = eval_dir / "trigger-evals.json"
         task_path = eval_dir / "evals.json"
         if not trigger_path.is_file() or not task_path.is_file():
@@ -387,11 +686,44 @@ def check_evals(catalog: dict[str, Any]) -> list[Problem]:
         kinds = case_kinds(tasks)
         if "behavior" not in kinds:
             problems.append(Problem("eval-coverage", "requires a behavior case", task_path))
-        if item["mutation"] == "approval-gated" and "approval-gate" not in kinds:
-            problems.append(Problem("eval-coverage", "approval-gated skill requires an approval-gate case", task_path))
-        needs_fallback = any(capability.split(".", 1)[0] in EXTERNAL_PREFIXES for capability in item["capabilities"])
-        if needs_fallback and "capability-unavailable" not in kinds:
-            problems.append(Problem("eval-coverage", "external capability requires a capability-unavailable case", task_path))
+        problems.extend(
+            check_mode_coverage(
+                item["modes"],
+                tasks["evals"],
+                task_path,
+                subject="skill",
+            )
+        )
+        if name == "captain":
+            required_scenarios = {
+                "captain-ambiguity",
+                "captain-no-match",
+                "captain-cycle",
+                "captain-mutation",
+            }
+            missing_scenarios = required_scenarios - kinds
+            for scenario in sorted(missing_scenarios):
+                problems.append(
+                    Problem(
+                        "eval-coverage",
+                        f"Captain requires a {scenario} case",
+                        task_path,
+                    )
+                )
+            trace_formats = {
+                case.get("trace")
+                for case in tasks["evals"]
+                if isinstance(case, dict)
+            }
+            for trace_format in ("compact", "expanded"):
+                if trace_format not in trace_formats:
+                    problems.append(
+                        Problem(
+                            "eval-coverage",
+                            f"Captain requires a {trace_format} trace case",
+                            task_path,
+                        )
+                    )
         case_ids: set[str] = set()
         assertion_texts: set[str] = set()
         for index, case in enumerate(tasks["evals"]):
@@ -429,7 +761,74 @@ def check_evals(catalog: dict[str, Any]) -> list[Problem]:
                     problems.append(Problem("eval-quality", f"duplicate assertion in eval case {identifier!r}", task_path))
                 assertion_texts.add(normalized_assertion)
     if assertion_count < MIN_CONCRETE_ASSERTIONS:
-        problems.append(Problem("eval-coverage", f"only {assertion_count} assertions; minimum is {MIN_CONCRETE_ASSERTIONS}", PLUGIN_ROOT / "evals"))
+        problems.append(Problem("eval-coverage", f"only {assertion_count} assertions; minimum is {MIN_CONCRETE_ASSERTIONS}", plugin_root / "evals"))
+    return problems
+
+
+def check_agent_evals(
+    agent_catalog: dict[str, Any], *, plugin_root: Path = PLUGIN_ROOT
+) -> list[Problem]:
+    problems: list[Problem] = []
+    eval_root = plugin_root / "evals" / "agents"
+    expected = {agent["name"] for agent in agent_catalog.get("agents", [])}
+    actual = {path.stem for path in eval_root.glob("*.json")}
+    for extra in sorted(actual - expected):
+        problems.append(
+            Problem(
+                "eval-drift",
+                f"unlisted agent eval fixture {extra!r}",
+                eval_root / f"{extra}.json",
+            )
+        )
+    for agent in agent_catalog.get("agents", []):
+        name = agent["name"]
+        path = eval_root / f"{name}.json"
+        if not path.is_file():
+            problems.append(
+                Problem("eval-drift", "requires an agent eval fixture", path)
+            )
+            continue
+        try:
+            data = load_json(path)
+        except (json.JSONDecodeError, OSError) as exc:
+            problems.append(Problem("eval-schema", str(exc), path))
+            continue
+        cases = data.get("evals") if isinstance(data, dict) else None
+        if (
+            not isinstance(data, dict)
+            or data.get("agent_name") != name
+            or not isinstance(cases, list)
+        ):
+            problems.append(
+                Problem(
+                    "eval-schema",
+                    f"agent_name must be {name!r} and evals must be an array",
+                    path,
+                )
+            )
+            continue
+        modes = agent["modes"]
+        internal_modes = [
+            {**mode, "entrypoint": "public"}
+            for mode in modes
+        ]
+        problems.extend(
+            check_mode_coverage(
+                internal_modes,
+                cases,
+                path,
+                subject="agent",
+            )
+        )
+        kinds = case_kinds(data)
+        if "read-only" not in kinds:
+            problems.append(
+                Problem(
+                    "eval-coverage",
+                    "agent requires a read-only case",
+                    path,
+                )
+            )
     return problems
 
 
@@ -457,7 +856,19 @@ def check_docs(catalog: dict[str, Any]) -> list[Problem]:
 
 def check_stale_names() -> list[Problem]:
     problems: list[Problem] = []
-    roots = [PLUGIN_ROOT / "agents", PLUGIN_ROOT / "references", PLUGIN_ROOT / "evals", PLUGIN_ROOT / "README.md", REPO_ROOT / "README.md", PLUGIN_ROOT / "AGENTS.md"]
+    roots = [
+        PLUGIN_ROOT / "agents",
+        PLUGIN_ROOT / "skills",
+        PLUGIN_ROOT / "references",
+        PLUGIN_ROOT / "evals",
+        PLUGIN_ROOT / "skill-catalog.json",
+        PLUGIN_ROOT / "agent-catalog.json",
+        PLUGIN_ROOT / "routing-index.json",
+        PLUGIN_ROOT / "routing-graph.mmd",
+        PLUGIN_ROOT / "README.md",
+        REPO_ROOT / "README.md",
+        REPO_ROOT / "AGENTS.md",
+    ]
     paths: list[Path] = []
     for root in roots:
         if root.is_file():
@@ -483,56 +894,74 @@ def check_structure() -> list[Problem]:
     return problems
 
 
-def check_versions(catalog: dict[str, Any]) -> list[Problem]:
+def check_versions(
+    version: str, manifest_paths: tuple[Path, ...] = MANIFEST_PATHS
+) -> list[Problem]:
     problems: list[Problem] = []
-    version = VERSION_PATH.read_text(encoding="utf-8").strip() if VERSION_PATH.is_file() else ""
-    if version != catalog["version"]:
-        problems.append(Problem("version-drift", f"VERSION={version!r}, catalog={catalog['version']!r}", VERSION_PATH))
-    candidates = [
-        REPO_ROOT / ".claude-plugin" / "marketplace.json",
-        REPO_ROOT / ".cursor-plugin" / "marketplace.json",
-        PLUGIN_ROOT / ".claude-plugin" / "plugin.json",
-        PLUGIN_ROOT / ".codex-plugin" / "plugin.json",
-        PLUGIN_ROOT / ".cursor-plugin" / "plugin.json",
-        PLUGIN_ROOT / "gemini-extension.json",
-    ]
-    for path in candidates:
-        if not path.is_file():
-            continue
+    for path in manifest_paths:
         try:
             data = load_json(path)
-        except json.JSONDecodeError as exc:
+        except (OSError, json.JSONDecodeError) as exc:
             problems.append(Problem("version-drift", str(exc), path))
             continue
-        observed: list[str] = []
-        if isinstance(data.get("version"), str):
-            observed.append(data["version"])
-        if isinstance(data.get("metadata"), dict) and isinstance(data["metadata"].get("version"), str):
-            observed.append(data["metadata"]["version"])
-        for plugin in data.get("plugins", []):
-            if plugin.get("name") == "subrat" and isinstance(plugin.get("version"), str):
-                observed.append(plugin["version"])
-        for found in observed:
-            if found != version:
-                problems.append(Problem("version-drift", f"found {found!r}; expected {version!r}", path))
+        found = data.get("version")
+        if found != version:
+            problems.append(
+                Problem(
+                    "version-drift",
+                    f"generated manifest has {found!r}; VERSION requires {version!r}; "
+                    "run version --write",
+                    path,
+                )
+            )
     return problems
+
+
+def write_version_projections(
+    version: str, manifest_paths: tuple[Path, ...] = MANIFEST_PATHS
+) -> None:
+    for path in manifest_paths:
+        data = load_json(path)
+        if not isinstance(data.get("version"), str):
+            raise ValueError(f"{path}: top-level version string is required")
+        content = path.read_text(encoding="utf-8")
+        updated, count = re.subn(
+            r'^(\s*"version"\s*:\s*)"[^"]*"',
+            rf'\g<1>"{version}"',
+            content,
+            count=1,
+            flags=re.MULTILINE,
+        )
+        if count != 1:
+            raise ValueError(f"{path}: could not locate one top-level version field")
+        _atomic_write(path, updated)
 
 
 def run_checks() -> list[Problem]:
     try:
         catalog = load_json(CATALOG_PATH)
-    except (OSError, json.JSONDecodeError) as exc:
+        agent_catalog = load_json(AGENT_CATALOG_PATH)
+        vocabulary = load_vocabulary(ROUTING_VOCABULARY_PATH)
+        version = load_version()
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
         return [Problem("catalog-schema", str(exc), CATALOG_PATH)]
     problems = check_catalog(catalog)
     if problems:
         return problems
+    problems.extend(
+        check_catalog_parity(catalog, agent_catalog)
+    )
+    problems.extend(
+        check_routing_artifacts(catalog, agent_catalog, vocabulary, version)
+    )
     problems.extend(check_skills(catalog))
     problems.extend(check_skill_neutrality(catalog))
     problems.extend(check_evals(catalog))
+    problems.extend(check_agent_evals(agent_catalog))
     problems.extend(check_docs(catalog))
     problems.extend(check_stale_names())
     problems.extend(check_structure())
-    problems.extend(check_versions(catalog))
+    problems.extend(check_versions(version))
     return problems
 
 
@@ -544,9 +973,105 @@ def main() -> int:
     docs.add_argument("--write", action="store_true", help="Rewrite marked catalog blocks")
     evals = subparsers.add_parser("evals", help="Bootstrap missing per-skill eval fixtures")
     evals.add_argument("--write-missing", action="store_true", help="Create only missing fixture files")
+    routing = subparsers.add_parser(
+        "routing", help="Validate or generate routing discovery artifacts"
+    )
+    routing.add_argument(
+        "--write", action="store_true", help="Atomically rewrite both routing artifacts"
+    )
+    routing.add_argument(
+        "--skill-catalog", type=Path, default=CATALOG_PATH, help=argparse.SUPPRESS
+    )
+    routing.add_argument(
+        "--agent-catalog",
+        type=Path,
+        default=AGENT_CATALOG_PATH,
+        help=argparse.SUPPRESS,
+    )
+    routing.add_argument(
+        "--vocabulary",
+        type=Path,
+        default=ROUTING_VOCABULARY_PATH,
+        help=argparse.SUPPRESS,
+    )
+    routing.add_argument(
+        "--index", type=Path, default=ROUTING_INDEX_PATH, help=argparse.SUPPRESS
+    )
+    routing.add_argument(
+        "--graph", type=Path, default=ROUTING_GRAPH_PATH, help=argparse.SUPPRESS
+    )
+    routing.add_argument(
+        "--version-file", type=Path, default=VERSION_PATH, help=argparse.SUPPRESS
+    )
+    version_command = subparsers.add_parser(
+        "version", help="Check or regenerate host version projections"
+    )
+    version_command.add_argument(
+        "--write",
+        action="store_true",
+        help="Copy VERSION into host manifests and regenerate versioned routing artifacts",
+    )
     args = parser.parse_args()
 
-    if args.command in {"docs", "evals"}:
+    if args.command == "routing":
+        try:
+            skill_catalog = load_json(args.skill_catalog)
+            agent_catalog = load_json(args.agent_catalog)
+            vocabulary = load_vocabulary(args.vocabulary)
+            version = load_version(args.version_file)
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            print(f"[routing-catalog] {exc}", file=sys.stderr)
+            return 1
+        if args.write:
+            problems = write_routing_artifacts(
+                skill_catalog,
+                agent_catalog,
+                vocabulary,
+                version,
+                index_path=args.index,
+                graph_path=args.graph,
+            )
+        else:
+            problems = check_routing_artifacts(
+                skill_catalog,
+                agent_catalog,
+                vocabulary,
+                version,
+                index_path=args.index,
+                graph_path=args.graph,
+            )
+    elif args.command == "version":
+        try:
+            version = load_version()
+            skill_catalog = load_json(CATALOG_PATH)
+            agent_catalog = load_json(AGENT_CATALOG_PATH)
+            vocabulary = load_vocabulary(ROUTING_VOCABULARY_PATH)
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            print(f"[version] {exc}", file=sys.stderr)
+            return 1
+        if args.write:
+            try:
+                write_version_projections(version)
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                print(f"[version] {exc}", file=sys.stderr)
+                return 1
+            problems = write_routing_artifacts(
+                skill_catalog,
+                agent_catalog,
+                vocabulary,
+                version,
+            )
+        else:
+            problems = check_versions(version)
+            problems.extend(
+                check_routing_artifacts(
+                    skill_catalog,
+                    agent_catalog,
+                    vocabulary,
+                    version,
+                )
+            )
+    elif args.command in {"docs", "evals"}:
         catalog = load_json(CATALOG_PATH)
         catalog_problems = check_catalog(catalog)
         if catalog_problems:

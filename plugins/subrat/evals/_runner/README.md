@@ -52,6 +52,25 @@ Task runs also require a non-empty response event for every evaluated case. The 
 [{"assertion":"exact assertion text","pass":true,"reason":"one sentence"}]
 ```
 
+Captain task responses must append the single fenced trace defined by
+`references/routing-contract.md`. The runner accepts the contract's `json` fence (or an explicit
+`route_trace` fence) and validates the closed schema against `routing-index.json`. Validation
+covers a public primary entrypoint, earlier-node
+dependencies that each contribute a required artifact, artifact prerequisites and unique writers,
+five-level depth, four concurrently executable nodes of any kind per level, exact approval for
+completed mutations, evidence for completed nodes, and route/node status coherence. An empty
+completed DAG represents a direct answer. Non-Captain task responses do not need a trace, but a
+trace is validated when present.
+
+A behavior case may declare `routingIndexOverlay` as a relative JSON path beneath its eval
+directory. The overlay uses the closed routing capability schema and may only add non-colliding
+capability IDs. Its finite values and mode semantics are validated through the same
+`routing.py`/`routing-vocabulary.json` authority as the authored catalogs. The runner merges it
+into `routing-index.json` inside that case's isolated repository before taking the mutation
+snapshot. It never changes the source checkout, another case, or the grader run. This provides
+executable evidence that Captain discovers new catalog capabilities without trusting capability
+claims embedded in the user prompt.
+
 ## Runtime commands
 
 ```bash
@@ -61,7 +80,7 @@ python3 evals/_runner/run_eval.py trigger \
   --command-json "$SUBRAT_EVAL_COMMAND"
 
 python3 evals/_runner/run_eval.py task \
-  --fixture evals/project-ask/evals.json \
+  --fixture evals/captain/evals.json \
   --command-json "$SUBRAT_EVAL_COMMAND"
 ```
 

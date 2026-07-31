@@ -18,5 +18,4 @@ description: Compare Datadog dashboard health for the current 24 hours against a
 
 - Distinguish existing unhealthy-but-flat metrics from new regressions.
 - Never let one widget failure invalidate successfully computed widgets.
-- Never post or persist preferences without approval.
 - Always label missing sources and skipped formulas.

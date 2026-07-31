@@ -7,7 +7,7 @@ description: Acquire, release, and reuse pooled worktrees for isolated concurren
 
 Maintain reusable Git worktrees in `.claude/worktrees/` with pool state stored in `.claude/worktrees/.pool-state.json`.
 
-Use `references/worktree-flow.md` for the edit, verification, and preservation contract after a worktree is acquired.
+Use `../../references/worktree-flow.md` for the edit, verification, and preservation contract after a worktree is acquired.
 
 ## Naming
 

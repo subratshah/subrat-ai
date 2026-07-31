@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "capabilities": [
+    {
+      "id": "skill:release-readiness:inspect",
+      "kind": "skill",
+      "name": "release-readiness",
+      "mode": "inspect",
+      "intents": [
+        "inspect-release-license-readiness"
+      ],
+      "operation": "analyze",
+      "accepts": [
+        "request"
+      ],
+      "produces": [
+        "advisory-report"
+      ],
+      "requiresArtifacts": [],
+      "requiredCapabilities": [
+        "workspace.read"
+      ],
+      "mutation": "none",
+      "cost": "low",
+      "outputContract": "advisory-report",
+      "entrypoint": "public",
+      "domains": [
+        "agent-plugins"
+      ],
+      "concerns": [
+        "documentation"
+      ]
+    }
+  ]
+}

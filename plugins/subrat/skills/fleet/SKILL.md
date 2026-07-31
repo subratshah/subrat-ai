@@ -14,7 +14,7 @@ Coordinate multiple isolated tasks under one delivery policy.
 3. Acquire one isolated worktree per task, delegate with exclusive ownership, and keep visible progress. Scouts remain read-only; ships may verify and create a local commit but never push.
 4. Release each pooled worktree after completion or failure. Apply the selected gate to completed ships:
    - `local`: retain the worktree and report its path; do not push.
-   - `branch`: show the proposed destination and pull-request details, obtain explicit approval through `references/push-gate.md`, then publish the branch and create a pull request.
+   - `branch`: show the proposed destination and pull-request details, obtain explicit approval through `../../references/push-gate.md`, then publish the branch and create a pull request.
    - `pull-request`: run the full `pr-raise` workflow, including its verification and push gates.
 8. Report shipped outcomes, scout findings, failures, and declined gates.
 

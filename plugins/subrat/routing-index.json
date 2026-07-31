@@ -1,0 +1,1857 @@
+{
+  "capabilities": [
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "documentation",
+        "mutation-safety"
+      ],
+      "cost": "low",
+      "domains": [
+        "agent-plugins"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:ai-staff:advisory",
+      "intents": [],
+      "kind": "agent",
+      "mode": "advisory",
+      "mutation": "none",
+      "name": "ai-staff",
+      "operation": "analyze",
+      "outputContract": "advisory-report",
+      "produces": [
+        "advisory-report"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "documentation",
+        "mutation-safety"
+      ],
+      "cost": "medium",
+      "domains": [
+        "agent-plugins"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:ai-staff:review-worker",
+      "intents": [],
+      "kind": "agent",
+      "mode": "review-worker",
+      "mutation": "none",
+      "name": "ai-staff",
+      "operation": "review",
+      "outputContract": "worker-candidate-packet",
+      "produces": [
+        "worker-candidate-packet"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "analytics-spec",
+        "diff",
+        "request"
+      ],
+      "concerns": [
+        "instrumentation"
+      ],
+      "cost": "low",
+      "domains": [
+        "analytics"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:analytics-staff:advisory",
+      "intents": [],
+      "kind": "agent",
+      "mode": "advisory",
+      "mutation": "none",
+      "name": "analytics-staff",
+      "operation": "analyze",
+      "outputContract": "advisory-report",
+      "produces": [
+        "advisory-report"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "analytics-spec",
+        "diff",
+        "request"
+      ],
+      "concerns": [
+        "instrumentation"
+      ],
+      "cost": "medium",
+      "domains": [
+        "analytics"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:analytics-staff:review-worker",
+      "intents": [],
+      "kind": "agent",
+      "mode": "review-worker",
+      "mutation": "none",
+      "name": "analytics-staff",
+      "operation": "review",
+      "outputContract": "worker-candidate-packet",
+      "produces": [
+        "worker-candidate-packet"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "android"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:android-staff:advisory",
+      "intents": [],
+      "kind": "agent",
+      "mode": "advisory",
+      "mutation": "none",
+      "name": "android-staff",
+      "operation": "analyze",
+      "outputContract": "advisory-report",
+      "produces": [
+        "advisory-report"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "security"
+      ],
+      "cost": "medium",
+      "domains": [
+        "android"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:android-staff:review-worker",
+      "intents": [],
+      "kind": "agent",
+      "mode": "review-worker",
+      "mutation": "none",
+      "name": "android-staff",
+      "operation": "review",
+      "outputContract": "worker-candidate-packet",
+      "produces": [
+        "worker-candidate-packet"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "backend"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:backend-staff:advisory",
+      "intents": [],
+      "kind": "agent",
+      "mode": "advisory",
+      "mutation": "none",
+      "name": "backend-staff",
+      "operation": "analyze",
+      "outputContract": "advisory-report",
+      "produces": [
+        "advisory-report"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "security"
+      ],
+      "cost": "medium",
+      "domains": [
+        "backend"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:backend-staff:review-worker",
+      "intents": [],
+      "kind": "agent",
+      "mode": "review-worker",
+      "mutation": "none",
+      "name": "backend-staff",
+      "operation": "review",
+      "outputContract": "worker-candidate-packet",
+      "produces": [
+        "worker-candidate-packet"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "design",
+        "request"
+      ],
+      "concerns": [
+        "accessibility"
+      ],
+      "cost": "medium",
+      "domains": [
+        "design"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:design-staff:design-review",
+      "intents": [],
+      "kind": "agent",
+      "mode": "design-review",
+      "mutation": "none",
+      "name": "design-staff",
+      "operation": "review",
+      "outputContract": "design-review-report",
+      "produces": [
+        "design-review-report"
+      ],
+      "requiredCapabilities": [
+        "design.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "project-context",
+        "request"
+      ],
+      "concerns": [
+        "freshness"
+      ],
+      "cost": "low",
+      "domains": [
+        "projects"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:engg-manager:cached-synthesis",
+      "intents": [],
+      "kind": "agent",
+      "mode": "cached-synthesis",
+      "mutation": "none",
+      "name": "engg-manager",
+      "operation": "analyze",
+      "outputContract": "health-briefing",
+      "produces": [
+        "health-briefing"
+      ],
+      "requiredCapabilities": [
+        "workspace.read"
+      ],
+      "requiresArtifacts": [
+        "project-context"
+      ]
+    },
+    {
+      "accepts": [
+        "request"
+      ],
+      "concerns": [
+        "freshness"
+      ],
+      "cost": "low",
+      "domains": [
+        "projects"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:engg-manager:live-synthesis",
+      "intents": [],
+      "kind": "agent",
+      "mode": "live-synthesis",
+      "mutation": "none",
+      "name": "engg-manager",
+      "operation": "analyze",
+      "outputContract": "health-briefing",
+      "produces": [
+        "health-briefing"
+      ],
+      "requiredCapabilities": [
+        "code-host.read",
+        "knowledge.read",
+        "messaging.read",
+        "work-items.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "frontend"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:frontend-staff:advisory",
+      "intents": [],
+      "kind": "agent",
+      "mode": "advisory",
+      "mutation": "none",
+      "name": "frontend-staff",
+      "operation": "analyze",
+      "outputContract": "advisory-report",
+      "produces": [
+        "advisory-report"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "security"
+      ],
+      "cost": "medium",
+      "domains": [
+        "frontend"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:frontend-staff:review-worker",
+      "intents": [],
+      "kind": "agent",
+      "mode": "review-worker",
+      "mutation": "none",
+      "name": "frontend-staff",
+      "operation": "review",
+      "outputContract": "worker-candidate-packet",
+      "produces": [
+        "worker-candidate-packet"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "general"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:general-staff:advisory",
+      "intents": [],
+      "kind": "agent",
+      "mode": "advisory",
+      "mutation": "none",
+      "name": "general-staff",
+      "operation": "analyze",
+      "outputContract": "advisory-report",
+      "produces": [
+        "advisory-report"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "security"
+      ],
+      "cost": "medium",
+      "domains": [
+        "general"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:general-staff:review-worker",
+      "intents": [],
+      "kind": "agent",
+      "mode": "review-worker",
+      "mutation": "none",
+      "name": "general-staff",
+      "operation": "review",
+      "outputContract": "worker-candidate-packet",
+      "produces": [
+        "worker-candidate-packet"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "ios"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:ios-staff:advisory",
+      "intents": [],
+      "kind": "agent",
+      "mode": "advisory",
+      "mutation": "none",
+      "name": "ios-staff",
+      "operation": "analyze",
+      "outputContract": "advisory-report",
+      "produces": [
+        "advisory-report"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "security"
+      ],
+      "cost": "medium",
+      "domains": [
+        "ios"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:ios-staff:review-worker",
+      "intents": [],
+      "kind": "agent",
+      "mode": "review-worker",
+      "mutation": "none",
+      "name": "ios-staff",
+      "operation": "review",
+      "outputContract": "worker-candidate-packet",
+      "produces": [
+        "worker-candidate-packet"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "request",
+        "test-report"
+      ],
+      "concerns": [
+        "tests"
+      ],
+      "cost": "low",
+      "domains": [
+        "testing"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:qa-staff:advisory",
+      "intents": [],
+      "kind": "agent",
+      "mode": "advisory",
+      "mutation": "none",
+      "name": "qa-staff",
+      "operation": "analyze",
+      "outputContract": "advisory-report",
+      "produces": [
+        "advisory-report"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "request",
+        "test-report"
+      ],
+      "concerns": [
+        "tests"
+      ],
+      "cost": "medium",
+      "domains": [
+        "testing"
+      ],
+      "entrypoint": "internal",
+      "id": "agent:qa-staff:review-worker",
+      "intents": [],
+      "kind": "agent",
+      "mode": "review-worker",
+      "mutation": "none",
+      "name": "qa-staff",
+      "operation": "review",
+      "outputContract": "worker-candidate-packet",
+      "produces": [
+        "worker-candidate-packet"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "analytics-spec",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "instrumentation"
+      ],
+      "cost": "high",
+      "domains": [
+        "analytics"
+      ],
+      "entrypoint": "public",
+      "id": "skill:analytics-impl:implement",
+      "intents": [
+        "implement-analytics"
+      ],
+      "kind": "skill",
+      "mode": "implement",
+      "mutation": "approval-gated",
+      "name": "analytics-impl",
+      "operation": "implement",
+      "outputContract": "result-envelope",
+      "produces": [
+        "code-change"
+      ],
+      "requiredCapabilities": [
+        "knowledge.read",
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "request"
+      ],
+      "concerns": [
+        "mutation-safety"
+      ],
+      "cost": "high",
+      "domains": [
+        "utilities"
+      ],
+      "entrypoint": "public",
+      "id": "skill:btw:sidecar",
+      "intents": [
+        "background-question",
+        "run-aside"
+      ],
+      "kind": "skill",
+      "mode": "sidecar",
+      "mutation": "approval-gated",
+      "name": "btw",
+      "operation": "coordinate",
+      "outputContract": "result-envelope",
+      "produces": [
+        "sidecar-result"
+      ],
+      "requiredCapabilities": [
+        "subagents.run",
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "request"
+      ],
+      "concerns": [
+        "mutation-safety"
+      ],
+      "cost": "high",
+      "domains": [
+        "utilities"
+      ],
+      "entrypoint": "public",
+      "id": "skill:captain:route",
+      "intents": [
+        "choose-workflow",
+        "route-request"
+      ],
+      "kind": "skill",
+      "mode": "route",
+      "mutation": "none",
+      "name": "captain",
+      "operation": "coordinate",
+      "outputContract": "result-envelope",
+      "produces": [
+        "coordination-result"
+      ],
+      "requiredCapabilities": [
+        "skill-routing"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "project-context",
+        "request"
+      ],
+      "concerns": [
+        "documentation"
+      ],
+      "cost": "low",
+      "domains": [
+        "delivery"
+      ],
+      "entrypoint": "public",
+      "id": "skill:daily-standup:draft",
+      "intents": [
+        "daily-standup",
+        "personal-update"
+      ],
+      "kind": "skill",
+      "mode": "draft",
+      "mutation": "approval-gated",
+      "name": "daily-standup",
+      "operation": "answer",
+      "outputContract": "result-envelope",
+      "produces": [
+        "standup-draft"
+      ],
+      "requiredCapabilities": [
+        "code-host.read",
+        "knowledge.read",
+        "messaging.read",
+        "messaging.write",
+        "work-items.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "delivery"
+      ],
+      "entrypoint": "public",
+      "id": "skill:dd-dashboard-check:check",
+      "intents": [
+        "check-dashboard",
+        "feature-stability"
+      ],
+      "kind": "skill",
+      "mode": "check",
+      "mutation": "approval-gated",
+      "name": "dd-dashboard-check",
+      "operation": "analyze",
+      "outputContract": "result-envelope",
+      "produces": [
+        "observability-report"
+      ],
+      "requiredCapabilities": [
+        "messaging.write",
+        "observability.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "design",
+        "request"
+      ],
+      "concerns": [
+        "accessibility"
+      ],
+      "cost": "medium",
+      "domains": [
+        "design"
+      ],
+      "entrypoint": "public",
+      "id": "skill:design-review:review",
+      "intents": [
+        "review-design",
+        "review-ui"
+      ],
+      "kind": "skill",
+      "mode": "review",
+      "mutation": "none",
+      "name": "design-review",
+      "operation": "review",
+      "outputContract": "review-report",
+      "produces": [
+        "design-review-report"
+      ],
+      "requiredCapabilities": [
+        "design.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "general"
+      ],
+      "entrypoint": "public",
+      "id": "skill:fact-check:verify",
+      "intents": [
+        "fact-check",
+        "verify-claims"
+      ],
+      "kind": "skill",
+      "mode": "verify",
+      "mutation": "none",
+      "name": "fact-check",
+      "operation": "verify",
+      "outputContract": "result-envelope",
+      "produces": [
+        "fact-check-report"
+      ],
+      "requiredCapabilities": [
+        "web.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "mutation-safety"
+      ],
+      "cost": "high",
+      "domains": [
+        "utilities"
+      ],
+      "entrypoint": "public",
+      "id": "skill:fleet:deliver",
+      "intents": [
+        "multi-workstream-delivery",
+        "run-fleet"
+      ],
+      "kind": "skill",
+      "mode": "deliver",
+      "mutation": "approval-gated",
+      "name": "fleet",
+      "operation": "coordinate",
+      "outputContract": "result-envelope",
+      "produces": [
+        "code-change"
+      ],
+      "requiredCapabilities": [
+        "subagents.run",
+        "vcs.read",
+        "vcs.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "request"
+      ],
+      "concerns": [
+        "documentation"
+      ],
+      "cost": "low",
+      "domains": [
+        "utilities"
+      ],
+      "entrypoint": "public",
+      "id": "skill:help:list",
+      "intents": [
+        "list-skills",
+        "plugin-help"
+      ],
+      "kind": "skill",
+      "mode": "list",
+      "mutation": "none",
+      "name": "help",
+      "operation": "answer",
+      "outputContract": "result-envelope",
+      "produces": [
+        "catalog-report"
+      ],
+      "requiredCapabilities": [],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "request"
+      ],
+      "concerns": [
+        "mutation-safety"
+      ],
+      "cost": "high",
+      "domains": [
+        "utilities"
+      ],
+      "entrypoint": "public",
+      "id": "skill:parallel-agents:coordinate",
+      "intents": [
+        "delegate-independent-work",
+        "parallelize-work"
+      ],
+      "kind": "skill",
+      "mode": "coordinate",
+      "mutation": "approval-gated",
+      "name": "parallel-agents",
+      "operation": "coordinate",
+      "outputContract": "result-envelope",
+      "produces": [
+        "coordination-result"
+      ],
+      "requiredCapabilities": [
+        "subagents.run"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "implementation-plan",
+        "request"
+      ],
+      "concerns": [
+        "architecture"
+      ],
+      "cost": "medium",
+      "domains": [
+        "planning"
+      ],
+      "entrypoint": "public",
+      "id": "skill:plan-artifact:render",
+      "intents": [
+        "compare-plans",
+        "render-plan"
+      ],
+      "kind": "skill",
+      "mode": "render",
+      "mutation": "approval-gated",
+      "name": "plan-artifact",
+      "operation": "plan",
+      "outputContract": "result-envelope",
+      "produces": [
+        "plan-visualization"
+      ],
+      "requiredCapabilities": [
+        "workspace.write"
+      ],
+      "requiresArtifacts": [
+        "implementation-plan"
+      ]
+    },
+    {
+      "accepts": [
+        "design",
+        "request",
+        "requirements"
+      ],
+      "concerns": [
+        "architecture"
+      ],
+      "cost": "medium",
+      "domains": [
+        "planning"
+      ],
+      "entrypoint": "public",
+      "id": "skill:plan-execution:create",
+      "intents": [
+        "build-execution-context",
+        "plan-execution"
+      ],
+      "kind": "skill",
+      "mode": "create",
+      "mutation": "approval-gated",
+      "name": "plan-execution",
+      "operation": "plan",
+      "outputContract": "result-envelope",
+      "produces": [
+        "execution-context"
+      ],
+      "requiredCapabilities": [
+        "design.read",
+        "knowledge.read",
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "architecture"
+      ],
+      "cost": "medium",
+      "domains": [
+        "planning"
+      ],
+      "entrypoint": "public",
+      "id": "skill:plan-handoff:write",
+      "intents": [
+        "create-handoff",
+        "session-handoff"
+      ],
+      "kind": "skill",
+      "mode": "write",
+      "mutation": "approval-gated",
+      "name": "plan-handoff",
+      "operation": "plan",
+      "outputContract": "result-envelope",
+      "produces": [
+        "session-context"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "issue",
+        "request",
+        "requirements"
+      ],
+      "concerns": [
+        "architecture"
+      ],
+      "cost": "medium",
+      "domains": [
+        "planning"
+      ],
+      "entrypoint": "public",
+      "id": "skill:plan-lld:design",
+      "intents": [
+        "create-lld",
+        "technical-design"
+      ],
+      "kind": "skill",
+      "mode": "design",
+      "mutation": "approval-gated",
+      "name": "plan-lld",
+      "operation": "plan",
+      "outputContract": "result-envelope",
+      "produces": [
+        "implementation-plan"
+      ],
+      "requiredCapabilities": [
+        "design.read",
+        "knowledge.read",
+        "work-items.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "design",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "planning"
+      ],
+      "entrypoint": "public",
+      "id": "skill:plan-parity:compare",
+      "intents": [
+        "check-parity",
+        "compare-platforms"
+      ],
+      "kind": "skill",
+      "mode": "compare",
+      "mutation": "none",
+      "name": "plan-parity",
+      "operation": "analyze",
+      "outputContract": "result-envelope",
+      "produces": [
+        "parity-report"
+      ],
+      "requiredCapabilities": [
+        "design.read",
+        "knowledge.read",
+        "workspace.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "request"
+      ],
+      "concerns": [
+        "architecture"
+      ],
+      "cost": "medium",
+      "domains": [
+        "planning"
+      ],
+      "entrypoint": "public",
+      "id": "skill:plan-spec:specify",
+      "intents": [
+        "clarify-requirements",
+        "create-spec"
+      ],
+      "kind": "skill",
+      "mode": "specify",
+      "mutation": "approval-gated",
+      "name": "plan-spec",
+      "operation": "plan",
+      "outputContract": "result-envelope",
+      "produces": [
+        "requirements"
+      ],
+      "requiredCapabilities": [
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "request",
+        "requirements"
+      ],
+      "concerns": [
+        "architecture"
+      ],
+      "cost": "medium",
+      "domains": [
+        "planning"
+      ],
+      "entrypoint": "public",
+      "id": "skill:plan-ticket:draft",
+      "intents": [
+        "draft-tickets",
+        "split-ticket"
+      ],
+      "kind": "skill",
+      "mode": "draft",
+      "mutation": "approval-gated",
+      "name": "plan-ticket",
+      "operation": "plan",
+      "outputContract": "result-envelope",
+      "produces": [
+        "issue"
+      ],
+      "requiredCapabilities": [
+        "work-items.read",
+        "work-items.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "plugin-installation",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety"
+      ],
+      "cost": "medium",
+      "domains": [
+        "utilities"
+      ],
+      "entrypoint": "public",
+      "id": "skill:plugin-force-update:update",
+      "intents": [
+        "refresh-installed-plugin",
+        "update-installed-plugin"
+      ],
+      "kind": "skill",
+      "mode": "update",
+      "mutation": "approval-gated",
+      "name": "plugin-force-update",
+      "operation": "update",
+      "outputContract": "result-envelope",
+      "produces": [
+        "plugin-installation"
+      ],
+      "requiredCapabilities": [
+        "plugin-management.read",
+        "plugin-management.write",
+        "vcs.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "branch",
+        "diff",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "vcs"
+      ],
+      "entrypoint": "public",
+      "id": "skill:pr-branch-size:measure",
+      "intents": [
+        "measure-branch",
+        "review-size"
+      ],
+      "kind": "skill",
+      "mode": "measure",
+      "mutation": "none",
+      "name": "pr-branch-size",
+      "operation": "analyze",
+      "outputContract": "result-envelope",
+      "produces": [
+        "branch-size-report"
+      ],
+      "requiredCapabilities": [
+        "vcs.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "branch",
+        "diff",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "vcs"
+      ],
+      "entrypoint": "public",
+      "id": "skill:pr-ci-check:verify",
+      "intents": [
+        "check-ci",
+        "verify-branch"
+      ],
+      "kind": "skill",
+      "mode": "verify",
+      "mutation": "none",
+      "name": "pr-ci-check",
+      "operation": "verify",
+      "outputContract": "result-envelope",
+      "produces": [
+        "ci-report"
+      ],
+      "requiredCapabilities": [
+        "build.run",
+        "vcs.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "ci-report",
+        "diff",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety"
+      ],
+      "cost": "high",
+      "domains": [
+        "vcs"
+      ],
+      "entrypoint": "public",
+      "id": "skill:pr-ci-fix:fix",
+      "intents": [
+        "fix-ci",
+        "repair-build"
+      ],
+      "kind": "skill",
+      "mode": "fix",
+      "mutation": "approval-gated",
+      "name": "pr-ci-fix",
+      "operation": "implement",
+      "outputContract": "result-envelope",
+      "produces": [
+        "code-change"
+      ],
+      "requiredCapabilities": [
+        "code-host.read",
+        "vcs.read",
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "pull-request",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety"
+      ],
+      "cost": "high",
+      "domains": [
+        "vcs"
+      ],
+      "entrypoint": "public",
+      "id": "skill:pr-comments-fix:fix",
+      "intents": [
+        "fix-review-comments"
+      ],
+      "kind": "skill",
+      "mode": "fix",
+      "mutation": "approval-gated",
+      "name": "pr-comments-fix",
+      "operation": "implement",
+      "outputContract": "result-envelope",
+      "produces": [
+        "code-change"
+      ],
+      "requiredCapabilities": [
+        "code-host.read",
+        "vcs.read",
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "branch",
+        "ci-report",
+        "code-review-report",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "vcs"
+      ],
+      "entrypoint": "public",
+      "id": "skill:pr-pre-push:approve",
+      "intents": [
+        "approve-push",
+        "pre-push-check"
+      ],
+      "kind": "skill",
+      "mode": "approve",
+      "mutation": "approval-gated",
+      "name": "pr-pre-push",
+      "operation": "verify",
+      "outputContract": "result-envelope",
+      "produces": [
+        "push-approval"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "vcs.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "branch",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety"
+      ],
+      "cost": "high",
+      "domains": [
+        "vcs"
+      ],
+      "entrypoint": "public",
+      "id": "skill:pr-raise:publish",
+      "intents": [
+        "publish-pr",
+        "raise-pr"
+      ],
+      "kind": "skill",
+      "mode": "publish",
+      "mutation": "approval-gated",
+      "name": "pr-raise",
+      "operation": "publish",
+      "outputContract": "result-envelope",
+      "produces": [
+        "pull-request"
+      ],
+      "requiredCapabilities": [
+        "build.run",
+        "code-host.write",
+        "vcs.read",
+        "vcs.write",
+        "work-items.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "branch",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety"
+      ],
+      "cost": "medium",
+      "domains": [
+        "vcs"
+      ],
+      "entrypoint": "public",
+      "id": "skill:pr-rebase:rebase",
+      "intents": [
+        "rebase-stack",
+        "restack-branches"
+      ],
+      "kind": "skill",
+      "mode": "rebase",
+      "mutation": "approval-gated",
+      "name": "pr-rebase",
+      "operation": "update",
+      "outputContract": "result-envelope",
+      "produces": [
+        "branch"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "vcs.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "pull-request",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "security"
+      ],
+      "cost": "medium",
+      "domains": [
+        "vcs"
+      ],
+      "entrypoint": "public",
+      "id": "skill:pr-review:review",
+      "intents": [
+        "review-diff",
+        "review-pr"
+      ],
+      "kind": "skill",
+      "mode": "review",
+      "mutation": "approval-gated",
+      "name": "pr-review",
+      "operation": "review",
+      "outputContract": "review-report",
+      "produces": [
+        "code-review-report"
+      ],
+      "requiredCapabilities": [
+        "code-host.read",
+        "code-host.write",
+        "vcs.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "branch",
+        "pull-request",
+        "request"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "cost": "low",
+      "domains": [
+        "vcs"
+      ],
+      "entrypoint": "public",
+      "id": "skill:pr-status:status",
+      "intents": [
+        "pr-status",
+        "stack-status"
+      ],
+      "kind": "skill",
+      "mode": "status",
+      "mutation": "none",
+      "name": "pr-status",
+      "operation": "analyze",
+      "outputContract": "result-envelope",
+      "produces": [
+        "pr-status-report"
+      ],
+      "requiredCapabilities": [
+        "code-host.read",
+        "vcs.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "issue",
+        "pull-request",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety"
+      ],
+      "cost": "medium",
+      "domains": [
+        "vcs"
+      ],
+      "entrypoint": "public",
+      "id": "skill:pr-sync-desc:sync",
+      "intents": [
+        "sync-pr-description"
+      ],
+      "kind": "skill",
+      "mode": "sync",
+      "mutation": "approval-gated",
+      "name": "pr-sync-desc",
+      "operation": "update",
+      "outputContract": "result-envelope",
+      "produces": [
+        "pull-request"
+      ],
+      "requiredCapabilities": [
+        "code-host.read",
+        "code-host.write",
+        "work-items.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "project-context",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety"
+      ],
+      "cost": "medium",
+      "domains": [
+        "projects"
+      ],
+      "entrypoint": "public",
+      "id": "skill:project-status:maintain",
+      "intents": [
+        "maintain-project-status",
+        "status-history"
+      ],
+      "kind": "skill",
+      "mode": "maintain",
+      "mutation": "approval-gated",
+      "name": "project-status",
+      "operation": "update",
+      "outputContract": "result-envelope",
+      "produces": [
+        "engineering-plan",
+        "status-history"
+      ],
+      "requiredCapabilities": [
+        "code-host.read",
+        "knowledge.read",
+        "messaging.read",
+        "work-items.read",
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "project-config",
+        "request"
+      ],
+      "concerns": [
+        "freshness"
+      ],
+      "cost": "medium",
+      "domains": [
+        "projects"
+      ],
+      "entrypoint": "public",
+      "id": "skill:project-tracker:initialize",
+      "intents": [
+        "create-project-tracker"
+      ],
+      "kind": "skill",
+      "mode": "initialize",
+      "mutation": "approval-gated",
+      "name": "project-tracker",
+      "operation": "configure",
+      "outputContract": "result-envelope",
+      "produces": [
+        "tracker-config",
+        "tracker-dashboard",
+        "tracker-snapshot"
+      ],
+      "requiredCapabilities": [
+        "code-host.read",
+        "knowledge.read",
+        "messaging.read",
+        "work-items.read",
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "request",
+        "tracker-snapshot"
+      ],
+      "concerns": [
+        "freshness"
+      ],
+      "cost": "low",
+      "domains": [
+        "projects"
+      ],
+      "entrypoint": "public",
+      "id": "skill:project-tracker:read",
+      "intents": [
+        "initiative-health",
+        "project-context"
+      ],
+      "kind": "skill",
+      "mode": "read",
+      "mutation": "none",
+      "name": "project-tracker",
+      "operation": "analyze",
+      "outputContract": "result-envelope",
+      "produces": [
+        "project-context"
+      ],
+      "requiredCapabilities": [
+        "workspace.read"
+      ],
+      "requiresArtifacts": [
+        "tracker-snapshot"
+      ]
+    },
+    {
+      "accepts": [
+        "request",
+        "tracker-snapshot"
+      ],
+      "concerns": [
+        "freshness"
+      ],
+      "cost": "medium",
+      "domains": [
+        "projects"
+      ],
+      "entrypoint": "public",
+      "id": "skill:project-tracker:refresh",
+      "intents": [
+        "refresh-project-tracker"
+      ],
+      "kind": "skill",
+      "mode": "refresh",
+      "mutation": "approval-gated",
+      "name": "project-tracker",
+      "operation": "update",
+      "outputContract": "result-envelope",
+      "produces": [
+        "tracker-dashboard",
+        "tracker-snapshot"
+      ],
+      "requiredCapabilities": [
+        "code-host.read",
+        "knowledge.read",
+        "messaging.read",
+        "work-items.read",
+        "workspace.write"
+      ],
+      "requiresArtifacts": [
+        "tracker-snapshot"
+      ]
+    },
+    {
+      "accepts": [
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety"
+      ],
+      "cost": "medium",
+      "domains": [
+        "utilities"
+      ],
+      "entrypoint": "public",
+      "id": "skill:setup:global-guidance",
+      "intents": [
+        "link-global-guidance"
+      ],
+      "kind": "skill",
+      "mode": "global-guidance",
+      "mutation": "approval-gated",
+      "name": "setup",
+      "operation": "configure",
+      "outputContract": "result-envelope",
+      "produces": [
+        "guidance-link"
+      ],
+      "requiredCapabilities": [
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety"
+      ],
+      "cost": "medium",
+      "domains": [
+        "utilities"
+      ],
+      "entrypoint": "public",
+      "id": "skill:setup:project",
+      "intents": [
+        "configure-project"
+      ],
+      "kind": "skill",
+      "mode": "project",
+      "mutation": "approval-gated",
+      "name": "setup",
+      "operation": "configure",
+      "outputContract": "result-envelope",
+      "produces": [
+        "project-config"
+      ],
+      "requiredCapabilities": [
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "diff",
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "tests"
+      ],
+      "cost": "low",
+      "domains": [
+        "testing"
+      ],
+      "entrypoint": "public",
+      "id": "skill:test-improve:audit",
+      "intents": [
+        "audit-tests",
+        "find-test-gaps"
+      ],
+      "kind": "skill",
+      "mode": "audit",
+      "mutation": "none",
+      "name": "test-improve",
+      "operation": "analyze",
+      "outputContract": "result-envelope",
+      "produces": [
+        "test-report"
+      ],
+      "requiredCapabilities": [
+        "build.run",
+        "vcs.read"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
+        "repository",
+        "request",
+        "test-report"
+      ],
+      "concerns": [
+        "tests"
+      ],
+      "cost": "high",
+      "domains": [
+        "testing"
+      ],
+      "entrypoint": "public",
+      "id": "skill:test-improve:implement",
+      "intents": [
+        "improve-tests",
+        "write-tests"
+      ],
+      "kind": "skill",
+      "mode": "implement",
+      "mutation": "approval-gated",
+      "name": "test-improve",
+      "operation": "implement",
+      "outputContract": "result-envelope",
+      "produces": [
+        "code-change"
+      ],
+      "requiredCapabilities": [
+        "build.run",
+        "vcs.read",
+        "workspace.write"
+      ],
+      "requiresArtifacts": [
+        "test-report"
+      ]
+    },
+    {
+      "accepts": [
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety"
+      ],
+      "cost": "medium",
+      "domains": [
+        "utilities"
+      ],
+      "entrypoint": "public",
+      "id": "skill:treehouse:manage",
+      "intents": [
+        "isolate-work",
+        "manage-worktrees"
+      ],
+      "kind": "skill",
+      "mode": "manage",
+      "mutation": "approval-gated",
+      "name": "treehouse",
+      "operation": "configure",
+      "outputContract": "result-envelope",
+      "produces": [
+        "worktree"
+      ],
+      "requiredCapabilities": [
+        "vcs.read",
+        "vcs.write",
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    }
+  ],
+  "pluginVersion": "3.0.1",
+  "schemaVersion": 1
+}

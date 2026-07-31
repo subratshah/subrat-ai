@@ -17,6 +17,5 @@ description: Draft a work-item-backed pull-request description and update it onl
 
 ## Rules
 
-- Never update a pull request without before/after review and approval.
 - If the source changes after approval, show a new proposal.
 - Never erase valuable existing content silently.
