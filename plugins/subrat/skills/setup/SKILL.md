@@ -37,7 +37,7 @@ Ask one field at a time; accept blank/skip. Use this table for context and valid
 | Field | Used by | Default or format |
 |---|---|---|
 | Jira project key | `daily-standup`, `pr-sync-desc` | Ticket prefix, e.g. `KAMIKAZE` |
-| Jira cloud ID | Jira/Confluence workflows | `your-org.atlassian.net` or instance hostname |
+| Jira cloud ID | Jira/Confluence workflows | Hostname; use the default from `../../references/project-config.md` when omitted |
 | Slack standup channel ID | `daily-standup` | Slack channel ID, usually `C…` |
 | GitHub reviewer | `pr-raise` | Username; optional |
 | Branch prefix | PR workflows | e.g. `feature/`; optional |
@@ -55,7 +55,7 @@ Create `.claude/project-config.md` with all provided values. Omit any fields the
 ```markdown
 # subrat plugin config — auto-managed, edit directly to update values
 jira_project_key: <value>
-jira_cloud_id: <value or your-org.atlassian.net>
+jira_cloud_id: <value or project-config default>
 slack_standup_channel_id: <value>
 github_reviewer: <value>
 android_gradle_path: <value or repo root>
