@@ -2,6 +2,22 @@
 
 Agent-agnostic engineering workflows with one canonical skill body per capability.
 
+## Start with Captain
+
+Ask `captain` for an outcome when you do not already know which workflow to use. It discovers the
+smallest safe route from the current catalog instead of relying on a fixed skill-name decision
+table. Invoke a specific skill directly when you already know the workflow you need.
+
+Captain previews its selected route and approval gate, then labels the verified result and any
+uninvoked suggestions. The canonical formats live in the
+[routing contract](references/routing-contract.md) and
+[result contract](references/result-contract.md). Add `--trace` to expand the routing decision;
+trace output excludes secrets and raw external content.
+
+Use `fleet` directly for complex delivery that needs multiple isolated `ship` and `scout`
+workstreams under one user-approved gate. It remains the multi-workstream coordinator, not the
+default entry point for a single outcome.
+
 ## Skills
 
 <!-- BEGIN GENERATED:SKILL-CATALOG -->
@@ -39,10 +55,8 @@ _Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run 
 
 | Skill | Purpose |
 |---|---|
-| `project-ask` | Route engineering-management questions to the most relevant project workflow. |
-| `project-snapshot` | Give a point-in-time delivery-health briefing for one initiative. |
 | `project-status` | Maintain an initiative status history, delta report, and engineering plan. |
-| `project-tracker` | Build a browsable HTML command center for one initiative from live sources. |
+| `project-tracker` | Read or maintain a browsable initiative command center from configured sources. |
 
 ### Delivery
 
@@ -64,10 +78,12 @@ _Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run 
 
 | Skill | Purpose |
 |---|---|
+| `captain` | Discover and execute the smallest safe capability route for a user request. |
 | `parallel-agents` | Partition independent work across subagents with disjoint ownership and live progress. |
 | `fleet` | Run isolated ship and scout workstreams under a user-approved delivery gate. |
 | `treehouse` | Acquire, release, and reuse pooled worktrees for isolated concurrent tasks. |
 | `setup` | Initialize project configuration or link two existing global guidance files. |
+| `plugin-force-update` | Refresh the local Subrat marketplace snapshots and installed plugin in supported hosts. |
 | `help` | List the plugin skills by workflow family and explain how to invoke them. |
 | `btw` | Run an explicit aside in a non-blocking sidecar while the primary task continues. |
 
@@ -77,7 +93,14 @@ _Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run 
 
 - `skills/<name>/SKILL.md` is the only workflow implementation.
 - Host manifests expose that directory through native discovery.
-- `skill-catalog.json` supplies public names, outcomes, capabilities, mutation policy, and eval locations. Static checks validate structure and fixture coverage; runtime behavior depends on the host driver.
+- `skill-catalog.json` uses catalog schema v2 to describe public skills and their capability modes:
+  accepted inputs, produced artifacts, required capabilities, mutation policy, cost, domains, and
+  concerns.
+- The generated `routing-index.json` projects catalog v2 skill modes and read-only agent modes into
+  the runtime discovery source. Captain filters and ranks that current index dynamically; adding or
+  changing a catalog capability does not require a hand-written route table.
+- Static checks validate catalog structure, generated discovery artifacts, and fixture coverage;
+  runtime execution still depends on the host driver and available capabilities.
 - `agents/` remains the specialist-agent root for this release.
 - `references/tool-fallbacks.md` defines honest degradation when an external capability is unavailable.
 
@@ -92,9 +115,12 @@ The `setup` skill may create one mutually exclusive link between two existing su
 ```bash
 python3 scripts/plugin_maintenance.py check
 python3 scripts/plugin_maintenance.py docs --write
+python3 scripts/plugin_maintenance.py version --write
 ```
 
-The maintenance script is the sole writer for marked skill tables in this file and the `help` skill. `VERSION` is authoritative for release `3.0.0`; the root `CHANGELOG.md` records the breaking migration.
+The maintenance script is the sole writer for marked skill tables in this file and the `help` skill.
+`VERSION` is the only authored current version. The version writer projects it into required host
+manifests and generated routing metadata; the root `CHANGELOG.md` stores the release history.
 
 ## Requirements
 

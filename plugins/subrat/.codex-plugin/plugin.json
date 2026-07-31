@@ -1,6 +1,6 @@
 {
   "name": "subrat",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Engineering workflows for planning, pull requests, delivery tracking, and testing.",
   "author": {
     "name": "Subrat Shah"
@@ -28,9 +28,7 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Configure this project or link supported global guidance.",
-      "Review this pull request without making changes.",
-      "Plan implementation for this ticket."
+      "Ask Captain to route this request through the smallest safe Subrat workflow."
     ],
     "brandColor": "#2563EB"
   }

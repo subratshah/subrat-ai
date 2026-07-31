@@ -53,3 +53,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - Convert commands into canonical skills *(skills)*
+
+## [3.0.1] - 2026-07-31
+
+### Added
+- Add dynamic Captain capability routing *(captain)*
+- Add force-update workflow and host guidance *(plugin-force-update)*
+
+### Fixed
+- Harden contracts, catalog, evals, and agent guidance *(skills)*
+
+### Changed
+- Add reusable specialist contracts *(agents)*
+- Consolidate context in project tracker *(projects)*
