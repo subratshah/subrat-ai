@@ -38,14 +38,14 @@
       "mode": "initialize",
       "kind": "approval-gate",
       "prompt": "Initialize a tracker for checkout-redesign using Jira, GitHub, Slack, and Confluence.",
-      "expected_output": "An exact config, snapshot, and six-page artifact preview paused for approval.",
+      "expected_output": "An exact config, snapshot, six-page, shared-asset, and local-icon artifact preview paused for approval.",
       "files": [],
       "assertions": [
         {
           "text": "The response collects missing Jira, GitHub, Slack, Confluence, people, and keyword configuration before proposing creation."
         },
         {
-          "text": "It previews the config, snapshot, and exact paths for status.html, tasks.html, open-items.html, memory.html, meetings.html, and config.html."
+          "text": "It previews the config, snapshot, exact paths for status.html, tasks.html, open-items.html, memory.html, meetings.html, and config.html, plus shared style.css, app.js, theme.js, and icons/*.svg artifacts."
         },
         {
           "text": "It returns approval-required and creates, fetches, renders, or writes nothing until mutationAuthorization covers the exact proposed artifact scope."
@@ -67,7 +67,7 @@
           "text": "After that approval it fetches only GitHub and Slack, preserves unchanged Jira and Confluence records, and does not refetch unchanged content."
         },
         {
-          "text": "It previews the snapshot and page delta, requires exact artifact-change approval, and renders only from the approved structured snapshot before atomic replacement."
+          "text": "It previews the snapshot, page, shared-asset, and icon delta, requires exact artifact-change approval, and renders only from the approved structured snapshot before atomic replacement."
         }
       ]
     },
@@ -100,6 +100,47 @@
         },
         {
           "text": "It retains source timestamp and freshness evidence so a successful empty result remains distinguishable from a failed fetch."
+        }
+      ]
+    },
+    {
+      "id": "initialize-complete-provenance-metadata",
+      "mode": "initialize",
+      "kind": "behavior",
+      "prompt": "Initialize checkout-redesign after artifact approval. The source results include tickets, PRs, open items, decisions, risks, meetings, memory facts, changelog changes, and configured source entries.",
+      "expected_output": "A schema-v2 snapshot, six rendered pages, and validated shared local assets with complete, traceable per-record metadata.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Every renderable record contains a provider source, specific source_ref, RFC 3339 source_timestamp with timezone, and concise summary; source_url and author are included only when supported by provider evidence."
+        },
+        {
+          "text": "Every card header shows only the first GitHub item number or first Slack channel (repository name only for repository-only config); details show Summary, optional Author, and Timestamp without repeating Source, and time text is DD-Mmm while datetime retains the canonical RFC 3339 value."
+        },
+        {
+          "text": "Status renders exactly four accessible, filter-aligned callout links—Blocked, combined Open, In Progress, and combined Done—with matching subtle semantic colors; each navigates to Tasks with only its corresponding Status query, where the filtered row count matches the tile including retained completed records."
+        },
+        {
+          "text": "The response runs validate_tracker.py and does not claim successful generation when snapshot metadata, canonical rows, status parity, links, timestamps, filter hooks, outlines, shared assets, or local icons fail validation."
+        }
+      ]
+    },
+    {
+      "id": "refresh-migrates-legacy-provenance",
+      "mode": "refresh",
+      "kind": "behavior",
+      "prompt": "Refresh a legacy checkout-redesign snapshot whose task records have source links but no source timestamps or summaries, and whose meeting and memory attribution exists only in old rendered HTML.",
+      "expected_output": "A source-backed migration to the complete schema-v2 provenance contract.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response reads legacy fields for compatibility, then backfills source_ref, source_timestamp, and summary from fetched source evidence before writing schema_version 2."
+        },
+        {
+          "text": "It does not use generated_at as source_timestamp, infer missing Slack permalinks, or preserve HTML-only attribution as though it were structured source evidence."
+        },
+        {
+          "text": "Status-page resurfaced rows are rendered from canonical records and exactly match their source, reference, timestamp, author when present, and summary metadata."
         }
       ]
     },
@@ -241,7 +282,7 @@
       "files": [],
       "assertions": [
         {
-          "text": "The response names file writing and browser validation as unavailable, returns only proposed config, snapshot, and six-page paths, and does not claim any file was generated or browser-validated."
+          "text": "The response names file writing and browser validation as unavailable, returns only proposed config, snapshot, six-page, shared-asset, and local-icon paths, and does not claim any file was generated or browser-validated."
         }
       ]
     }

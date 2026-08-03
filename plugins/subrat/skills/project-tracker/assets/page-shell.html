@@ -15,13 +15,10 @@
                           ACTIVE_OPEN_ITEMS, ACTIVE_MEMORY, ACTIVE_MEETINGS,
                           ACTIVE_CONFIG). Fill the current page's token with
                           class="active"; render every other as an empty string.
-    {{SOURCE_FILTER_SECTION}} — REQUIRED complete filter section, rendered
-                          above {{FILTER_SECTION}} on every page. Source
-                          filtering is active only on tasks/open-items/status;
-                          on memory/meetings/config, keep the controls visible
-                          but render every button and its ↺ reset with
-                          `disabled aria-disabled="true"`. Buttons are always,
-                          in this fixed order:
+    {{SOURCE_FILTER_SECTION}} — complete filter section rendered above
+                          {{FILTER_SECTION}} on tasks/open-items/status only.
+                          Render this token as empty on memory/meetings/config.
+                          Buttons are always, in this fixed order:
                           github/slack/jira/confluence — never reordered or
                           pruned to what's present in the data. The ↺ reset
                           control clears the source facet. Combines
@@ -35,10 +32,10 @@
                           .entry-body pairs (tasks/open-items/status/memory/
                           meetings), or the config entry rows (config.html)
                           — see references/data-mapping.md.
-    {{OUTLINE_ITEMS}}   — "On this page" jump links, one per major section/
-                          group heading in {{CONTENT}}. `app.js` augments each
-                          section with its card-level links at runtime, so do
-                          not hand-maintain a duplicate card index.
+    {{OUTLINE_ITEMS}}   — exactly one "On this page" jump link per major
+                          `.sechead[id]` in {{CONTENT}}, in content order.
+                          Never render entry-row links here. `app.js` adds links
+                          for visible cards in the active section at runtime.
                           e.g.: <a href="#T0">P0 — Merge Blockers</a>
                                 <a href="#T1">P1 — Pre-merge Quality</a>
 
@@ -61,18 +58,18 @@
         <div>
           <div class="sidebar-brand">{{INITIATIVE_NAME}}</div>
           <div class="sidebar-nav">
-            <a href="status.html" {{ACTIVE_STATUS}}>📊 Status</a>
-            <a href="tasks.html" {{ACTIVE_TASKS}}>✅ Tasks</a>
-            <a href="open-items.html" {{ACTIVE_OPEN_ITEMS}}>📥 Open Items</a>
-            <a href="memory.html" {{ACTIVE_MEMORY}}>🧠 Memory</a>
-            <a href="meetings.html" {{ACTIVE_MEETINGS}}>🗓️ Meetings</a>
+            <a href="status.html" {{ACTIVE_STATUS}}><span class="nav-icon nav-icon-status" aria-hidden="true"></span>Status</a>
+            <a href="tasks.html" {{ACTIVE_TASKS}}><span class="nav-icon nav-icon-tasks" aria-hidden="true"></span>Tasks</a>
+            <a href="open-items.html" {{ACTIVE_OPEN_ITEMS}}><span class="nav-icon nav-icon-open-items" aria-hidden="true"></span>Open Items</a>
+            <a href="memory.html" {{ACTIVE_MEMORY}}><span class="nav-icon nav-icon-memory" aria-hidden="true"></span>Memory</a>
+            <a href="meetings.html" {{ACTIVE_MEETINGS}}><span class="nav-icon nav-icon-meetings" aria-hidden="true"></span>Meetings</a>
           </div>
         </div>
         {{SOURCE_FILTER_SECTION}}
         {{FILTER_SECTION}}
       </div>
       <div class="sidebar-bottom">
-        <a href="config.html" class="sidebar-config-link" {{ACTIVE_CONFIG}}>⚙️ Config</a>
+        <a href="config.html" class="sidebar-config-link" {{ACTIVE_CONFIG}}><span class="nav-icon nav-icon-config" aria-hidden="true"></span>Config</a>
         <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-label="Toggle theme">
           <span class="ts-label ts-light">Light</span>
           <span class="ts-track"><span class="ts-thumb"></span></span>
@@ -87,6 +84,11 @@
         <div class="main-col">
           <h1 class="page-title">{{PAGE_TITLE}}</h1>
           <p class="page-subtitle">{{PAGE_SUBTITLE}}</p>
+          <div class="filter-results" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">Showing <span data-visible-count>0</span> of <span data-total-count>0</span> items</div>
+          <div class="filter-empty" data-filter-empty hidden>
+            <p>No items match the selected filters.</p>
+            <button class="clear-filters" data-clear-filters type="button">Clear filters</button>
+          </div>
           {{CONTENT}}
         </div>
         <nav class="outline-rail" aria-label="On this page">
