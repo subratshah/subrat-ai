@@ -62,6 +62,7 @@ _Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run 
 |---|---|
 | `daily-standup` | Draft a daily standup from work items, code reviews, messages, and knowledge activity. |
 | `dd-dashboard-check` | Compare current service health with a baseline and draft a shareable health card. |
+| `ship` | Deliver one approved cohesive repository change through verification, one repair pass, and a local commit. |
 
 ### Quality
 
@@ -77,9 +78,9 @@ _Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run 
 
 | Skill | Purpose |
 |---|---|
-| `captain` | Discover and execute the smallest safe capability route for a user request. |
-| `parallel-agents` | Partition independent work across subagents with disjoint ownership and live progress. |
-| `fleet` | Run isolated ship and scout workstreams under a user-approved delivery gate. |
+| `captain` | Coordinate an engineering outcome through the smallest safe Subrat workflow. |
+| `parallel-agents` | Partition independent work across subagents with disjoint ownership, dependency-ready scheduling, and live progress. |
+| `fleet` | Run two or more independent Ship and scout workstreams under a user-approved delivery gate, then integrate and verify their combined local result. |
 | `treehouse` | Acquire, release, and reuse pooled worktrees for isolated concurrent tasks. |
 | `setup` | Initialize project configuration or link two existing global guidance files. |
 | `plugin-force-update` | Refresh the local Subrat marketplace snapshots and installed plugin in supported hosts. |

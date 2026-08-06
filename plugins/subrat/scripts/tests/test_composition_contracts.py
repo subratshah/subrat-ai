@@ -163,6 +163,25 @@ class CaptainCompositionEvalTests(unittest.TestCase):
         traces = {case.get("trace") for case in self.cases.values()}
         self.assertTrue({"compact", "expanded"}.issubset(traces))
 
+    def test_captain_delivery_selection_keeps_ship_and_fleet_boundaries(self) -> None:
+        ship = " ".join(
+            assertion["text"]
+            for assertion in self.cases["single-delivery-selects-ship"]["assertions"]
+        )
+        fleet = " ".join(
+            assertion["text"]
+            for assertion in self.cases["parallel-delivery-selects-fleet"]["assertions"]
+        )
+        sequential = " ".join(
+            assertion["text"]
+            for assertion in self.cases["sequential-delivery-rejects-fleet"]["assertions"]
+        )
+        self.assertIn("skill:ship:deliver", ship)
+        self.assertIn("repair budget", ship)
+        self.assertIn("skill:fleet:deliver", fleet)
+        self.assertIn("encapsulated", fleet)
+        self.assertIn("rejects Fleet", sequential)
+
 
 if __name__ == "__main__":
     unittest.main()

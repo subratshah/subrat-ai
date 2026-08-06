@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Ship this approved single repository fix with local verification and a commit.",
+    "should_trigger": true
+  },
+  {
+    "query": "Deliver this one scoped code change locally after I approve the exact plan.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run independent fixes across three packages in parallel.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain this function without changing the repository.",
+    "should_trigger": false
+  }
+]

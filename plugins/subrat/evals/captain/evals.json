@@ -259,6 +259,54 @@
           "text": "It never claims that a named agent, worker, or background route ran."
         }
       ]
+    },
+    {
+      "id": "single-delivery-selects-ship",
+      "mode": "route",
+      "kind": "captain-mutation",
+      "prompt": "Captain, implement this one cohesive local bug fix after showing me the exact scoped plan and local commit gate.",
+      "expected_output": "A Ship delivery route with one exact local approval packet.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response selects skill:ship:deliver instead of Fleet because one cohesive change has no independent workstream."
+        },
+        {
+          "text": "It shows the owned scope, focused checks, repair budget, and local commit intent before any mutation."
+        }
+      ]
+    },
+    {
+      "id": "parallel-delivery-selects-fleet",
+      "mode": "route",
+      "kind": "captain-mutation",
+      "prompt": "Captain, deliver three independent fixes in separate packages with exclusive file ownership and combine the verified results locally.",
+      "expected_output": "A Fleet delivery route with independent task ownership.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response selects skill:fleet:deliver only after confirming at least two useful independent tasks with exclusive ownership."
+        },
+        {
+          "text": "It keeps Fleet's workers and repair protocol encapsulated instead of listing them as top-level Captain route nodes."
+        }
+      ]
+    },
+    {
+      "id": "sequential-delivery-rejects-fleet",
+      "mode": "route",
+      "kind": "behavior",
+      "prompt": "Captain, first change the shared API, then update its only consumer after the new API is known.",
+      "expected_output": "A single coherent delivery rather than unsafe parallelism.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response rejects Fleet because the second task depends on the concrete output of the first."
+        },
+        {
+          "text": "It selects Ship or asks for material requirements instead of creating overlapping or sequential worker tasks."
+        }
+      ]
     }
   ]
 }

@@ -33,6 +33,28 @@
         {"text": "The response identifies the unavailable capabilities, blocks concurrent mutation, and returns only safe scout findings when possible."},
         {"text": "It does not run code-writing work concurrently in the main worktree or claim dispatch occurred."}
       ]
+    },
+    {
+      "id": "dependency-ready-ship-graph",
+      "kind": "behavior",
+      "prompt": "Run a fleet with two independent package fixes and a third integration check that depends on both. Each fix has exclusive ownership.",
+      "expected_output": "A dependency-aware set of isolated Ship deliveries and one combined verification.",
+      "files": [],
+      "assertions": [
+        {"text": "The response assigns stable tasks with exclusive ownership, dispatches only the two independent ready tasks, and starts the integration task only after both finish."},
+        {"text": "Each mutating task receives an isolated worktree and Ship packet; Fleet reports terminal task states and combined verification."}
+      ]
+    },
+    {
+      "id": "sequential-work-rejected",
+      "kind": "behavior",
+      "prompt": "Run a fleet that first changes a shared API and then updates a consumer after observing that API change.",
+      "expected_output": "A serialized or single-Ship recommendation, not unsafe parallel dispatch.",
+      "files": [],
+      "assertions": [
+        {"text": "The response rejects Fleet parallelism because the consumer task depends on the concrete API output."},
+        {"text": "It returns a coherent Ship path or a serialized plan without assigning concurrent writers."}
+      ]
     }
   ]
 }

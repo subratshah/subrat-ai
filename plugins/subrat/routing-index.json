@@ -1820,6 +1820,43 @@
     },
     {
       "accepts": [
+        "repository",
+        "request"
+      ],
+      "concerns": [
+        "correctness",
+        "mutation-safety",
+        "tests"
+      ],
+      "cost": "high",
+      "domains": [
+        "delivery"
+      ],
+      "entrypoint": "public",
+      "id": "skill:ship:deliver",
+      "intents": [
+        "deliver-change",
+        "ship-task"
+      ],
+      "kind": "skill",
+      "mode": "deliver",
+      "mutation": "approval-gated",
+      "name": "ship",
+      "operation": "implement",
+      "outputContract": "result-envelope",
+      "produces": [
+        "code-change"
+      ],
+      "requiredCapabilities": [
+        "build.run",
+        "vcs.read",
+        "vcs.write",
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
+    },
+    {
+      "accepts": [
         "diff",
         "repository",
         "request"
