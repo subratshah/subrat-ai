@@ -8,3 +8,4 @@ __pycache__/
 .copilot
 
 plugins/subrat/mcp/servers.local.json
+.worktrees/
