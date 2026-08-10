@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request or local diff. Coordinate one stack specialist plus qualifying QA or analytics lenses, then return one evidence-based, intensity-gated review.
+description: Review a pull request or local diff with needed specialist lenses and evidence-based findings.
 ---
 
 # Pull-request review
@@ -23,8 +23,8 @@ description: Review a pull request or local diff. Coordinate one stack specialis
 ## Specialist review
 
 1. Route by changed-file stack to exactly one domain specialist: Android, iOS, frontend, backend, agent/plugin, or general.
-2. Add QA and analytics only when their concern signals match.
-3. Delegate disjoint, read-only workstreams when available. Workers return only the candidate packet in `../../references/review-contract.md`; they never notify, seek approval, or stage GitHub work.
+2. Add analytics only when its concern signals match.
+3. Delegate disjoint, read-only workstreams when available. Use the optional lenses in `references/lenses/`; workers return only the candidate packet in `../../references/review-contract.md`; they never notify, seek approval, or stage GitHub work.
 4. Fan in packets, confidence-score and suppress ineligible candidates, then assign final severity and synthesize one review.
 5. If delegation is unavailable, run the same lenses sequentially and state that fallback.
 

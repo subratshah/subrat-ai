@@ -1,7 +1,7 @@
 # Four-Source Parallel Fetch
 
 Referenced by: `daily-standup`, `project-status`, `project-tracker:initialize`,
-`project-tracker:refresh`, and `engg-manager:live-synthesis`.
+`project-tracker:refresh`.
 
 Referencing workflows pull data from Jira, Confluence, Slack, and GitHub. This file defines the
 shared concurrency, source selection, and de-duplication rules; each workflow supplies its own

@@ -25,20 +25,7 @@ rubric is ever active per review; the other specialists are never invoked in the
 
 ## Concern lenses (additive, not part of stack routing)
 
-Testing and analytics are **cross-cutting concerns, not stacks** — this scan runs
-*independently of* and *in addition to* the exactly-one stack pick above; it never replaces
-it. Scan the same changed-file list (and the diff body) for these signals and flag any that
-match:
-
-| Signal in changed files / diff | Additive lens |
-|---|---|
-| `src/test/`, `src/androidTest/`, `__tests__/`, `*Test.kt`/`*Tests.kt`/`*Test.java`, `*Tests.swift`, `*.test.ts(x)`/`*.spec.ts(x)`, `test_*.py`, `*_test.go` | `qa-staff` |
-| `*Analytics*`/`*Tracking*`/`*Tracker*`/`*Event*` classes, `analytics/`/`tracking/` directories, or added tracking calls (`.track(`, `logEvent(`, `analytics.`) | `analytics-staff` |
-
-Zero, one, or both may flag. Each flagged lens runs as an **additional specialist concern
-reviewer** carrying its **own** rubric (`qa-staff`'s test-quality rubric / `analytics-staff`'s
-instrumentation rubric), not the stack rubric — its findings merge into the single synthesis
-pass. If neither signal matches, only the one stack specialist runs.
+Analytics is a cross-cutting concern. Scan the same changed-file list and diff for analytics/tracking changes; when found, add the `analytics-staff` lens alongside the one stack pick.
 
 ## Expertise applied (routed)
 - **android-staff** — Clean Architecture, MVVM, Jetpack Compose, Coroutines/Flow, Gradle/module design
@@ -47,5 +34,4 @@ pass. If neither signal matches, only the one stack specialist runs.
 - **backend-staff** — Python/Java/Go services, Clean Architecture layering, API contracts, data safety
 - **ai-staff** — Claude Code plugin/skill/agent authoring, prompt engineering, eval design
 - **general-staff** — Rust, API-contract specs, infra/config, and docs review; generalist fallback for mixed/unmatched diffs
-- **qa-staff** *(additive concern lens)* — test strategy/quality: test design, assertion strength, mocking discipline, flakiness, instrumentation/UI-test gaps
-- **analytics-staff** *(additive concern lens)* — event/instrumentation correctness, schema/naming consistency, wiring, NoOp completeness, PII, and Android↔iOS↔spec parity
+- **analytics-staff** *(additive concern lens)* — event correctness, schema, wiring, NoOp completeness, privacy, and parity

@@ -35,6 +35,20 @@ When the `claude-mem` MCP tools are available:
 - Treat retrieved memory as historical context and verify it against the current files before changing code.
 - Native Claude and Codex hooks capture new work automatically. Other agents may read the shared memory through MCP; do not claim automatic capture unless their host has lifecycle hooks configured.
 
+## Multi-agent handoff
+
+For work spanning agent sessions, use the existing `.agents/tasks/<task>.md` file
+as the live baton.
+
+- Before work, read the task, claim one bounded action under `## Actions`, and
+  record its owner.
+- Before yielding, record changed paths, validation, decisions, blockers, and
+  exactly one next action.
+- A successor resumes from the task file, not chat history. Archive the task
+  only when no next action remains.
+- Use existing plans for multi-step decisions; do not create new coordination
+  directories.
+
 ## Commit strategy
 
 - Prefer the fewest logical, independently reviewable and revertible commits.

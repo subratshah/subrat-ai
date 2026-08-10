@@ -117,8 +117,6 @@ No installer may copy or wrap skill bodies, expose the removed command surface, 
 | GitHub Copilot | Registered skills directory | Existing profiles require host-runtime certification | Native skill registration |
 | Zed Agent      | Native `~/.agents/skills` links | Zed-native; external threads use their host config | Live |
 
-All MCP-dependent workflows additionally require the relevant host MCP server and credentials.
-
 ## Setup and local development
 
 Bootstrap without prior skill discovery by running:

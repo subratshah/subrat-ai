@@ -1,13 +1,15 @@
-# Specialist agent contract
+# Specialist lens contract
 
-Specialist agents are bounded, read-only workers. A caller selects one declared mode and supplies
-an `AgentRequest v1`; the worker applies its existing domain rubric and returns one `WorkerResult
-v1`. The caller owns routing, user-facing synthesis, approvals, mutations, and external delivery.
+Specialist profiles are optional, read-only lenses. A skill or capable model may select a useful lens
+for bounded analysis; the lens never becomes a route node or owns user-facing work, approval,
+mutation, or external delivery.
+
+Applicable repository guidance and host hooks override every lens default.
 
 ## AgentRequest v1
 
 ```yaml
-mode: <declared catalog mode>
+mode: <declared lens mode>
 goal: <bounded outcome>
 scope: <owned files or evidence>
 artifacts: {}
