@@ -66,3 +66,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - Add reusable specialist contracts *(agents)*
 - Consolidate context in project tracker *(projects)*
+
+## [3.1.0] - 2026-08-10
+
+### Added
+- Add verification skill *(second-opinion)*
+- Redesign and validate dashboard *(project-tracker)*
+- Support multi-mode browser plan review *(plan-in-html)*
+- Add delivery orchestration *(captain)*
+- Make agent-agnostic discovery and host setup *(discovery)*
+
+### Changed
+- Make shared state host-neutral *(agent-guidance)*
+- Remove routing graph and consolidate discovery metadata *(catalog)*
