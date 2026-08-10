@@ -79,3 +79,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - Make shared state host-neutral *(agent-guidance)*
 - Remove routing graph and consolidate discovery metadata *(catalog)*
+
+## [3.1.1] - 2026-08-10
+
+### Changed
+- Add specialist review lenses, skill reference contracts, and agent handoff guidance *(agents)*
