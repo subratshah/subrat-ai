@@ -45,9 +45,9 @@ _Generated from `skills/*/SKILL.md`; run `plugin_maintenance.py docs --write` af
 
 | Skill | Purpose |
 |---|---|
-| `plan-in-html` | Create a local interactive review artifact for structured Markdown plans and decisions. |
 | `plan-execution` | Turn requirements and designs into durable execution context for future sessions. |
-| `plan-handoff` | Write a concise session handoff with decisions, state, and next actions. |
+| `plan-handoff` | Update the live task plan with decisions, state, and next actions. |
+| `plan-in-html` | Create a local interactive review artifact for structured Markdown plans and decisions. |
 | `plan-lld` | Resolve requirement gaps and produce a low-level design before implementation. |
 | `plan-parity` | Compare platform implementations, designs, and requirements to identify parity gaps. |
 | `plan-spec` | Interview the user and write a decision-complete feature specification. |
@@ -81,7 +81,7 @@ _Generated from `skills/*/SKILL.md`; run `plugin_maintenance.py docs --write` af
 
 | Skill | Purpose |
 |---|---|
-| `btw` | Run an explicit aside in a non-blocking sidecar while the primary task continues. |
+| `btw` | Run a small, explicit read or write task in the background while the primary task continues. Use when the user says "BTW" or asks for a non-blocking aside that must not take over or interrupt the current task. |
 | `captain` | Route an engineering request to the smallest safe Subrat workflow. |
 | `fleet` | Coordinate two or more approved delivery tasks and verify their combined local result. |
 | `help` | List the plugin skills by workflow family and explain how to invoke them. |
@@ -142,13 +142,13 @@ plugins/subrat/skills/setup/scripts/setup-guidance.sh host-status plugins/subrat
 ```
 
 For live local development, run `local-hosts plugins/subrat YYYY-MM-DD --approved`. It creates the
+Cursor local-plugin and native `~/.cursor/skills` links, and re-adds Codex from its local
 marketplace snapshot. Claude and Copilot support one-shot sessions with `--plugin-dir plugins/subrat`.
 Cursor uses symlinks, not copied skill bodies, because its CLI does not register plugin-bundled skills. Codex has no live-link mode and requires a
 marketplace refresh after changes.
 Zed Agent reads the same canonical skills through live `~/.agents/skills` symlinks.
 
-manifest and `skills/` directory at the extension root, while the canonical plugin lives in a
-repository subdirectory. This avoids a second copied skill tree.
+GitHub distribution uses the repository marketplaces for Claude, Codex, Cursor, and Copilot.
 
 ### Host commands
 
@@ -173,6 +173,10 @@ python3 scripts/plugin_maintenance.py version --write
 The maintenance script is the sole writer for marked skill tables in this file and the `help` skill.
 `VERSION` is the only authored current version. The version writer projects it into required host
 manifests; the root `CHANGELOG.md` stores the release history.
+
+## Release history
+
+Read the version-by-version notes in [CHANGELOG.md](CHANGELOG.md).
 
 ## Requirements
 

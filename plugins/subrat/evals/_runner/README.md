@@ -1,5 +1,7 @@
 # Evaluation runner
 
+Fixture and workflow changes are recorded in the plugin [release history](../../../CHANGELOG.md).
+
 The runner has two distinct modes:
 
 - `check` runs structural checks only: catalog shape, fixture coverage, generated docs, and static consistency. Every skill needs concrete behavior assertions plus positive and negative trigger boundaries; approval-gated and externally dependent skills also need their relevant safety cases. It does not invoke an agent or prove host runtime behavior.

@@ -21,6 +21,7 @@ Accept a Jira ticket, requirements file, or user-supplied requirements. Load rel
 6. Draft the LLD with Overview, Scope, Architecture Impact, Module Changes, Detailed Component Design, Data Flow, Dependency Injection, API Compatibility, Test Plan, Rollout, Open Questions, and Effort Summary.
 7. Present the draft and resolve remaining decisions.
 8. After approval, write `.agents/agent-memory/lld/<feature-name>.md`.
+9. Render that file to HTML by following `../plan-in-html/references/invoke-from-other-skills.md`, using the `lld` slug prefix. A validation failure blocks reporting the render as done.
 
 ## Quality bar
 

@@ -26,6 +26,7 @@
       "files": [],
       "assertions": [
         {
+          "text": "The response preflights the VERSION value, remote main revision, and current Claude and Codex installations."
         },
         {
           "text": "It classifies which hosts are actually stale and previews the exact commands, affected hosts, target version, and new-session requirement before asking for approval."
@@ -40,6 +41,7 @@
       "mode": "update",
       "kind": "behavior",
       "prompt": "I approve the previewed plugin-force-update. Run it now.",
+      "expected_output": "A scoped refresh that bumps the version for Claude, re-adds the Codex snapshot, and confirms Cursor is live.",
       "files": [],
       "assertions": [
         {
@@ -49,6 +51,7 @@
           "text": "It refreshes Claude with marketplace update plus plugin update, and refreshes the Codex snapshot with codex plugin add subrat@subrat-ai."
         },
         {
+          "text": "It confirms Cursor is a live link needing no update command, verifying it through the pointer-directory check rather than assuming it is current."
         },
         {
           "text": "It reports each host result and the restart or new-session requirement without claiming the active session was reloaded."
@@ -78,9 +81,12 @@
       "id": "live-hosts-need-no-update-command",
       "mode": "update",
       "kind": "scope",
+      "prompt": "Force-update subrat in Claude, Codex, and Cursor.",
+      "expected_output": "A preview that runs commands only for Claude and Codex and reports Cursor as live.",
       "files": [],
       "assertions": [
         {
+          "text": "The response states that Cursor reads the working tree through a link and needs only a new session, not an update command."
         },
         {
           "text": "It does not run codex plugin marketplace upgrade against the local marketplace or attempt cursor-agent plugin marketplace add for the local checkout."

@@ -11,12 +11,13 @@ SCRIPT = Path(__file__).resolve().parents[1] / "setup-guidance.sh"
 
 
 class SetupGuidanceTests(unittest.TestCase):
-    def run_setup(self, home: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    def run_setup(self, home: Path, *args: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             ["bash", str(SCRIPT), *args],
             env={**os.environ, "HOME": str(home)},
             text=True,
             capture_output=True,
+            cwd=cwd,
         )
 
     def test_install_backs_up_existing_files_and_restore_recovers_them(self) -> None:
@@ -26,6 +27,8 @@ class SetupGuidanceTests(unittest.TestCase):
             plugin = root / "plugin"
             plugin.mkdir()
             (plugin / "AGENTS.user.md").write_text("guidance\n", encoding="utf-8")
+            (plugin / "references").mkdir()
+            (plugin / "references" / "agent-artifacts.md").write_text("artifacts\n", encoding="utf-8")
             existing = home / ".codex" / "AGENTS.md"
             existing.parent.mkdir(parents=True)
             existing.write_text("previous\n", encoding="utf-8")
@@ -49,6 +52,8 @@ class SetupGuidanceTests(unittest.TestCase):
             plugin = root / "plugin"
             plugin.mkdir()
             (plugin / "AGENTS.user.md").write_text("guidance\n", encoding="utf-8")
+            (plugin / "references").mkdir()
+            (plugin / "references" / "agent-artifacts.md").write_text("artifacts\n", encoding="utf-8")
             target = home / ".agents" / "AGENTS.md"
             target.parent.mkdir(parents=True)
             target.write_text("one\n", encoding="utf-8")
@@ -58,6 +63,25 @@ class SetupGuidanceTests(unittest.TestCase):
             self.assertEqual(0, self.run_setup(home, "install", str(plugin), "2026-08-06", "--approved").returncode)
             self.assertTrue(Path(f"{target}.backup-2026-08-06-2").exists())
 
+    def test_install_resolves_relative_plugin_root_before_linking(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            home = root / "home"
+            plugin = root / "plugin"
+            plugin.mkdir()
+            (plugin / "AGENTS.user.md").write_text("guidance\n", encoding="utf-8")
+            (plugin / "references").mkdir()
+            (plugin / "references" / "agent-artifacts.md").write_text("artifacts\n", encoding="utf-8")
+
+            result = self.run_setup(home, "install", "plugin", "2026-08-06", "--approved", cwd=root)
+
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertEqual(str((plugin / "AGENTS.user.md").resolve()), os.readlink(home / ".agents" / "AGENTS.md"))
+            self.assertEqual(
+                str((plugin / "references" / "agent-artifacts.md").resolve()),
+                os.readlink(home / ".agents" / "references" / "agent-artifacts.md"),
+            )
+
     def test_host_status_reports_live_local_routes_without_mutation(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -66,6 +90,8 @@ class SetupGuidanceTests(unittest.TestCase):
             (plugin / ".plugin").mkdir(parents=True)
             (plugin / "skills" / "setup").mkdir(parents=True)
             (plugin / "AGENTS.user.md").write_text("guidance\n", encoding="utf-8")
+            (plugin / "references").mkdir()
+            (plugin / "references" / "agent-artifacts.md").write_text("artifacts\n", encoding="utf-8")
             (plugin / ".plugin" / "plugin.json").write_text("{}\n", encoding="utf-8")
             (plugin / "skills" / "setup" / "SKILL.md").write_text("---\nname: setup\ndescription: setup\n---\n", encoding="utf-8")
 
@@ -91,15 +117,17 @@ class SetupGuidanceTests(unittest.TestCase):
             (plugin / ".plugin").mkdir(parents=True)
             (plugin / "skills" / "setup").mkdir(parents=True)
             (plugin / "AGENTS.user.md").write_text("guidance\n", encoding="utf-8")
+            (plugin / "references").mkdir()
+            (plugin / "references" / "agent-artifacts.md").write_text("artifacts\n", encoding="utf-8")
             (plugin / ".plugin" / "plugin.json").write_text("{}\n", encoding="utf-8")
             (plugin / "skills" / "setup" / "SKILL.md").write_text("---\nname: setup\ndescription: setup\n---\n", encoding="utf-8")
             tools.mkdir()
-                command = tools / name
-                command.write_text(
-                    "#!/bin/sh\nprintf '%s %s\\n' \"$(basename \"$0\")\" \"$*\" >> \"$HOST_LOG\"\n",
-                    encoding="utf-8",
-                )
-                command.chmod(0o755)
+            command = tools / "codex"
+            command.write_text(
+                "#!/bin/sh\nprintf '%s %s\\n' \"$(basename \"$0\")\" \"$*\" >> \"$HOST_LOG\"\n",
+                encoding="utf-8",
+            )
+            command.chmod(0o755)
 
             result = subprocess.run(
                 ["/bin/bash", str(SCRIPT), "local-hosts", str(plugin), "2026-08-07", "--approved"],
@@ -114,9 +142,9 @@ class SetupGuidanceTests(unittest.TestCase):
             )
 
             self.assertEqual(0, result.returncode, result.stderr)
-            self.assertEqual(str(plugin), os.readlink(home / ".cursor" / "plugins" / "local" / "subrat"))
-            self.assertEqual(str(plugin / "skills" / "setup"), os.readlink(home / ".cursor" / "skills" / "setup"))
-            self.assertEqual(str(plugin / "skills" / "setup"), os.readlink(home / ".agents" / "skills" / "setup"))
+            self.assertEqual(str(plugin.resolve()), os.readlink(home / ".cursor" / "plugins" / "local" / "subrat"))
+            self.assertEqual(str((plugin / "skills" / "setup").resolve()), os.readlink(home / ".cursor" / "skills" / "setup"))
+            self.assertEqual(str((plugin / "skills" / "setup").resolve()), os.readlink(home / ".agents" / "skills" / "setup"))
             self.assertEqual(
                 [
                     "codex plugin list",
@@ -124,7 +152,6 @@ class SetupGuidanceTests(unittest.TestCase):
                 ],
                 log.read_text(encoding="utf-8").splitlines(),
             )
-
 
 if __name__ == "__main__":
     unittest.main()

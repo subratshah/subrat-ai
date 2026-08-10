@@ -2,8 +2,8 @@
 
 ## Global guidance (`--global-guidance`)
 
-Use only macOS/Linux shells. The canonical source is this plugin's `AGENTS.user.md`; never copy it
-or link an entire host directory. Resolve the plugin root and run `status <plugin-root>`; preview
+Use only macOS/Linux shells. The canonical sources are this plugin's `AGENTS.user.md` and
+`references/agent-artifacts.md`; never copy them or link an entire host directory. Resolve the plugin root and run `status <plugin-root>`; preview
 every native target and expected single-file link; then, after explicit approval, run `install
 <plugin-root> <YYYY-MM-DD> --approved`. Restore only after showing the exact backup set with
 `restore <plugin-root> <backup-id> --approved`. Replacements move to
@@ -24,7 +24,7 @@ After approval:
 plugins/subrat/skills/setup/scripts/setup-guidance.sh local-hosts plugins/subrat YYYY-MM-DD --approved
 ```
 
-re-adds Codex from its marketplace snapshot. Claude and Copilot can launch one live session through
+It maintains the Cursor local-plugin and native skill links, and re-adds Codex from its marketplace snapshot. Claude and Copilot can launch one live session through
 their native `--plugin-dir` flag. Codex has no live-link mode, so refresh its marketplace after
 source changes and start a fresh session.
 

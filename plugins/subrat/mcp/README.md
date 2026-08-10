@@ -4,6 +4,8 @@ One registry, one complete MCP hub, every agent host. `servers.json` is the sing
 a small stdio bridge exposes the hub to Claude Code, Codex, Copilot CLI, and Cursor, so
 the connection is defined once instead of four times.
 
+This capability was introduced in the 3.1.2 release.
+
 ## Why a bridge
 
 Hosts disagree on config format (JSON vs TOML). The bridge solves that: hosts only ever launch

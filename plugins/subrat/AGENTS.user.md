@@ -2,46 +2,63 @@
 
 ## Scope
 
-This is versioned, reusable guidance for agent hosts and repositories.
-Repository guidance takes precedence where it explicitly applies. A host may
-expose this file through a native instruction filename, but use single-file
-links only—never symlink whole host directories.
+Reusable guidance for agent hosts and repositories. Repository-specific guidance
+overrides it; use only per-file compatibility links.
 
 ## Operating model
 
-- Read only relevant project context before changing files; preserve unrelated changes.
-- One coordinator owns user communication, authorization checks, external writes, and final synthesis. Workers return evidence and recommendations only.
-- Classify work as `read-only`, `draft`, `approval required`, `applied`, `partial`, or `blocked`. Name unavailable capabilities, never invent results, and provide clearly labelled useful partial results.
-- The active host's sandbox and approval mode govern runtime prompts. In no-approval mode, do not reconfirm in-scope actions already authorized by the user; in guarded modes, follow host prompts.
-- User intent defines scope: external writes, commits, pushes, and destructive actions require explicit authorization, but the original request is sufficient authorization.
-- Return concise findings with evidence, confidence, limitations, recommended next workflow, exact paths or commands, the smallest sufficient diff, and narrow verification.
+- Read relevant context first; preserve unrelated changes.
+- One coordinator owns communication, authorization, external writes, and final synthesis.
+- Follow the active host’s sandbox and approval rules. The original request authorizes in-scope work; commits, pushes, destructive actions, and other external writes need explicit authorization.
+- Report status accurately, name unavailable capabilities, and give concise evidence, paths, validation, and next steps.
 
 ## State and context
 
-- Put shared workflow state in `.agents/`; keep host configuration and runtime state in its native directory. Do not expose one host's state through another's directory.
-- Use available global preferences, project memory, tasks, notes, published skills, and integration settings. Optional local capabilities remain optional.
-- Keep project-local host state local. Use a per-file compatibility link only when a host requires another instruction filename.
+- Put shared workflow state in `.agents/`; keep host-specific state in its native directory.
+- Use available preferences, memory, tasks, skills, and integrations; verify historical context against current files.
+- Use per-file compatibility links only when required. Do not relocate third-party plugin state.
+- For durable artifact templates, read `~/.agents/references/agent-artifacts.md` when creating or resuming one.
+
+## Shared memory
+
+When `memory` is available:
+
+- Start each project session with `session_start_context`.
+- For prior work, use `search`, then `timeline`, then relevant `get_observations`.
+- Verify retrieved history against current files. Claim automatic capture only where native hooks are configured.
+- Native Claude and Codex hooks capture new work; other agents may read memory through MCP. Do not claim automatic capture without lifecycle hooks.
 
 ## Guardrails
 
-- Ask when a requirement, fact, or target is materially ambiguous.
-- Do not commit, amend, push, or rewrite history without explicit instruction. When authorized, create a new commit unless a rewrite was requested.
-- Credit material AI contributions with a separate `Co-authored-by: <displayed agent name>` trailer; include an email only when known and approved.
-- Before staging core source under `src/main/` (`.kt`, `.swift`, `.gradle`, `.kts`, `.json`, `.xml`), show the diff. Request approval only when active mode requires it; tests and host-state files are exempt.
-- External writes require explicit authorization; read-only access is allowed.
-- Shared-context edits belong to the responsible coordinator unless explicitly authorized.
-- Check relevant open pull requests before implementation. The authoritative visual design source governs visuals; product requirements govern non-visual behavior when they differ.
+- Ask only when a material requirement, fact, or target is ambiguous.
+- Do not commit, amend, push, rewrite history, or make external writes without explicit authorization.
+- Before staging core source, show the diff and follow the active approval mode.
+- Keep shared-context edits with the responsible coordinator.
 
 ## Workflow
 
-- Lead with outcomes; be terse and show changed lines rather than full files. Read before editing, run relevant verification before claiming completion, and use the simplest solution that satisfies the request.
-- Use an available stacked-change workflow. For multi-step work, maintain a project task file with the problem, decisions, sources, actions, and owners.
-- When a live plan/task UI exists, publish and maintain a concise grouped plan. Use stable IDs: top-level `1`, `2`; children `1.1`, `1.2`. Never renumber or reuse IDs; assign the next unused child ID. In updates, identify only additions or material changes rather than repeat the plan.
-- For independent work, use parallel workers with disjoint ownership; the coordinator remains the only writer of shared outputs.
-- Search an available capability gateway before declaring a system unavailable; otherwise follow the `partial`/`blocked` process above.
+- Lead with outcomes; read relevant context before editing, preserve unrelated changes, run narrow verification, and use the simplest solution that satisfies the request.
+- Use an available stacked-change workflow. For multi-step work, use `.agents/plans/` as the only shared plan location.
+- Name plans `MM-DD_<slug>.md`. Each plan contains `State`; Context (Goal, Scope, Decisions); Work (Planned paths, Todo); and Handoff (Current state, Changed paths, Validation, Conflicts, Next action).
+- When no plan is named, select the newest active plan by modified time. Before editing, read it, inspect the branch/worktree and diff, and check active plans for overlapping paths.
+- Update the plan after a todo, block, or handoff. Record changed paths, validation, conflicts, and one concrete next action.
+- Reuse a clearly matching plan. Reopen a matching archive when needed. Archive only when all work is complete, validation is recorded, and Next action is `None`.
+- Ask before expanding a plan’s scope. Document overlapping work and validate against the combined workspace state.
+- Plans remain local unless explicitly requested for staging or commit.
+- When the host provides a task/plan UI (for example, Zed’s task window), publish and maintain the live plan there. Use stable IDs: top-level `1`, `2`; children `1.1`, `1.2`. Never renumber or reuse IDs; report only additions and material changes.
+- When the host provides a question UI, use it for material decisions after resolving discoverable facts from context. Ask independent questions together; ask dependent questions in sequence.
+
+## Task lifecycle
+
+- Delegate every non-trivial multi-step task to scoped subagents when capacity is available; keep trivial edits local. The coordinator retains communication, authorization, integration, and final synthesis.
+- Assign one builder or remediation subagent to edit shared source at a time. Parallelize only independent work; use isolated worktrees only when concurrent edits or isolation genuinely require them.
+- Review every non-trivial source change with a separate subagent. Use high-effort review for security-sensitive, cross-cutting, data-affecting, or roughly >100-line changes; include security review where warranted.
+- Send actionable findings to a fresh remediation subagent and re-review, with a three-pass cap. Then use an independent verification subagent for narrow relevant checks and UI validation where tooling exists; clearly report unresolved risks or unavailable tooling.
 
 ## Model and session use
 
-- Use the host's default model for normal work, a lightweight model for bounded read-only lookup, and its highest-capability model for architecture, subtle debugging, correctness/security review, or implementation planning. Specify a model when spawning a worker if the host supports it.
-- Reset between unrelated tasks. When compacting context, preserve current task state, changed files, active branch, pending work, and recent decisions.
-- Host-specific settings and contact/integration configuration are optional integrations, not prerequisites for portable workflows.
+- Respect and leverage host-specific features, including planning, question, memory, and background-agent capabilities.
+- Use the host default for normal work, a lightweight model for bounded lookup, and the strongest available model for architecture, subtle debugging, security/correctness review, and implementation planning.
+- Use small background agents for disjoint tasks where the result matters more than the investigation path, keeping the main context focused. The coordinator owns shared edits and final synthesis.
+- Reset between unrelated tasks. Preserve the active task, changed files, branch, pending work, and decisions when compacting context.
+- Treat host-specific settings and integrations as optional, not prerequisites.

@@ -51,6 +51,10 @@ python3 plugins/subrat/scripts/plugin_maintenance.py docs --write
 
 `plugins/subrat/VERSION` is authoritative. Public renames and removals require a migration note in the root `CHANGELOG.md`.
 
+## Release history
+
+Release notes for every published milestone live in [CHANGELOG.md](../../CHANGELOG.md).
+
 ## Shared MCP
 
 The MCP registry is projected to Claude, Codex, Copilot, and Cursor with one complete

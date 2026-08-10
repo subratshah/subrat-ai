@@ -9,6 +9,8 @@ usage() {
 
 fail() { echo "$*" >&2; exit 1; }
 
+absolute_path() { (cd "$1" && pwd -P); }
+
 home_root=${HOME:?HOME is required}
 action=${1:-}
 
@@ -17,6 +19,7 @@ set_targets() {
   local plugin_root=$1
   targets=(
     "$home_root/.agents/AGENTS.md"
+    "$home_root/.agents/references/agent-artifacts.md"
     "$home_root/.claude/CLAUDE.md"
     "$home_root/.codex/AGENTS.md"
     "$home_root/.copilot/copilot-instructions.md"
@@ -24,6 +27,7 @@ set_targets() {
   )
   links=(
     "$plugin_root/AGENTS.user.md"
+    "$plugin_root/references/agent-artifacts.md"
     "../.agents/AGENTS.md"
     "../.agents/AGENTS.md"
     "../.agents/AGENTS.md"
@@ -74,6 +78,7 @@ install_one() {
 require_guidance_root() {
   local plugin_root=$1
   [ -f "$plugin_root/AGENTS.user.md" ] || fail "missing plugin guidance: $plugin_root/AGENTS.user.md"
+  [ -f "$plugin_root/references/agent-artifacts.md" ] || fail "missing artifact reference: $plugin_root/references/agent-artifacts.md"
 }
 
 require_host_plugin_root() {
@@ -119,13 +124,21 @@ install_local_hosts() {
         ;;
     esac
   done
-
+  if command -v codex >/dev/null 2>&1; then
+    if codex plugin list | grep -q '^subrat@subrat-ai'; then
+      codex plugin remove subrat@subrat-ai --json
+    fi
+    codex plugin add subrat@subrat-ai --json
+  else
+    echo "skipped=codex command not found"
+  fi
+  host_status "$plugin_root"
 }
 
 case "$action" in
   status)
     [ "$#" = 2 ] || usage
-    plugin_root=$2
+    plugin_root=$(absolute_path "$2")
     require_guidance_root "$plugin_root"
     set_targets "$plugin_root"
     for index in "${!targets[@]}"; do
@@ -134,7 +147,7 @@ case "$action" in
     ;;
   install)
     [ "$#" = 4 ] && [ "$4" = "--approved" ] || usage
-    plugin_root=$2 date=$3
+    plugin_root=$(absolute_path "$2") date=$3
     [[ "$date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || fail "backup date must use YYYY-MM-DD"
     require_guidance_root "$plugin_root"
     set_targets "$plugin_root"
@@ -142,20 +155,20 @@ case "$action" in
     ;;
   host-status)
     [ "$#" = 2 ] || usage
-    plugin_root=$2
+    plugin_root=$(absolute_path "$2")
     require_host_plugin_root "$plugin_root"
     host_status "$plugin_root"
     ;;
   local-hosts)
     [ "$#" = 4 ] && [ "$4" = "--approved" ] || usage
-    plugin_root=$2 date=$3
+    plugin_root=$(absolute_path "$2") date=$3
     [[ "$date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || fail "backup date must use YYYY-MM-DD"
     require_host_plugin_root "$plugin_root"
     install_local_hosts "$plugin_root" "$date"
     ;;
   restore)
     [ "$#" = 4 ] && [ "$4" = "--approved" ] || usage
-    plugin_root=$2 backup_id=$3
+    plugin_root=$(absolute_path "$2") backup_id=$3
     set_targets "$plugin_root"
     for index in "${!targets[@]}"; do
       target=${targets[$index]} link=${links[$index]}
