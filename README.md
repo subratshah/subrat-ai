@@ -40,6 +40,7 @@ the plugin and become stale.
 - `plugins/subrat/evals/` — trigger and behavior fixtures
 - `plugins/subrat/scripts/plugin_maintenance.py` — filesystem discovery checks and generated docs
 - `plugins/subrat/scripts/plugin_maintenance.py` — static consistency checks and generated catalog maintenance
+- `plugins/subrat/mcp/` — shared MCP registry and complete upstream bridge for all supported hosts
 
 ## Development
 
@@ -49,3 +50,11 @@ python3 plugins/subrat/scripts/plugin_maintenance.py docs --write
 ```
 
 `plugins/subrat/VERSION` is authoritative. Public renames and removals require a migration note in the root `CHANGELOG.md`.
+
+## Shared MCP
+
+The MCP registry is projected to Claude, Codex, Copilot, and Cursor with one complete
+`subrat-` hub connection. It forwards every operation advertised by the upstream server;
+Slack and Atlassian remain native host connections because their OAuth redirect URIs cannot use the
+local bridge. See [the MCP README](plugins/subrat/mcp/README.md) for setup, secrets, status, and
+host synchronization.

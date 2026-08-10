@@ -1,3 +1,6 @@
 *.DS_Store
 __pycache__/
 .pytest_cache/
+
+# Local, machine-specific MCP overrides (identifiers, org/account IDs, host paths).
+plugins/subrat/mcp/servers.local.json

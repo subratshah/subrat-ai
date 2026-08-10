@@ -117,6 +117,22 @@ No installer may copy or wrap skill bodies, expose the removed command surface, 
 | GitHub Copilot | Registered skills directory | Existing profiles require host-runtime certification | Native skill registration |
 | Zed Agent      | Native `~/.agents/skills` links | Zed-native; external threads use their host config | Live |
 
+All MCP-dependent workflows additionally require the relevant host MCP server and credentials.
+
+### Shared MCP connection
+
+All supported hosts use the shared registry in [`mcp/servers.json`](mcp/servers.json). Run the sync
+utility from the repository root to inspect or project it:
+
+```sh
+python3 plugins/subrat/scripts/mcp_sync.py status
+python3 plugins/subrat/scripts/mcp_sync.py apply --approved
+```
+
+The bridged `subrat-` entry exposes the complete upstream MCP surface; the bridge does not
+filter tools or other operations. Slack and Atlassian are delivered natively for OAuth compatibility.
+See [`mcp/README.md`](mcp/README.md) for secret handling and audit commands.
+
 ## Setup and local development
 
 Bootstrap without prior skill discovery by running:

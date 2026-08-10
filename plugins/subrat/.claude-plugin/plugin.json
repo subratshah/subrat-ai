@@ -3,7 +3,9 @@
   "name": "subrat",
   "description": "Subrat engineering workflows for Claude Code: planning, pull requests, delivery tracking, and testing.",
   "version": "3.1.1",
-  "author": { "name": "Subrat Shah" },
+  "author": {
+    "name": "Subrat Shah"
+  },
   "license": "MIT",
   "keywords": [
     "android",

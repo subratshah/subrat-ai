@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "comment": "Shared MCP registry for every agent host. It is safe to commit: no credentials, no personal or org identifiers. Secrets resolve at runtime from the sources declared under \"secrets\". Machine-specific values (endpoints, account and org identifiers) live in servers.local.json, which is gitignored and deep-merged over this file.",
+  "defaults": {
+    "hosts": [
+      "claude",
+      "codex",
+      "copilot",
+      "cursor"
+    ]
+  },
+  "secrets": {
+    "GITHUB_MCP_PAT": {
+      "command": [
+        "gh",
+        "auth",
+        "token"
+      ]
+    }
+  },
+  "settings": {
+    "NODE_EXTRA_CA_CERTS": null
+  },
+  "servers": {
+    "slack": {
+      "description": "Official Slack MCP server. Slack pins OAuth redirect URIs to registered clients, so it cannot be proxied through a localhost bridge: it is delivered natively and each host runs its own OAuth flow. Hosts without native remote-OAuth support use instead.",
+      "enabled": true,
+      "delivery": "native",
+      "transport": "http",
+      "url": "https://mcp.slack.com/mcp",
+      "tools": [
+        "*"
+      ],
+      "hosts": [
+        "claude",
+        "codex",
+        "cursor"
+      ]
+    },
+    "atlassian": {
+      "description": "Official Atlassian Remote MCP server: full Jira and Confluence API. Delivered natively so each host owns its OAuth session.",
+      "enabled": true,
+      "delivery": "native",
+      "transport": "http",
+      "url": "https://mcp.atlassian.com/v1/mcp",
+      "tools": [
+        "*"
+      ],
+      "hosts": [
+        "claude",
+        "codex",
+        "cursor"
+      ]
+    },
+    "github": {
+      "description": "GitHub issues, pull requests and code search. The token comes from `gh auth token`, so nothing is stored.",
+      "enabled": true,
+      "transport": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_MCP_PAT}"
+      },
+      "tools": [
+        "*"
+      ],
+      "hosts": [
+        "claude",
+        "codex",
+        "cursor"
+      ]
+    },
+    "": {
+      "description": "Complete MCP hub including Office 365 (Outlook calendar, Teams transcripts, mail, SharePoint), plus Jira, Confluence, Slack, SRE, and related operations. Set _MCP_URL and _MCP_REMOTE in servers.local.json; browser SSO authenticates (user keys are deprecated). Office 365 may still need aiproxy_auth_manager when prompted.",
+      "enabled": true,
+      "transport": "oauth",
+      "url": "${_MCP_URL}",
+      "mcpRemotePackage": "${_MCP_REMOTE}",
+      "mcpRemoteStore": true,
+      "tools": [
+        "*"
+      ]
+    },
+    "datadog": {
+      "description": "Official Datadog MCP server (metrics, logs, traces, RUM, dashboards). Delivered natively so each host owns its OAuth session. Site is US1 (mcp.datadoghq.com); override the URL in a fork if you need EU/US3/US5.",
+      "enabled": true,
+      "delivery": "native",
+      "transport": "http",
+      "url": "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp",
+      "tools": [
+        "*"
+      ],
+      "hosts": [
+        "claude",
+        "codex",
+        "cursor"
+      ]
+    },
+    "memory": {
+      "description": "Memory search MCP (local worker via thedotmack/claude-mem). Cursor-only in this registry to avoid duplicating the native Claude/Codex plugin MCP. Requires Claude Mem installed so mcp-server.cjs can be discovered.",
+      "enabled": true,
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "./memory-launch.mjs"
+      ],
+      "tools": [
+        "*"
+      ],
+      "hosts": [
+        "cursor"
+      ]
+    }
+  },
+  "runtime": {
+    "comment": "Environment variables rendered into every host entry so the bridge runs correctly even when the host does not inherit an interactive shell environment.",
+    "env": [
+      "NODE_EXTRA_CA_CERTS"
+    ]
+  }
+}
