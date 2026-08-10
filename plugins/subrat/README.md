@@ -1,11 +1,13 @@
 # subrat plugin
 
-Agent-agnostic engineering workflows with one canonical skill body per capability.
+Agent-agnostic engineering workflows with one canonical skill body per capability. See
+[`references/skill-authoring.md`](references/skill-authoring.md) for the portable, model-first
+authoring and lifecycle rules.
 
 ## Start with Captain
 
 Ask `captain` for an outcome when you do not already know which workflow to use. It discovers the
-smallest safe route from the current catalog instead of relying on a fixed skill-name decision
+smallest safe route from the discovered skill tree instead of relying on a fixed skill-name decision
 table. Invoke a specific skill directly when you already know the workflow you need.
 
 Captain previews its selected route and approval gate, then labels the verified result and any
@@ -22,72 +24,72 @@ default entry point for a single outcome.
 
 <!-- BEGIN GENERATED:SKILL-CATALOG -->
 
-_Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run `plugin_maintenance.py docs --write`._
+_Generated from `skills/*/SKILL.md`; run `plugin_maintenance.py docs --write` after changing a skill._
 
 ### Pull requests
 
 | Skill | Purpose |
 |---|---|
-| `pr-raise` | Verify a branch, run specialist review, and raise a pull request after approval. |
-| `pr-review` | Route a pull-request diff to the right specialist and report confidence-filtered findings. |
+| `pr-branch-size` | Show branch diff statistics and flag pull requests that are difficult to review. |
 | `pr-ci-check` | Run read-only Android CI checks against the changed Gradle modules. |
 | `pr-ci-fix` | Diagnose pull-request CI failures and apply selected local fixes after approval. |
-| `pr-comments-fix` | Fetch unresolved review comments and apply selected fixes after approval. |
+| `pr-comments-fix` | Preview and apply selected pull-request review fixes after approval. |
 | `pr-pre-push` | Summarize commits, checks, and risks before an explicitly approved push. |
+| `pr-raise` | Verify a branch, run specialist review, and raise a pull request after approval. |
 | `pr-rebase` | Restack a branch stack onto trunk with explicit conflict and push gates. |
+| `pr-review` | Review a pull request or local diff with needed specialist lenses and evidence-based findings. |
 | `pr-status` | Report branch-stack health, verification state, reviews, and conflicts. |
 | `pr-sync-desc` | Draft a work-item-backed pull-request description and update it only after approval. |
-| `pr-branch-size` | Show branch diff statistics and flag pull requests that are difficult to review. |
 
 ### Planning
 
 | Skill | Purpose |
 |---|---|
-| `plan-ticket` | Break a parent work item into implementation-ready child items after approval. |
+| `plan-in-html` | Create a local interactive review artifact for structured Markdown plans and decisions. |
 | `plan-execution` | Turn requirements and designs into durable execution context for future sessions. |
-| `plan-lld` | Resolve requirement gaps and produce a low-level design before implementation. |
-| `plan-spec` | Interview the user and write a decision-complete feature specification. |
-| `plan-parity` | Compare platform implementations, designs, and requirements to identify parity gaps. |
 | `plan-handoff` | Write a concise session handoff with decisions, state, and next actions. |
-| `plan-in-html` | Render multi-point planning documents as secure interactive browser review artifacts. |
+| `plan-lld` | Resolve requirement gaps and produce a low-level design before implementation. |
+| `plan-parity` | Compare platform implementations, designs, and requirements to identify parity gaps. |
+| `plan-spec` | Interview the user and write a decision-complete feature specification. |
+| `plan-ticket` | Break a parent Jira item into evidence-backed, independently reviewable child stories after approval. |
 
 ### Projects
 
 | Skill | Purpose |
 |---|---|
 | `project-status` | Maintain an initiative status history, delta report, and engineering plan. |
-| `project-tracker` | Read or maintain a browsable initiative command center from configured sources. |
+| `project-tracker` | Read, initialize, or refresh a six-page initiative tracker from Jira, GitHub, Slack, and Confluence. |
 
 ### Delivery
 
 | Skill | Purpose |
 |---|---|
 | `daily-standup` | Draft a daily standup from work items, code reviews, messages, and knowledge activity. |
-| `dd-dashboard-check` | Compare current service health with a baseline and draft a shareable health card. |
-| `ship` | Deliver one approved cohesive repository change through verification, one repair pass, and a local commit. |
+| `dd-dashboard-check` | Compare current dashboard health with a seven-day baseline and draft a shareable health card. |
 
 ### Quality
 
 | Skill | Purpose |
 |---|---|
 | `analytics-impl` | Map an analytics specification to code and implement selected events after approval. |
-| `design-review` | Review a design frame, screenshot, or UI description with the design specialist. |
+| `design-review` | Review a design frame, screenshot, or UI description for visual quality and compliance. |
+| `fact-check` | Verify factual claims against current primary evidence without applying corrections. |
+| `second-opinion` | Independently verify completed work with one read-only reviewer and an evidence-backed verdict. |
 | `test-improve` | Audit test gaps and write selected Android unit tests after approval. |
-| `fact-check` | Verify claims against current primary sources and the actual environment. |
-| `second-opinion` | Launch one independent background reviewer to verify completed agent work. |
 
 ### Utilities
 
 | Skill | Purpose |
 |---|---|
-| `captain` | Coordinate an engineering outcome through the smallest safe Subrat workflow. |
-| `parallel-agents` | Partition independent work across subagents with disjoint ownership, dependency-ready scheduling, and live progress. |
-| `fleet` | Run two or more independent Ship and scout workstreams under a user-approved delivery gate, then integrate and verify their combined local result. |
-| `treehouse` | Acquire, release, and reuse pooled worktrees for isolated concurrent tasks. |
-| `setup` | Initialize project configuration or link two existing global guidance files. |
-| `plugin-force-update` | Refresh the local Subrat marketplace snapshots and installed plugin in supported hosts. |
-| `help` | List the plugin skills by workflow family and explain how to invoke them. |
 | `btw` | Run an explicit aside in a non-blocking sidecar while the primary task continues. |
+| `captain` | Route an engineering request to the smallest safe Subrat workflow. |
+| `fleet` | Coordinate two or more approved delivery tasks and verify their combined local result. |
+| `help` | List the plugin skills by workflow family and explain how to invoke them. |
+| `parallel-agents` | Partition independent work across subagents with disjoint ownership and live progress. |
+| `plugin-force-update` | Refresh the installed Subrat plugin across hosts so newly added skills are discoverable, only when the user explicitly requests an update. |
+| `setup` | Configure project identifiers or install approved native guidance links. |
+| `ship` | Deliver one approved local repository change through focused verification and one repair pass. |
+| `treehouse` | Acquire, release, and reuse pooled worktrees for isolated concurrent tasks. |
 
 <!-- END GENERATED:SKILL-CATALOG -->
 
@@ -95,22 +97,56 @@ _Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run 
 
 - `skills/<name>/SKILL.md` is the only workflow implementation.
 - Host manifests expose that directory through native discovery.
-- `skill-catalog.json` uses catalog schema v2 to describe public skills and their capability modes:
-  accepted inputs, produced artifacts, required capabilities, mutation policy, cost, domains, and
-  concerns.
-- The generated `routing-index.json` projects catalog v2 skill modes and read-only agent modes into
-  the runtime discovery source. Captain filters and ranks that current index dynamically; adding or
-  changing a catalog capability does not require a hand-written route table.
-- Static checks validate catalog structure, generated discovery artifacts, and fixture coverage;
-  runtime execution still depends on the host driver and available capabilities.
-- `agents/` remains the specialist-agent root for this release.
+- Filesystem discovery of `skills/*/SKILL.md` is the runtime capability surface.
+- Host-specific invocation policy is configured by the host adapter; it is not part of canonical
+  `SKILL.md` frontmatter.
+- Static checks validate Agent Skills frontmatter, local references, generated discovery docs, manifests,
+  and fixture parity; runtime execution still depends on the host and available capabilities.
+- Specialist profiles live as optional read-only lenses under the skills that consume them.
 - `references/tool-fallbacks.md` defines honest degradation when an external capability is unavailable.
 
-No installer may copy or wrap skill bodies, expose the removed command surface, promote repository-local guidance into user-global guidance, or create speculative skill and agent roots.
+No installer may copy or wrap skill bodies, expose the removed command surface, or create speculative skill and agent roots.
 
-## Global guidance
+## Host capability matrix
 
-The `setup` skill may create one mutually exclusive link between two existing supported global-guidance files. It validates the source and target, rejects cycles, and requires approval before replacement. Cursor-style global guidance remains documentation-only until a verified file target exists.
+| Host           | Skills                      | Specialist lenses                                    | Update workflow           |
+| -------------- | --------------------------- | ---------------------------------------------------- | ------------------------- |
+| Claude         | Native manifest             | Native                                               | Supported                 |
+| Codex          | Native manifest             | Native                                               | Supported                 |
+| Cursor         | Local plugin link plus native skill symlinks | Host-native support varies               | Fresh session             |
+| GitHub Copilot | Registered skills directory | Existing profiles require host-runtime certification | Native skill registration |
+| Zed Agent      | Native `~/.agents/skills` links | Zed-native; external threads use their host config | Live |
+
+All MCP-dependent workflows additionally require the relevant host MCP server and credentials.
+
+## Setup and local development
+
+Bootstrap without prior skill discovery by running:
+
+```sh
+plugins/subrat/skills/setup/scripts/setup-guidance.sh host-status plugins/subrat
+```
+
+For live local development, run `local-hosts plugins/subrat YYYY-MM-DD --approved`. It creates the
+marketplace snapshot. Claude and Copilot support one-shot sessions with `--plugin-dir plugins/subrat`.
+Cursor uses symlinks, not copied skill bodies, because its CLI does not register plugin-bundled skills. Codex has no live-link mode and requires a
+marketplace refresh after changes.
+Zed Agent reads the same canonical skills through live `~/.agents/skills` symlinks.
+
+manifest and `skills/` directory at the extension root, while the canonical plugin lives in a
+repository subdirectory. This avoids a second copied skill tree.
+
+### Host commands
+
+| Host | Manifest | Local checkout | Published plugin |
+| --- | --- | --- | --- |
+| Claude | `.claude-plugin/plugin.json` | `claude --plugin-dir plugins/subrat` | Install `subrat` from the `subrat-ai` marketplace and start a new session. |
+| Codex | `.codex-plugin/plugin.json` | Run `local-hosts` after source changes. Codex has no live-link mode. | `codex plugin add subrat@subrat-ai` after adding the marketplace. |
+| Copilot | `.plugin/plugin.json` | `copilot --plugin-dir plugins/subrat` | `copilot plugin marketplace add https://github.com/<owner>/subrat-ai`, then `copilot plugin install subrat@subrat-ai`. |
+| Cursor | `.cursor-plugin/plugin.json` | Run `local-hosts` to link the plugin and skills into `~/.cursor/skills`. | Add the repository marketplace and install `subrat` in Cursor. |
+
+Start a fresh session after installing or refreshing a plugin. Specialist profiles use the shared
+direct-profile fallback where a host does not support their native schema.
 
 ## Quality and release
 
@@ -122,8 +158,8 @@ python3 scripts/plugin_maintenance.py version --write
 
 The maintenance script is the sole writer for marked skill tables in this file and the `help` skill.
 `VERSION` is the only authored current version. The version writer projects it into required host
-manifests and generated routing metadata; the root `CHANGELOG.md` stores the release history.
+manifests; the root `CHANGELOG.md` stores the release history.
 
 ## Requirements
 
-Individual skills declare semantic capabilities in `skill-catalog.json` and explain any project-specific prerequisites in their own instructions. Missing external capabilities follow `references/tool-fallbacks.md`.
+Individual skills explain project-specific prerequisites in their own instructions. Missing external capabilities follow `references/tool-fallbacks.md`.

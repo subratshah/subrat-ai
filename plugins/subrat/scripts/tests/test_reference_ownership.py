@@ -22,7 +22,7 @@ class ReferenceOwnershipTests(unittest.TestCase):
                 owners.add(relative.as_posix())
         self.assertEqual(owners, {"references/project-config.md"})
 
-    def test_routing_contract_is_the_only_full_captain_preview_owner(self) -> None:
+    def test_routing_contract_owns_the_compact_route(self) -> None:
         documents = {
             relative: read(relative)
             for relative in (
@@ -33,13 +33,15 @@ class ReferenceOwnershipTests(unittest.TestCase):
             )
         }
         owners = {
-            relative for relative, content in documents.items() if "Mode: 🔎" in content
+            relative for relative, content in documents.items() if "Route: <selected" in content
         }
         self.assertEqual(owners, {"references/routing-contract.md"})
-        self.assertEqual(
-            sum('"routeTrace": {' in content for content in documents.values()),
-            1,
-        )
+
+    def test_skill_authoring_defers_to_repository_guardrails(self) -> None:
+        authoring = read("references/skill-authoring.md")
+        self.assertIn("AGENTS.md", authoring)
+        self.assertIn("host hooks", authoring)
+        self.assertIn("override skill defaults", authoring)
 
     def test_result_contract_owns_all_canonical_result_labels(self) -> None:
         result_contract = read("references/result-contract.md")
