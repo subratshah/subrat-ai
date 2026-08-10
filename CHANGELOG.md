@@ -84,3 +84,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - Add specialist review lenses, skill reference contracts, and agent handoff guidance *(agents)*
+
+## [3.1.2] - 2026-08-10
+
+### Added
+- Share unrestricted MCP hub across agent hosts *(mcp)*
