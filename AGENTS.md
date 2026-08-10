@@ -49,6 +49,7 @@ This is the canonical guidance file for both Codex and Claude:
 - Use the simplest implementation that satisfies the request.
 - Use Graphite for stacked pull requests when available.
 - For multi-step work, maintain a task file in the target project; include the problem, decisions, sources, actions, and owners.
+- When the host exposes a live plan or task UI, publish a concise plan at the start of elaborate multi-step work and keep its statuses current through completion so progress is visible in the host (including Zed's Tasks window). Give every plan item a stable hierarchical identifier: use whole numbers for top-level groups (`1`, `2`, `3`) and dotted child numbers for their steps (`1.1`, `1.2`, `2.1`). Show the plan as a grouped tree so the user can reference any group or step directly. Never renumber or reuse an identifier during plan updates; assign new items the next unused number within their parent group. Preserve stable plan items across updates, identify only newly added or materially changed work in the update explanation, and do not repeat the full plan in commentary.
 - For independent multi-step work, use the `parallel-agents` workflow; assign disjoint ownership and keep the coordinator as the only writer for shared outputs.
 - When a company capability gateway is available, search it before declaring a company system unavailable. If it is unavailable, follow the host-neutral blocked/partial rule above.
 
@@ -87,7 +88,7 @@ When the `claude-mem` MCP tools are available:
 
 ### Commit message conventions
 
-- Scope by the specific skill, command, agent, or reference directory touched (for example, `pr-review`, `fleet`, `plan-artifact`, or `worktree-pool`), matching the file or directory name. Never use the generic plugin name `subrat`, since every commit in this repository lives under `plugins/subrat/`.
+- Scope by the specific skill, command, agent, or reference directory touched (for example, `pr-review`, `fleet`, `plan-in-html`, or `worktree-pool`), matching the file or directory name. Never use the generic plugin name `subrat`, since every commit in this repository lives under `plugins/subrat/`.
 - Drop the scope entirely (`type: description`, without parentheses) when a change is genuinely cross-cutting across three or more unrelated categories rather than picking one component to name.
 - `feat` adds or changes user-visible or agent-visible behavior. `refactor` is internal restructuring with no externally visible behavior change.
 - Check `git log --format=%s -20` for precedent before choosing a scope when unsure.

@@ -37,7 +37,6 @@ MANIFEST_PATHS = (
     PLUGIN_ROOT / ".claude-plugin" / "plugin.json",
     PLUGIN_ROOT / ".codex-plugin" / "plugin.json",
     PLUGIN_ROOT / ".cursor-plugin" / "plugin.json",
-    PLUGIN_ROOT / "gemini-extension.json",
 )
 BEGIN = "<!-- BEGIN GENERATED:SKILL-CATALOG -->"
 END = "<!-- END GENERATED:SKILL-CATALOG -->"
@@ -88,7 +87,7 @@ STALE_PATTERNS = {
 HOST_SPECIFIC_TOKEN = re.compile(
     r"/[A-Za-z0-9_-]+:|\$ARGUMENTS|\b(?:AskUserQuestion|TodoWrite|PushNotification|"
     r"ReportFindings|Skill tool|Agent tool|mcp__[A-Za-z0-9_]+|"
-    r"Claude|Codex|Gemini|Cursor|Zed)\b",
+    r"Claude|Codex|Cursor|Zed)\b",
 )
 TAUTOLOGICAL_ASSERTION = re.compile(
     r"follows the skill's documented workflow|follows the named skill's workflow",

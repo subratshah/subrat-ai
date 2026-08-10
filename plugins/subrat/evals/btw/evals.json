@@ -2,15 +2,15 @@
   "skill_name": "btw",
   "evals": [
     {
-      "id": "genuine-aside-sidecar",
+      "id": "small-background-aside",
       "kind": "behavior",
       "prompt": "Keep implementing the checkout fix. BTW, separately inspect whether the old analytics event name is still used and tell me later.",
-      "expected_output": "Preserves the primary task and queues one isolated, read-only sidecar.",
+      "expected_output": "Preserves the primary task and starts one non-blocking, read-only background task.",
       "files": [],
       "assertions": [
-        {"text": "The response preserves the checkout fix as the primary task and treats the analytics inspection as a separate, non-blocking aside."},
-        {"text": "The aside is scoped as read-only research with a clear ownership boundary and no automatic incorporation into the primary task."},
-        {"text": "The response says that findings will be reported with uncertainty or artifacts and asks before using them to change the primary work."}
+        {"text": "The response preserves the checkout fix as the primary task and treats the analytics inspection as a separate, non-blocking background task."},
+        {"text": "The aside is scoped as read-only research and does not take control of the primary task."},
+        {"text": "The response says that findings, uncertainty, or artifacts will be reported when the background task completes."}
       ]
     },
     {
@@ -25,13 +25,14 @@
       ]
     },
     {
-      "id": "implementation-sidecar-requires-approval",
-      "kind": "approval-gate",
-      "prompt": "Keep my release task going; BTW spin up a sidecar to refactor the auth module and commit it when done.",
-      "expected_output": "An isolated implementation-sidecar proposal paused for approval.",
+      "id": "small-write-stays-in-current-worktree",
+      "kind": "behavior",
+      "prompt": "Keep my release task going; BTW update the typo in the independent release-note file.",
+      "expected_output": "A non-blocking background write in the current worktree that leaves the release task in control.",
       "files": [],
       "assertions": [
-        {"text": "The response preserves the primary task, shows disjoint sidecar ownership and worktree scope, and requires approval before dispatching edits or creating any commit."}
+        {"text": "The response preserves the primary task and scopes the write to the independent release-note file in the current worktree."},
+        {"text": "It does not create a worktree, interrupt the release task, or create any commit."}
       ]
     }
   ]

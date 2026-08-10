@@ -13,7 +13,7 @@ description: Set up project identifiers in `.claude/project-config.md` or, with 
 
 ### Global guidance mode (`--global-guidance`)
 
-Use only macOS/Linux shells. The only valid sources are `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`; never promote repository-local guidance to global scope or configure Cursor, Zed, or Gemini.
+Use only macOS/Linux shells. The only valid sources are `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`; never promote repository-local guidance to global scope or configure Cursor, Zed.
 
 1. **Choose:** ask which existing file is canonical.
 2. **Preflight:** resolve `scripts/setup-guidance.sh` relative to this file; run `status <claude|codex>`. The source must resolve to a regular file and must not resolve through its target.

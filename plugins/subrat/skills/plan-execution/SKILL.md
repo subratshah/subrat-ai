@@ -15,7 +15,8 @@ Build one durable execution plan from a PRD, HLD, Figma design, or any combinati
 4. Inspect the codebase for each component and mark it implemented, partial, or missing with evidence.
 5. Derive a rough phase estimate from component count and documented complexity; label it as an estimate.
 6. Present the proposed plan and any sparse or uncertain sections.
-7. After approval, create or update `.claude/agent-memory/execution-plan.md`. Never overwrite an existing plan without showing what will change.
+7. After approval, create or update `.agents/agent-memory/execution-plan.md`. Never overwrite an existing plan without showing what will change.
+8. Render that file to HTML by following `../plan-in-html/references/invoke-from-other-skills.md`, using the fixed slug `execution-plan`. A validation failure blocks reporting the render as done.
 
 ## Output
 

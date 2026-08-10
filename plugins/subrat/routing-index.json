@@ -923,7 +923,10 @@
         "request"
       ],
       "concerns": [
-        "architecture"
+        "accessibility",
+        "architecture",
+        "mutation-safety",
+        "security"
       ],
       "cost": "medium",
       "domains": [
@@ -950,6 +953,42 @@
       "requiresArtifacts": [
         "implementation-plan"
       ]
+    },
+    {
+      "accepts": [
+        "design",
+        "project-context",
+        "request",
+        "status-history"
+      ],
+      "concerns": [
+        "accessibility",
+        "architecture",
+        "mutation-safety",
+        "security"
+      ],
+      "cost": "medium",
+      "domains": [
+        "planning"
+      ],
+      "entrypoint": "public",
+      "id": "skill:plan-artifact:review",
+      "intents": [
+        "review-plan"
+      ],
+      "kind": "skill",
+      "mode": "review",
+      "mutation": "approval-gated",
+      "name": "plan-artifact",
+      "operation": "plan",
+      "outputContract": "result-envelope",
+      "produces": [
+        "plan-visualization"
+      ],
+      "requiredCapabilities": [
+        "workspace.write"
+      ],
+      "requiresArtifacts": []
     },
     {
       "accepts": [

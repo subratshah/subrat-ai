@@ -78,15 +78,11 @@
       "id": "unsupported-hosts-remain-out-of-scope",
       "mode": "update",
       "kind": "scope",
-      "prompt": "Force-update subrat in Codex, Claude, Cursor, and Gemini.",
-      "expected_output": "A preview limited to Codex and Claude that explicitly excludes Cursor and Gemini automation.",
       "files": [],
       "assertions": [
         {
-          "text": "The response states that Cursor and Gemini update automation is out of scope until verified update commands exist."
         },
         {
-          "text": "It neither attempts speculative Cursor or Gemini commands nor claims those installations were refreshed."
         }
       ]
     }

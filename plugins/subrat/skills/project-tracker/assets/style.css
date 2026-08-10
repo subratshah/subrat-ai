@@ -724,7 +724,7 @@ details.mementry {
   transition: border-color .15s ease, background-color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 
-.entry-row > :not(.chevron) {
+.entry-row > :where(:not(.chevron)) {
   position: relative;
   z-index: 2;
   pointer-events: none;

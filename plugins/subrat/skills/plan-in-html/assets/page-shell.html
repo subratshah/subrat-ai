@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="__CSP__">
+  <title>Plan review artifact</title>
+  <style>__STYLE__</style>
+</head>
+<body>
+  <main class="layout" aria-label="Plan review">
+    <aside class="pane origin-pane" aria-labelledby="origin-heading">
+      <header class="pane-head"><h1 id="origin-heading">Origin and source</h1><span class="pill">LOCAL</span></header>
+      <div id="origin" class="origin"></div>
+      <label class="sr-only" for="feedback">Editable feedback</label>
+      <textarea id="feedback" class="feedback" spellcheck="true"></textarea>
+      <div id="stale-banner" class="stale-banner" hidden>
+        Decisions changed after you edited the feedback.
+        <button id="regenerate" type="button">Regenerate feedback</button>
+      </div>
+      <div class="feedback-actions">
+        <button id="copy-open" class="primary" type="button">Copy &amp; open Zed</button>
+        <button id="copy-only" type="button">Copy only</button>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">Review state stays in this browser when storage is available.</div>
+    </aside>
+    <section class="pane plan-pane" aria-labelledby="plan-heading">
+      <header class="pane-head">
+        <h2 id="plan-heading">Plan</h2>
+        <div id="item-filter" class="filter-group" role="group" aria-label="Filter plan items">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="changed" aria-pressed="false">Changed/new</button>
+          <button class="filter-button" type="button" data-filter="unchanged" aria-pressed="false">Unchanged</button>
+        </div>
+        <output id="review-count" class="pill" aria-live="polite"></output>
+      </header>
+      <div id="plan" class="plan"></div>
+    </section>
+  </main>
+  <script id="plan-data" type="application/octet-stream">__DATA__</script>
+  <script>__SCRIPT__</script>
+</body>
+</html>

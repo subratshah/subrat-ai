@@ -104,9 +104,10 @@
       ]
     },
     {
-      "name": "plan-artifact", "family": "planning", "description": "Render competing plan options as an interactive browser annotation artifact.", "evalPath": "evals/plan-artifact", "status": "stable",
+      "name": "plan-artifact", "family": "planning", "description": "Render multi-point planning documents as secure interactive browser review artifacts.", "evalPath": "evals/plan-artifact", "status": "stable",
       "modes": [
-        {"name":"render","intents":["render-plan","compare-plans"],"operation":"plan","accepts":["request","implementation-plan"],"produces":["plan-visualization"],"requiresArtifacts":["implementation-plan"],"requiredCapabilities":["workspace.write"],"mutation":"approval-gated","cost":"medium","outputContract":"result-envelope","entrypoint":"public","domains":["planning"],"concerns":["architecture"]}
+        {"name":"render","intents":["render-plan","compare-plans"],"operation":"plan","accepts":["request","implementation-plan"],"produces":["plan-visualization"],"requiresArtifacts":["implementation-plan"],"requiredCapabilities":["workspace.write"],"mutation":"approval-gated","cost":"medium","outputContract":"result-envelope","entrypoint":"public","domains":["planning"],"concerns":["architecture","security","accessibility","mutation-safety"]},
+        {"name":"review","intents":["review-plan"],"operation":"plan","accepts":["request","design","status-history","project-context"],"produces":["plan-visualization"],"requiresArtifacts":[],"requiredCapabilities":["workspace.write"],"mutation":"approval-gated","cost":"medium","outputContract":"result-envelope","entrypoint":"public","domains":["planning"],"concerns":["architecture","security","accessibility","mutation-safety"]}
       ]
     },
     {

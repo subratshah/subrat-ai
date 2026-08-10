@@ -8,9 +8,6 @@ description: Force-refresh the installed `subrat` plugin in Codex and Claude aft
 Refresh only the `subrat-ai` marketplace and installed `subrat` plugin in Codex and Claude. This
 workflow changes local host state and always requires approval after previewing the exact actions.
 
-Cursor and Gemini update automation is out of scope until their update commands are verified. Do
-not attempt to update them or claim their installations were refreshed.
-
 ## Preflight and approval
 
 Before changing local state:

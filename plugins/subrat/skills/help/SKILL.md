@@ -47,7 +47,7 @@ _Generated from `plugins/subrat/skill-catalog.json`; edit the catalog, then run 
 | `plan-spec` | Interview the user and write a decision-complete feature specification. |
 | `plan-parity` | Compare platform implementations, designs, and requirements to identify parity gaps. |
 | `plan-handoff` | Write a concise session handoff with decisions, state, and next actions. |
-| `plan-artifact` | Render competing plan options as an interactive browser annotation artifact. |
+| `plan-artifact` | Render multi-point planning documents as secure interactive browser review artifacts. |
 
 ### Projects
 
