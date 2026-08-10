@@ -1,0 +1,15 @@
+{
+  "name": "subrat",
+  "description": "Subrat engineering workflows for GitHub Copilot: planning, pull requests, delivery tracking, and testing.",
+  "version": "3.1.1",
+  "author": { "name": "Subrat Shah" },
+  "license": "MIT",
+  "skills": "./skills/",
+  "keywords": [
+    "engineering",
+    "planning",
+    "pr-review",
+    "testing",
+    "graphite"
+  ]
+}

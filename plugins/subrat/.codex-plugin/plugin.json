@@ -1,7 +1,7 @@
 {
   "name": "subrat",
   "version": "3.0.1",
-  "description": "Engineering workflows for planning, pull requests, delivery tracking, and testing.",
+  "description": "Subrat engineering workflows for Codex: planning, pull requests, delivery tracking, and testing.",
   "author": {
     "name": "Subrat Shah"
   },

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "subrat",
-  "description": "Engineering workflows for planning, pull requests, delivery tracking, and testing.",
+  "description": "Subrat engineering workflows for Claude Code: planning, pull requests, delivery tracking, and testing.",
   "version": "3.0.1",
   "author": { "name": "Subrat Shah" },
   "license": "MIT",
