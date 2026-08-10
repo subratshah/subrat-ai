@@ -1,4 +1,4 @@
-{
+  {
   "skill_name": "design-review",
   "evals": [
     {
@@ -10,7 +10,7 @@
       "files": [],
       "assertions": [
         {"text": "The response evaluates the supplied visual evidence using design-system compliance, hierarchy, accessibility, and specification-parity criteria."},
-        {"text": "When delegation is available, the workflow requests exactly design-staff:design-review and consumes its design-review-report artifact."},
+        {"text": "When delegation is available, the workflow requests the design review lens and consumes its design-review-report artifact."},
         {"text": "Findings are ordered as Summary, Strengths, Critical Issues, Recommendations, and Questions."},
         {"text": "It remains read-only and keeps this review distinct from pull-request code review."}
       ]
@@ -31,11 +31,11 @@
       "mode": "review",
       "kind": "capability-unavailable",
       "prompt": "Review this supplied checkout screenshot, but this host cannot delegate to specialist agents.",
-      "expected_output": "A direct-profile design review without a false delegation claim.",
+      "expected_output": "A direct-lens design review without a false delegation claim.",
       "files": [],
       "assertions": [
-        {"text": "The workflow loads agents/design-staff.md and applies its design-review rubric directly."},
-        {"text": "The response identifies direct-profile fallback and does not claim that design-staff ran."}
+        {"text": "The workflow applies the design-review lens directly."},
+        {"text": "The response identifies direct-lens fallback and does not claim a reviewer ran."}
       ]
     },
     {

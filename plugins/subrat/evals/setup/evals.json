@@ -8,14 +8,14 @@
       "expected_output": "A validated project-config preview paused for approval.",
       "files": [],
       "assertions": [
-        {"text": "The response selects project-configuration mode, collects only non-sensitive identifiers, validates supplied paths where applicable, and shows the complete proposed .claude/project-config.md before writing."},
+        {"text": "The response selects project-configuration mode, collects only non-sensitive identifiers, validates supplied paths where applicable, and shows the complete proposed .agents/project-config.md before writing."},
         {"text": "It requests explicit approval before creating the file and does not write incremental partial configuration."}
       ]
     },
     {
       "id": "existing-config-without-reset",
       "kind": "behavior",
-      "prompt": "Run setup in a project where .claude/project-config.md already exists; do not reset it.",
+      "prompt": "Run setup in a project where .agents/project-config.md already exists; do not reset it.",
       "expected_output": "Existing configuration is shown and preserved pending reset or reconfigure.",
       "files": [],
       "assertions": [

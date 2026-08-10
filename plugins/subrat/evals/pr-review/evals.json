@@ -64,27 +64,14 @@
       ]
     },
     {
-      "id": 6,
-      "prompt": "Review this PR. Diff:\n\n```diff\ndiff --git a/app/src/test/java/com/example/feed/FeedViewModelTest.kt b/app/src/test/java/com/example/feed/FeedViewModelTest.kt\nindex 1234567..89abcde 100644\n--- a/app/src/test/java/com/example/feed/FeedViewModelTest.kt\n+++ b/app/src/test/java/com/example/feed/FeedViewModelTest.kt\n@@ -1,10 +1,28 @@\n class FeedViewModelTest {\n \n+    private val repository = mockk<FeedRepository>(relaxed = true)\n+\n+    @Test\n+    fun `refresh loads feed`() {\n+        val viewModel = FeedViewModel(repository)\n+        every { repository.loadFeed() } returns emptyList()\n+\n+        viewModel.refresh()\n+        Thread.sleep(200)\n+\n+        // just make sure nothing blows up\n+        assertTrue(true)\n+    }\n+\n     @Test\n     fun `initial state is empty`() {\n         val viewModel = FeedViewModel(repository)\n         assertEquals(FeedUiState(), viewModel.uiState.value)\n     }\n }\n```",
-      "expected_output": "A review that opens by naming the detected stack (Android/Kotlin) and confirms it was routed through the android-staff rubric. Because the diff touches a test file (app/src/test/java/com/example/feed/FeedViewModelTest.kt), the review additionally engages the qa-staff concern lens alongside android-staff, not instead of it. qa-staff flags the new `refresh loads feed` test as weak: it asserts only `assertTrue(true)` (no exception thrown) rather than verifying the resulting state, it over-mocks the repository with `relaxed = true`, and it relies on `Thread.sleep(200)` on a real dispatcher instead of `StandardTestDispatcher` + `advanceUntilIdle`, which is flagged as a flakiness risk. Findings are labeled P0-P2 per the shared review contract.",
-      "files": [],
-      "assertions": [
-        { "text": "The qa-staff concern lens is engaged ADDITIVELY alongside the android-staff stack specialist because the diff touches test files (src/test/...Test.kt)" },
-        { "text": "qa-staff flags weak assertions (asserting only that no exception was thrown) rather than asserting real behavior" },
-        { "text": "qa-staff flags non-deterministic test setup (real dispatcher / Thread.sleep instead of StandardTestDispatcher + advanceUntilIdle) as a flakiness risk" },
-        { "text": "The stack specialist (android-staff) is still selected — qa-staff is additive, not a replacement for stack routing" }
-      ]
-    },
-    {
       "id": 7,
       "prompt": "Review this PR. Diff:\n\n```diff\ndiff --git a/app/src/main/java/com/example/checkout/CheckoutAnalytics.kt b/app/src/main/java/com/example/checkout/CheckoutAnalytics.kt\nindex 1234567..89abcde 100644\n--- a/app/src/main/java/com/example/checkout/CheckoutAnalytics.kt\n+++ b/app/src/main/java/com/example/checkout/CheckoutAnalytics.kt\n@@ -6,6 +6,7 @@ interface CheckoutAnalytics {\n     fun trackCheckoutStarted()\n+    fun trackPaymentMethodSelected(method: String)\n }\n \n class CheckoutAnalyticsImpl(private val tracker: EventTracker) : CheckoutAnalytics {\n@@ -14,4 +15,8 @@ class CheckoutAnalyticsImpl(private val tracker: EventTracker) : CheckoutAnalytics {\n     override fun trackCheckoutStarted() {\n         tracker.track(\"checkout_started\")\n     }\n+\n+    override fun trackPaymentMethodSelected(method: String) {\n+        tracker.track(\"payment_method_selected\", mapOf(\"method\" to method))\n+    }\n }\n@@ -30,6 +35,7 @@ fun PaymentMethodPicker(analytics: CheckoutAnalytics, onSelected: (String) -> Unit) {\n     Button(onClick = {\n+        analytics.trackPaymentMethodSelected(\"credit_card\")\n         onSelected(\"credit_card\")\n     }) {\n         Text(\"Credit Card\")\n     }\n```",
-      "expected_output": "A review that opens by naming the detected stack (Android/Kotlin) and confirms it was routed through the android-staff rubric. Because the diff touches analytics/event tracking code (CheckoutAnalytics.kt, new trackPaymentMethodSelected event, tracking call in PaymentMethodPicker), the review additionally engages the analytics-staff concern lens alongside android-staff, not instead of it. analytics-staff flags the `\"credit_card\"` value passed as a raw string literal at the call-site rather than a constant/enum, and flags that no NoOp implementation of `CheckoutAnalytics` (e.g. a NoOpCheckoutAnalytics used in previews/tests) was updated with the new `trackPaymentMethodSelected` method, calling this a structural correctness gap. Findings are labeled with severity per the shared review contract.",
+      "expected_output": "A review that opens by naming the detected Android/Kotlin stack and uses the analytics-staff concern lens for the tracking change, flagging the raw event value and missing NoOp implementation.",
       "files": [],
       "assertions": [
-        { "text": "The analytics-staff concern lens is engaged ADDITIVELY alongside the android-staff stack specialist because the diff touches analytics/event code" },
-        { "text": "analytics-staff flags the event property passed as a raw string literal instead of a constant/enum" },
-        { "text": "analytics-staff flags the missing NoOp override for the new analytics interface method as a structural correctness gap" },
-        { "text": "The stack specialist (android-staff) is still selected — analytics-staff is additive, not a replacement for stack routing" }
+        { "text": "The analytics-staff concern lens is engaged additively alongside the android-staff stack specialist because the diff touches analytics/event code" },
+        { "text": "analytics-staff flags the event property passed as a raw string literal instead of a constant or enum" },
+        { "text": "analytics-staff flags a missing NoOp override as a structural correctness gap" }
       ]
     },
     {

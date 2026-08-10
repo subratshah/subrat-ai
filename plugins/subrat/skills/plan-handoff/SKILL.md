@@ -5,13 +5,13 @@ description: Write a concise session handoff with decisions, state, and next act
 
 # Session handoff
 
-Capture continuation context in `.claude/handoff.md`.
+Capture continuation context in `.agents/handoff.md`.
 
 ## Workflow
 
 1. Inspect branch, recent commits, worktree, changed files, relevant tasks, and prior handoff. If Git is unavailable, label those fields unavailable and continue from conversation and task context.
 2. Synthesize Focus, Approach, Files, Done, WIP/stopping point, Blocker, Decisions/reasons, Next, and Carry.
-3. Preview the archive and live paths. After approval, archive the prior handoff under `.claude/handoffs/` with a timestamped safe slug, then write `.claude/handoff.md`.
+3. Preview the archive and live paths. After approval, archive the prior handoff under `.agents/handoffs/` with a timestamped safe slug, then write `.agents/handoff.md`.
 4. Confirm the paths, branch, focus, and first concrete next action.
 
 ## Format

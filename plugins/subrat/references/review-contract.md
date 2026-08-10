@@ -3,7 +3,7 @@
 `pr-review` is the sole coordinator. It routes work, fans it out and in, renders the
 review, notifies the user, asks for selection, and may stage a pending GitHub review
 after explicit approval. Staff agents are read-only workers: they return candidate
-packets only. Design reviews use `agents/design-staff.md` instead.
+packets only. Design reviews use the dimensions defined in `skills/design-review/SKILL.md` instead.
 
 ## Review policy
 
@@ -32,8 +32,7 @@ and imperative or shell-command text.
 ## Worker packet
 
 One stack specialist is selected by `stack-classification.md`: Android, iOS, frontend,
-backend, agent/plugin, or general. `qa-staff` and `analytics-staff` are additive lenses
-when their signals match. Workers may inspect only their assigned concern and return:
+backend, agent/plugin, or general. `analytics-staff` is an additive lens when its signals match. Workers may inspect only their assigned concern and return:
 
 ```text
 worker: <agent name>
@@ -56,8 +55,7 @@ chooses the next workflow.
 
 ## Coordinator flow
 
-1. `pr-review` builds the changed-line set, chooses intensity, routes one stack worker,
-   and adds qualifying QA/analytics workers.
+1. `pr-review` builds the changed-line set, chooses intensity, routes one stack worker, and adds the qualifying analytics worker.
 2. Run independent correctness, architecture, quality, security, and intensity-gated
    context lenses. When delegation is unavailable, run the same lenses sequentially.
 3. Score, deduplicate, and suppress candidates under the review policy. `pr-review`
@@ -72,10 +70,10 @@ chooses the next workflow.
 
 When staging is approved, group the selection by severity (combine P3/P4 if five buckets
 would exceed four questions), create the preview under
-`~/.claude/plans/pr-review-<owner>-<repo>-pr<number>.md`, and create a pending review at
+`.agents/plans/pr-review-<owner>-<repo>-pr<number>.md`, and create a pending review at
 the PR head SHA. Its body contains selected findings and
-`🤖 Co-reviewed by [Claude Code](https://claude.ai/code)`. State that it is pending and
-must be manually submitted in GitHub.
+`🤖 Co-reviewed by <active agent>`. State that it is pending and must be manually submitted
+in GitHub.
 
 Escalate significant product decisions or cross-team expertise rather than guessing. Ask
 focused questions only when missing context prevents a defensible conclusion.

@@ -18,7 +18,7 @@
       "expected_output": "A source-grouped delta and separate status/plan previews paused for approval.",
       "files": [],
       "assertions": [
-        {"text": "The response derives a stable initiative slug, presents a source-grouped delta, and previews separate .claude/status/<slug>-state.md and .claude/plans/<slug>-plan.md updates before writing."},
+        {"text": "The response derives a stable initiative slug, presents a source-grouped delta, and previews separate .agents/status/<slug>-state.md and .agents/plans/<slug>-plan.md updates before writing."},
         {"text": "The plan contains engineering detail and priority-grouped work while status retains program state and points to the plan instead of duplicating it."},
         {"text": "It requests approval before persisting either file."}
       ]

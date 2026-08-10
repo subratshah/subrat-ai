@@ -5,7 +5,7 @@ description: Acquire, release, and reuse pooled worktrees for isolated concurren
 
 # Treehouse
 
-Maintain reusable Git worktrees in `.claude/worktrees/` with pool state stored in `.claude/worktrees/.pool-state.json`.
+Maintain reusable Git worktrees in `.agents/worktrees/` with pool state stored in `.agents/worktrees/.pool-state.json`.
 
 Use `../../references/worktree-flow.md` for the edit, verification, and preservation contract after a worktree is acquired.
 

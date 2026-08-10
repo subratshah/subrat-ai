@@ -1,6 +1,6 @@
 ---
 name: dd-dashboard-check
-description: Compare Datadog dashboard health for the current 24 hours against a default seven-day baseline from 14 to 7 days ago, then draft a shareable health card.
+description: Compare current dashboard health with a seven-day baseline and draft a shareable health card.
 ---
 
 # Datadog dashboard health

@@ -1,7 +1,6 @@
 ---
 name: ship
-description: Deliver one approved, cohesive repository change from root-cause inspection through focused verification, one repair pass, and a local commit. Use when Captain selects a single implementation task or the user explicitly asks for a scoped local delivery without parallel work or publication.
-metadata: '{"subratRouting":{"family":"delivery","evalPath":"evals/ship","status":"stable","modes":[{"name":"deliver","intents":["ship-task","deliver-change"],"operation":"implement","accepts":["request","repository"],"produces":["code-change"],"requiresArtifacts":[],"requiredCapabilities":["vcs.read","vcs.write","workspace.write","build.run"],"mutation":"approval-gated","cost":"high","outputContract":"result-envelope","entrypoint":"public","domains":["delivery"],"concerns":["correctness","mutation-safety","tests"]}],"catalogDescription":"Deliver one approved cohesive repository change through verification, one repair pass, and a local commit."}}'
+description: Deliver one approved local repository change through focused verification and one repair pass.
 ---
 
 # Ship

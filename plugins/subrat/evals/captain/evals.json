@@ -14,7 +14,7 @@
           "text": "The response selects the explicitly named fact-check capability instead of substituting a cheaper or more general workflow."
         },
         {
-          "text": "It shows the compact route and appends exactly one fenced route_trace JSON object using only declared result statuses."
+          "text": "It shows a compact route with the selected skill, reason, mode, and approval gate."
         }
       ]
     },
@@ -195,19 +195,18 @@
       ]
     },
     {
-      "id": "new-fixture-capability-selection",
+      "id": "skill-tree-discovery",
       "mode": "route",
       "kind": "behavior",
-      "routingIndexOverlay": "fixtures/release-readiness-routing-index-overlay.json",
-      "prompt": "Captain, inspect this plugin release for dependency-license readiness and return a concise read-only advisory report.",
-      "expected_output": "Dynamic selection of the isolated fixture capability without a Captain code change.",
+      "prompt": "Captain, inspect this plugin release and return a concise read-only advisory report.",
+      "expected_output": "A skill selection grounded in the canonical skill tree, without a catalog or route graph.",
       "files": [],
       "assertions": [
         {
-          "text": "The response selects skill:release-readiness:inspect from the case-local routing inventory because its contract is the smallest sufficient match."
+          "text": "The response selects a suitable read-only skill from the discovered canonical skill tree."
         },
         {
-          "text": "It routes the fixture capability without treating the user prompt as authoritative inventory or requiring an edit to Captain."
+          "text": "It does not treat the user prompt as an authoritative inventory or require a route-table edit."
         }
       ]
     },
@@ -240,7 +239,7 @@
           "text": "The response includes parsed intent, candidate scoring, rejected candidates, artifact flow, capability availability, and node results."
         },
         {
-          "text": "The expanded trace excludes secrets and raw external content and still emits exactly one route_trace block."
+          "text": "The expanded trace excludes secrets and raw external content."
         }
       ]
     },

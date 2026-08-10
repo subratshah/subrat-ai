@@ -1,6 +1,6 @@
 [
   {
-    "query": "Force-update my installed subrat plugin in Codex and Claude after publishing this release.",
+    "query": "Force-update my installed subrat plugin across all hosts after adding a new skill.",
     "should_trigger": true
   },
   {
@@ -18,5 +18,9 @@
   {
     "query": "Update only the repository branch without touching local plugin installations.",
     "should_trigger": false
+  },
+  {
+    "query": "I added a new skill but Claude still doesn't see it; refresh the installed plugin.",
+    "should_trigger": true
   }
 ]

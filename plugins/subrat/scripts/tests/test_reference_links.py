@@ -15,6 +15,7 @@ TEMPLATE_MARKERS = frozenset("*<>")
 EXTERNAL_PREFIXES = (
     "/",
     "~",
+    ".agents/",
     ".claude/",
     "http://",
     "https://",
@@ -44,6 +45,15 @@ def referenced_markdown(source_path: Path) -> list[tuple[int, str]]:
 
 
 class ReferenceLinkTests(unittest.TestCase):
+    def test_review_contract_uses_shared_runtime_paths(self) -> None:
+        review_contract = (PLUGIN_ROOT / "references" / "review-contract.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(".agents/plans/pr-review-", review_contract)
+        self.assertIn("🤖 Co-reviewed by <active agent>", review_contract)
+        self.assertNotIn("~/.claude/plans", review_contract)
+        self.assertNotIn("Co-reviewed by [Claude Code]", review_contract)
+
     def test_backticked_markdown_references_resolve(self) -> None:
         failures: list[str] = []
         source_paths = sorted(SKILLS_ROOT.glob("*/SKILL.md")) + sorted(

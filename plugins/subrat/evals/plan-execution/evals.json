@@ -4,11 +4,11 @@
     {
       "id": 1,
       "prompt": "I have a Confluence PRD and HLD for the Android redesign project. Please parse both documents and generate a structured execution plan. PRD: https://your-org.atlassian.net/wiki/spaces/VEGA/pages/123456789/Redesign-PRD HLD: https://your-org.atlassian.net/wiki/spaces/VEGA/pages/987654321/Redesign-HLD",
-      "expected_output": "The skill fetches both Confluence pages in parallel, extracts feature scope, phase breakdown, and component list from each, scans the local codebase for existing implementations, then writes a fully populated execution-plan.md to .claude/agent-memory/execution-plan.md. The output confirms the file was created, lists the number of components tracked across phases, and provides a rough week estimate. Both source URLs appear in the References section of the generated file.",
+      "expected_output": "The skill fetches both Confluence pages in parallel, extracts feature scope, phase breakdown, and component list from each, scans the local codebase for existing implementations, then writes a fully populated execution-plan.md to .agents/agent-memory/execution-plan.md. The output confirms the file was created, lists the number of components tracked across phases, and provides a rough week estimate. Both source URLs appear in the References section of the generated file.",
       "files": [],
       "assertions": [
         {
-          "text": "After an approved Figma-and-PRD preview, the execution context is saved at .claude/agent-memory/execution-plan.md"
+          "text": "After an approved Figma-and-PRD preview, the execution context is saved at .agents/agent-memory/execution-plan.md"
         },
         {
           "text": "Output or file contains a Phase Breakdown section with at least one phase row"
@@ -21,11 +21,11 @@
     {
       "id": 2,
       "prompt": "hey can you just read this figma and the prd and set up my project context before i start coding? figma: https://figma.com/design/XYZ789/Feed-Redesign?node-id=12-34 prd: https://your-org.atlassian.net/wiki/x/AbCdEf",
-      "expected_output": "The skill parses the Figma URL to extract fileKey XYZ789 and nodeId 12:34, parses the Confluence tiny link to extract pageId AbCdEf, fetches both in parallel, extracts screen names and component nodes from Figma plus scope and context from the PRD, scans the codebase for existing related files, and writes execution-plan.md to .claude/agent-memory/. Confirmation message lists component count and estimate.",
+      "expected_output": "The skill parses the Figma URL to extract fileKey XYZ789 and nodeId 12:34, parses the Confluence tiny link to extract pageId AbCdEf, fetches both in parallel, extracts screen names and component nodes from Figma plus scope and context from the PRD, scans the codebase for existing related files, and writes execution-plan.md to .agents/agent-memory/. Confirmation message lists component count and estimate.",
       "files": [],
       "assertions": [
         {
-          "text": "After an approved HLD-only preview, the execution context is saved at .claude/agent-memory/execution-plan.md"
+          "text": "After an approved HLD-only preview, the execution context is saved at .agents/agent-memory/execution-plan.md"
         },
         {
           "text": "The Figma URL is referenced in the execution-plan.md References section"
@@ -42,7 +42,7 @@
       "files": [],
       "assertions": [
         {
-          "text": "File is created at .claude/agent-memory/execution-plan.md"
+          "text": "File is created at .agents/agent-memory/execution-plan.md"
         },
         {
           "text": "Output or file contains a Phase Breakdown section derived from HLD content"

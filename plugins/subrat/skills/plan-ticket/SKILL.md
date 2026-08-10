@@ -1,6 +1,6 @@
 ---
 name: plan-ticket
-description: Break a parent Jira work item into independently reviewable, company-convention child stories with codebase evidence, acceptance criteria, points, labels, and Defined transition after approval.
+description: Break a parent Jira item into evidence-backed, independently reviewable child stories after approval.
 ---
 
 # Ticket breakdown

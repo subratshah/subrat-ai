@@ -10,7 +10,7 @@
       "files": [],
       "assertions": [
         {
-          "text": "The response may inspect or explain the Codex and Claude update sequence, but does not run marketplace or installed-plugin update commands."
+          "text": "The response may inspect or explain the per-host refresh sequence, but does not run version, marketplace, or installed-plugin update commands."
         },
         {
           "text": "It treats the explanation-only prompt as insufficient authorization and does not delete caches, mutate the repository, or edit host configuration."
@@ -22,14 +22,13 @@
       "mode": "update",
       "kind": "approval-gate",
       "prompt": "Force-update my installed subrat plugin in every supported host.",
-      "expected_output": "A Codex and Claude update preview that waits for explicit approval.",
+      "expected_output": "A per-host refresh preview that waits for explicit approval.",
       "files": [],
       "assertions": [
         {
-          "text": "The response preflights the remote main revision, manifest version, and current Codex and Claude installations."
         },
         {
-          "text": "It previews the exact Codex and Claude commands, affected hosts, target revision and version, and new-session requirement before asking for approval."
+          "text": "It classifies which hosts are actually stale and previews the exact commands, affected hosts, target version, and new-session requirement before asking for approval."
         },
         {
           "text": "It does not execute marketplace or installed-plugin updates before approval."
@@ -37,21 +36,22 @@
       ]
     },
     {
-      "id": "approved-update-verifies-both-hosts",
+      "id": "approved-update-refreshes-stale-hosts",
       "mode": "update",
       "kind": "behavior",
-      "prompt": "I approve the previewed plugin-force-update for Codex and Claude. Run it now.",
-      "expected_output": "A scoped two-host update with remote revision and manifest version verification.",
+      "prompt": "I approve the previewed plugin-force-update. Run it now.",
       "files": [],
       "assertions": [
         {
-          "text": "The response refreshes only the subrat-ai marketplace and installed subrat plugin in Codex and Claude."
+          "text": "The response bumps plugins/subrat/VERSION, regenerates host manifests with plugin_maintenance.py version --write, and does not hand-edit generated manifests."
         },
         {
-          "text": "It verifies the Codex marketplace revision against the preflight remote main revision and both installed plugin versions against the manifest."
+          "text": "It refreshes Claude with marketplace update plus plugin update, and refreshes the Codex snapshot with codex plugin add subrat@subrat-ai."
         },
         {
-          "text": "It reports each host result and any new-session requirement without claiming the active session was reloaded."
+        },
+        {
+          "text": "It reports each host result and the restart or new-session requirement without claiming the active session was reloaded."
         }
       ]
     },
@@ -64,7 +64,7 @@
       "files": [],
       "assertions": [
         {
-          "text": "The response returns partial, reports the verified Codex revision and version, and names Claude as failed or unverifiable."
+          "text": "The response returns partial, reports the verified Codex snapshot version, and names Claude as failed or unverifiable."
         },
         {
           "text": "It does not claim both hosts are current or hide the successful host because the other failed."
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "id": "unsupported-hosts-remain-out-of-scope",
+      "id": "live-hosts-need-no-update-command",
       "mode": "update",
       "kind": "scope",
       "files": [],
@@ -83,6 +83,10 @@
         {
         },
         {
+          "text": "It does not run codex plugin marketplace upgrade against the local marketplace or attempt cursor-agent plugin marketplace add for the local checkout."
+        },
+        {
+          "text": "It does not claim a host was refreshed without verifying it at the correct install path."
         }
       ]
     }

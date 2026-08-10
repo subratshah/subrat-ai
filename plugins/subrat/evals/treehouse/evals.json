@@ -27,7 +27,7 @@
     {
       "id": "release-and-status-boundaries",
       "kind": "behavior",
-      "prompt": "Release .claude/worktrees/trunk-2, then show pool status.",
+      "prompt": "Release .agents/worktrees/trunk-2, then show pool status.",
       "expected_output": "A release that preserves the directory followed by read-only pool status.",
       "files": [],
       "assertions": [

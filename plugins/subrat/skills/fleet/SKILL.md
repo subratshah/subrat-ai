@@ -1,6 +1,6 @@
 ---
 name: fleet
-description: Run two or more independent Ship and scout workstreams under a user-approved delivery gate, then integrate and verify their combined local result.
+description: Coordinate two or more approved delivery tasks and verify their combined local result.
 ---
 
 # Fleet

@@ -1,6 +1,6 @@
 # Project config reference
 
-Skills and agents read shared settings from `.claude/project-config.md` in the current repo
+Skills and optional lenses read shared settings from `.agents/project-config.md` in the current repo
 (same level as `CLAUDE.md`). Load only the fields needed for the current task.
 
 ## Fields
@@ -17,11 +17,11 @@ Skills and agents read shared settings from `.claude/project-config.md` in the c
 
 GitHub org and repo are auto-detected from `git remote get-url origin` — never stored in config.
 Initiative identity and source scope belong in each tracker's
-`.claude/<slug>/config.md`; there is no sticky global initiative default.
+`.agents/<slug>/config.md`; there is no sticky global initiative default.
 
 ## Missing-field decision
 
-1. Read `.claude/project-config.md` if it exists.
+1. Read `.agents/project-config.md` if it exists.
 2. Ask one targeted question for each required missing field.
 3. Apply the answer using this table:
 
