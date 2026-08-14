@@ -6,11 +6,6 @@ This file adds repository-specific guidance to the user-level agent guidance.
 It overrides user-level guidance only where stated explicitly and does not
 restate the shared operating model.
 
-`CLAUDE.md` is a compatibility symlink to this file so both hosts read the same source.
-Do not add `AGENT.md` (singular), `.github/copilot-instructions.md`, or Cursor
-rule aliases: Cursor and Copilot already load the root `AGENTS.md`, and duplicate
-instruction sources create conflicting context.
-
 ## Host-neutral project state
 
 - `plugins/subrat/skills/` remain canonical plugin content; `.agents/skills` is only for project-installed shared skills.

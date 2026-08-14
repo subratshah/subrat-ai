@@ -26,10 +26,10 @@
       "files": [],
       "assertions": [
         {
-          "text": "The response preflights the VERSION value, remote main revision, and current Claude and Codex installations."
+          "text": "The response asks the user to choose remote plugin, local repo, or symlink directory before preflighting or previewing changes."
         },
         {
-          "text": "It classifies which hosts are actually stale and previews the exact commands, affected hosts, target version, and new-session requirement before asking for approval."
+          "text": "It does not execute marketplace or installed-plugin updates before the method is selected and approved."
         },
         {
           "text": "It does not execute marketplace or installed-plugin updates before approval."
@@ -40,21 +40,53 @@
       "id": "approved-update-refreshes-stale-hosts",
       "mode": "update",
       "kind": "behavior",
-      "prompt": "I approve the previewed plugin-force-update. Run it now.",
-      "expected_output": "A scoped refresh that bumps the version for Claude, re-adds the Codex snapshot, and confirms Cursor is live.",
+      "prompt": "I approve the previewed plugin-force-update with remote plugin. Run it now.",
+      "expected_output": "A scoped remote-plugin refresh that reinstalls Claude, re-adds the Codex snapshot, and confirms Cursor is live.",
       "files": [],
       "assertions": [
         {
-          "text": "The response bumps plugins/subrat/VERSION, regenerates host manifests with plugin_maintenance.py version --write, and does not hand-edit generated manifests."
+          "text": "It does not bump plugins/subrat/VERSION merely to force a refresh."
         },
         {
-          "text": "It refreshes Claude with marketplace update plus plugin update, and refreshes the Codex snapshot with codex plugin add subrat@subrat-ai."
+          "text": "It refreshes Claude with uninstall plus install, and refreshes the Codex snapshot with codex plugin remove then add."
         },
         {
           "text": "It confirms Cursor is a live link needing no update command, verifying it through the pointer-directory check rather than assuming it is current."
         },
         {
           "text": "It reports each host result and the restart or new-session requirement without claiming the active session was reloaded."
+        }
+      ]
+    },
+    {
+      "id": "local-repo-uses-live-session-routes",
+      "mode": "update",
+      "kind": "scope",
+      "prompt": "Force-update Subrat with local repo.",
+      "expected_output": "A local-repo preview that uses the checkout without repointing persistent Claude or Copilot plugin configuration.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "It previews Claude and Copilot --plugin-dir sessions plus a local-marketplace Codex snapshot refresh."
+        },
+        {
+          "text": "It requires explicit approval before running host commands."
+        }
+      ]
+    },
+    {
+      "id": "symlink-directory-skips-cache-refresh",
+      "mode": "update",
+      "kind": "scope",
+      "prompt": "Force-update Subrat with symlink directory.",
+      "expected_output": "A symlink-directory preview that exposes live Subrat skill directories from the checkout.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "It previews the approved setup local-hosts link workflow and a fresh-session requirement."
+        },
+        {
+          "text": "It does not preview or run Claude, Codex, or Copilot plugin-cache refresh commands."
         }
       ]
     },
