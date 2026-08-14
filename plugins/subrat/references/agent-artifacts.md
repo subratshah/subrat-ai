@@ -1,12 +1,17 @@
 # Durable agent artifacts
 
-Use these local, agent-readable artifacts only when their content can be reused
-after the current session. Keep every artifact concise, evidence-based, and
+Use these local, untracked artifacts only when their content can be reused after
+the current session. Use lowercase kebab-case initiative names and name files
+`MM-DD_<type>_<slug>.<extension>`. Keep artifacts concise, evidence-based, and
 free of credentials.
 
-## Live plan
+- Agent-facing Markdown: `.agents/<initiative>/`
+- Long-form user-facing HTML: `.agents/.tmp/<initiative>/`
+- Temporary/session output: the OS temporary directory
 
-Location: `.agents/plans/MM-DD_<slug>.md`
+## Plan
+
+Location: `.agents/<initiative>/MM-DD_plan_<slug>.md`
 
 ```md
 # <task>
@@ -20,7 +25,7 @@ State: active | blocked | complete
 
 ## Work
 #### Planned paths:
-#### Todo:
+#### Tasks:
 - [ ] ...
 
 ## Handoff
@@ -31,9 +36,12 @@ State: active | blocked | complete
 #### Next action:
 ```
 
-## Analysis
+Keep decisions and tasks in the plan. Do not create separate decision or task
+documents.
 
-Location: `.agents/analysis/MM-DD_<slug>.md`
+## Supporting agent document
+
+Location: `.agents/<initiative>/MM-DD_<type>_<slug>.md`
 
 ```md
 # <topic>
@@ -64,3 +72,13 @@ recommendation names the smallest next investigation.
 Create a review artifact only for reusable findings about a fixed subject such
 as a diff, plan, PR, design, or test result. Define its template before first
 use; do not invent a second plan or analysis format.
+
+## Long-form user communication
+
+Location: `.agents/.tmp/<initiative>/MM-DD_<type>_<slug>.html`
+
+Use self-contained HTML for long-form plans, specs, reviews, investigations,
+comparisons, timelines, status, and questionnaires. An HTML artifact may
+synthesize multiple Markdown documents or repository evidence; it does not need
+an exact Markdown source. When feedback changes agent work, record the lasting
+decision or task in the initiative plan.

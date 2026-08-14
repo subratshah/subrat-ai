@@ -12,9 +12,8 @@ Interview before writing or implementing.
 1. Establish the problem, audience, and testable success criteria.
 2. Resolve scope, edge cases, error states, parity, design references, tickets, dependencies, performance, accessibility, and explicit exclusions.
 3. Continue asking focused questions until material decisions are settled; never invent requirements.
-4. Present the complete draft in the conversation for review.
-5. Only after approval, write `.agents/specs/<feature-name>.md` with Problem, Success Criteria, Scope, Technical Approach, Edge Cases, Open Questions, Jira, and Figma references.
-6. Render that file to HTML by following `../plan-in-html/references/invoke-from-other-skills.md`, using the `spec` slug prefix. A validation failure blocks reporting the render as done.
+4. Create a self-contained digest with Problem, Success Criteria, Scope, Technical Approach, Edge Cases, Open Questions, Jira, and Figma references; present it for review.
+5. After approval, persist the approved specification in the durable project store and keep the digest as the user-facing artifact. Follow `../html-artifact/references/invoke-from-other-skills.md` for the HTML contract.
 7. Report the path and recommend implementing from the reviewed specification in a fresh context.
 
 ## Fallback
@@ -24,5 +23,5 @@ If project files cannot be read or written, complete the interview and return th
 ## Rules
 
 - Never begin implementation.
-- Never write the file before the user reviews the draft.
+- Never mark the specification approved before the user reviews the digest.
 - Preserve unresolved questions explicitly.

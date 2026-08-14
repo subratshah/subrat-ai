@@ -1,4 +1,0 @@
-interface:
-  display_name: "Plan in HTML"
-  short_description: "Review any planning Markdown in the browser"
-  default_prompt: "Use $plan-in-html to render this planning document as an interactive browser review."

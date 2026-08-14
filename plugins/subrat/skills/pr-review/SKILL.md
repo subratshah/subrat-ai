@@ -10,7 +10,7 @@ description: Review a pull request or local diff with needed specialist lenses a
 1. Review a referenced pull request or the local diff. Architecture questions without a diff may be answered directly.
 2. Fetch complete changed files, metadata, and a zero-context diff. Build an exact changed-line set.
 3. Stop or confirm before reviewing closed, draft, trivial automated, or already-reviewed unchanged work.
-4. Apply `../../references/stack-classification.md` for routing and `../../references/review-contract.md` for the coordinator/worker protocol, policy, and output gate.
+4. Apply `../../references/stack-classification.md` for routing and `../../references/review-contract.md` for the coordinator/worker protocol, policy, and output gate. Present findings first as a digest draft following `../html-artifact/references/pr-review-digest.md`; do not post to GitHub until explicitly approved.
 5. If GitHub access is unavailable, accept a supplied diff but label PR metadata and thread checks unavailable; follow `../../references/tool-fallbacks.md` rather than implying live-review coverage.
 
 ## Quality and impact

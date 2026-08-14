@@ -13,6 +13,8 @@ Review rendered UI or a design reference for design-system compliance, hierarchy
 2. When Figma access is available, load the referenced frame and relevant tokens. If it is unavailable, say so and continue from the screenshot or description rather than guessing.
 3. Apply the review dimensions below to the available visual evidence; do not invent unavailable tokens or design intent.
 4. Return findings in this order: Summary, Strengths, Critical Issues, Recommendations, Questions.
+   For a non-trivial review, present that draft as a self-contained `html-artifact` conversation
+   document before any requested implementation; keep the review read-only.
 
 ## Review dimensions
 
