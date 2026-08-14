@@ -47,7 +47,6 @@ _Generated from `skills/*/SKILL.md`; run `plugin_maintenance.py docs --write` af
 |---|---|
 | `plan-execution` | Turn requirements and designs into durable execution context for future sessions. |
 | `plan-handoff` | Update the live task plan with decisions, state, and next actions. |
-| `plan-in-html` | Create a local interactive review artifact for structured Markdown plans and decisions. |
 | `plan-lld` | Resolve requirement gaps and produce a low-level design before implementation. |
 | `plan-parity` | Compare platform implementations, designs, and requirements to identify parity gaps. |
 | `plan-spec` | Interview the user and write a decision-complete feature specification. |
@@ -83,8 +82,10 @@ _Generated from `skills/*/SKILL.md`; run `plugin_maintenance.py docs --write` af
 |---|---|
 | `btw` | Run a small, explicit read or write task in the background while the primary task continues. Use when the user says "BTW" or asks for a non-blocking aside that must not take over or interrupt the current task. |
 | `captain` | Route an engineering request to the smallest safe Subrat workflow. |
+| `commit-strategy` | Group and stage Git commits for a non-trivial working-tree diff. Pass `fixup` to group changes by existing commits and prepare `git commit --fixup` follow-ups. Use immediately before staging or committing a prepared diff; exclude unrelated changes and show the staging plan required by the active host approval policy. Do not use for commit-message wording, scope conventions, releases, publishing, or ordinary Git status questions; read repository guidance for those rules. |
 | `fleet` | Coordinate two or more approved delivery tasks and verify their combined local result. |
 | `help` | List the plugin skills by workflow family and explain how to invoke them. |
+| `html-artifact` | Use for substantial plans, specs, LLDs, execution/parity/ticket/PR/design reviews, investigations, comparisons, timelines, status, questionnaires, wireframes, or editable reports that benefit from a local HTML surface. Use the warm bounded workbench; draft PR reviews before GitHub posting. Skip simple answers, ordinary implementation, and explicit chat/Markdown requests. |
 | `parallel-agents` | Partition independent work across subagents with disjoint ownership and live progress. |
 | `plugin-force-update` | Refresh the installed Subrat plugin across hosts so newly added skills are discoverable, only when the user explicitly requests an update. |
 | `setup` | Configure project identifiers or install approved native guidance links. |

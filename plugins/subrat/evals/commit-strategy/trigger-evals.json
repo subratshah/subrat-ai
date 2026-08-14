@@ -1,0 +1,27 @@
+[
+  {
+    "id": "trigger-before-staging",
+    "prompt": "Use commit-strategy immediately before staging this non-trivial multi-file diff.",
+    "should_trigger": true
+  },
+  {
+    "id": "trigger-before-prepared-commit",
+    "prompt": "Use commit-strategy before committing the prepared multi-file diff.",
+    "should_trigger": true
+  },
+  {
+    "id": "no-trigger-message-only",
+    "prompt": "Suggest a commit message for the change; do not inspect or stage files.",
+    "should_trigger": false
+  },
+  {
+    "id": "no-trigger-release-publishing",
+    "prompt": "Publish the release and update its version metadata.",
+    "should_trigger": false
+  },
+  {
+    "id": "no-trigger-status-question",
+    "prompt": "What does git status show right now?",
+    "should_trigger": false
+  }
+]
