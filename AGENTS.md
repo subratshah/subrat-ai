@@ -19,15 +19,39 @@ restate the shared operating model.
 - Version incrementally for each release, defaulting to the next patch version unless the user explicitly requests a minor or major bump.
 - For how to group changes into commits, see the `commit-strategy` skill (invoke it right before staging).
 
+## Network write guard
+
+`plugins/subrat/hooks/` installs a `PreToolUse` guard that denies outbound
+network writes before they run: `git push`, `gt submit`, mutating `gh`/`curl`/
+`wget` calls, package publishes, `docker push`, remote `scp`/`rsync`/`s3`/`gsutil`
+copies, session uploads, and MCP tools whose name reads as a write verb
+(including gateway `execute_tool` calls, which are unwrapped so the inner tool
+name is judged).
+
+Local work is untouched — `git commit`, `fetch`, `pull`, read-only `gh`/`curl`,
+builds and tests all pass through.
+
+To authorise a write, the operator either types `!allow-writes:<scope>` in a
+prompt — granting that scope for 30 minutes in this session — or exports
+`SUBRAT_ALLOW_NETWORK_WRITES=1` before starting the CLI for a blanket grant. A
+denial names the scope that would unlock it.
+
+Agents cannot self-authorise. Do not write the consent file, do not emit the
+directive on the user's behalf, and do not attempt an inline
+`SUBRAT_ALLOW_NETWORK_WRITES=1 git push` — that is detected and blocked
+explicitly. When blocked, report the denial and ask the operator.
+Ask the user rather than trying to bypass the guard.
+
+Verified blocking on Claude Code and Copilot CLI. On Codex the hook must be
+approved once in an interactive session before it takes effect, because Codex
+trusts hook commands by hash and skips untrusted ones silently.
+
 ## Graphify
 
-If `graphify-out/.graphify-disabled` exists, do not use Graphify automatically. Use normal search/read tools unless the user explicitly requests Graphify.
+Graphify is disabled for this repository. Use normal search and read tools
+(`grep`, `glob`, file reads) for codebase questions, and do not run `graphify
+update .` after editing source files.
 
-When `graphify-out/graph.json` exists:
-
-- For codebase questions, first run `graphify query "<question>"`; use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts.
-- Prefer `graphify-out/wiki/index.md` for broad navigation when it exists.
-- Read `graphify-out/GRAPH_REPORT.md` only for broad architecture review or when query, path, and explain do not provide enough context.
-- After modifying code, run `graphify update .` to keep the graph current.
-
-These rules are also enforced mechanically by `plugins/subrat/hooks/hooks.json` (grep/read reminders on `PreToolUse`, an update reminder on `PostToolUse` after source-file edits) for both Claude Code and Codex. Treat this section as the rationale; the hook is what actually fires.
+`graphify-out/` is stale local output only; it is gitignored and carries a
+`.graphify-disabled` marker. Use Graphify here only when the user asks for it
+explicitly.

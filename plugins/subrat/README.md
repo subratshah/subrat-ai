@@ -80,6 +80,7 @@ _Generated from `skills/*/SKILL.md`; run `plugin_maintenance.py docs --write` af
 
 | Skill | Purpose |
 |---|---|
+| `agent-init` | Initialize a repository with evidence-based AGENTS.md guidance and Claude, Copilot, and optional Cursor compatibility links. |
 | `btw` | Run a small, explicit read or write task in the background while the primary task continues. Use when the user says "BTW" or asks for a non-blocking aside that must not take over or interrupt the current task. |
 | `captain` | Route an engineering request to the smallest safe Subrat workflow. |
 | `commit-strategy` | Group and stage Git commits for a non-trivial working-tree diff. Pass `fixup` to group changes by existing commits and prepare `git commit --fixup` follow-ups. Use immediately before staging or committing a prepared diff; exclude unrelated changes and show the staging plan required by the active host approval policy. Do not use for commit-message wording, scope conventions, releases, publishing, or ordinary Git status questions; read repository guidance for those rules. |

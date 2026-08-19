@@ -1,0 +1,6 @@
+[
+  {"query":"Initialize this repo with AGENTS.md and link Claude and Copilot guidance.","should_trigger":true},
+  {"query":"Set up agent-agnostic repository instructions and preview the links.","should_trigger":true},
+  {"query":"Explain what AGENTS.md is without changing files.","should_trigger":false},
+  {"query":"Commit my current local changes.","should_trigger":false}
+]

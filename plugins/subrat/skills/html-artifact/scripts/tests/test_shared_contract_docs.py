@@ -67,7 +67,7 @@ class SharedContractDocsTests(unittest.TestCase):
 
     def test_type_references_do_not_repeat_shared_lifecycle_rules(self):
         duplicated = (
-            ".agents/.tmp/<initiative>",
+            ".agents/.tmp/MM-DD_<initiative>",
             "receiver pre-flight",
             "bottom-left Send / copy",
             "native local-file opener",

@@ -1,17 +1,22 @@
 # Durable agent artifacts
 
 Use these local, untracked artifacts only when their content can be reused after
-the current session. Use lowercase kebab-case initiative names and name files
+the current session. Use lowercase kebab-case initiative names. Directories use
+their creation date as `MM-DD_<initiative>`; files use
 `MM-DD_<type>_<slug>.<extension>`. Keep artifacts concise, evidence-based, and
-free of credentials.
+free of credentials. Lowercase and kebab-case names, then strip the `MM-DD_`
+directory prefix before matching. Resolve one exact normalized initiative slug
+to an existing directory automatically. For similar names (one slug contains
+the other, or they share two whole hyphen-separated tokens), present candidates
+and require a choice before reuse; never merge separate initiatives automatically.
 
-- Agent-facing Markdown: `.agents/<initiative>/`
-- Long-form user-facing HTML: `.agents/.tmp/<initiative>/`
+- Agent-facing Markdown: `.agents/MM-DD_<initiative>/`
+- Long-form user-facing HTML: `.agents/.tmp/MM-DD_<initiative>/`
 - Temporary/session output: the OS temporary directory
 
 ## Plan
 
-Location: `.agents/<initiative>/MM-DD_plan_<slug>.md`
+Location: `.agents/MM-DD_<initiative>/MM-DD_plan_<slug>.md`
 
 ```md
 # <task>
@@ -41,7 +46,7 @@ documents.
 
 ## Supporting agent document
 
-Location: `.agents/<initiative>/MM-DD_<type>_<slug>.md`
+Location: `.agents/MM-DD_<initiative>/MM-DD_<type>_<slug>.md`
 
 ```md
 # <topic>
@@ -75,7 +80,7 @@ use; do not invent a second plan or analysis format.
 
 ## Long-form user communication
 
-Location: `.agents/.tmp/<initiative>/MM-DD_<type>_<slug>.html`
+Location: `.agents/.tmp/MM-DD_<initiative>/MM-DD_<type>_<slug>.html`
 
 Use self-contained HTML for long-form plans, specs, reviews, investigations,
 comparisons, timelines, status, and questionnaires. An HTML artifact may

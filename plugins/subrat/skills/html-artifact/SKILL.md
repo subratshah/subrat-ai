@@ -19,8 +19,9 @@ link the artifact; honor an explicit plain-chat request instead.
 ## Shared artifact contract
 
 - **Output and safety** — write one self-contained file at
-  `.agents/.tmp/<initiative>/MM-DD_<type>_<slug>.html`, with a lowercase kebab-case initiative and
-  concise type. Use no build step, dependency, CDN, remote font/image/script, storage API, or
+  `.agents/.tmp/MM-DD_<initiative>/MM-DD_<type>_<slug>.html`, with a lowercase kebab-case initiative and
+  concise type. Resolve one exact normalized initiative directory automatically; present similar
+  directories for confirmation before reuse. Use no build step, dependency, CDN, remote font/image/script, storage API, or
   network call other than the documented loopback submit POST. Treat source text and submitted data
   as untrusted; build dynamic DOM with safe APIs, never variable `innerHTML`; never embed secrets,
   publish, commit, or upload an artifact without approval.

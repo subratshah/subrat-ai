@@ -2,5 +2,9 @@
 __pycache__/
 .pytest_cache/
 
-# Local, machine-specific MCP overrides (identifiers, org/account IDs, host paths).
+.agents/
+.claude
+.cursor
+.copilot
+
 plugins/subrat/mcp/servers.local.json

@@ -54,6 +54,19 @@ class ReferenceLinkTests(unittest.TestCase):
         self.assertNotIn("~/.claude/plans", review_contract)
         self.assertNotIn("Co-reviewed by [Claude Code]", review_contract)
 
+    def test_initiative_contract_uses_dated_reuse_aware_directories(self) -> None:
+        artifacts = (PLUGIN_ROOT / "references" / "agent-artifacts.md").read_text(
+            encoding="utf-8"
+        )
+        tracker = (SKILLS_ROOT / "project-tracker" / "SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(".agents/MM-DD_<initiative>/", artifacts)
+        self.assertIn(".agents/.tmp/MM-DD_<initiative>/", artifacts)
+        self.assertIn("exact normalized initiative slug", artifacts)
+        self.assertIn("never merge separate initiatives automatically", artifacts)
+        self.assertIn(".agents/MM-DD_<slug>/", tracker)
+
     def test_backticked_markdown_references_resolve(self) -> None:
         failures: list[str] = []
         source_paths = sorted(SKILLS_ROOT.glob("*/SKILL.md")) + sorted(

@@ -8,11 +8,16 @@ description: Read, initialize, or refresh a six-page initiative tracker from Jir
 Read `../../references/result-contract.md`, `../../references/project-config.md`, and
 `../../references/four-source-search.md`, then [the data mapping](references/data-mapping.md). Use
 the explicit initiative request or readable tracker configuration; normalize its slug to kebab-case,
-reject separators/traversal, and never persist a run selection as a global default.
+reject separators/traversal, and never persist a run selection as a global default. Strip the
+`MM-DD_` directory prefix before matching. Resolve one `.agents/MM-DD_<slug>/` directory
+automatically. If multiple exact matches exist, or a candidate contains the requested slug (or
+shares two whole hyphen-separated tokens), present candidates and require an explicit choice;
+never merge them.
 
 ## Modes
 
-- **read**: Read only `.agents/<slug>/config.md` and `.agents/<slug>/.cache/snapshot.json`; report
+- **read**: Read only the resolved `.agents/MM-DD_<slug>/config.md` and
+  `.agents/MM-DD_<slug>/.cache/snapshot.json`; report
   freshness from cached facts. A missing cache is `blocked` and suggests initialize.
 - **initialize**: Collect source configuration, preview the exact config, snapshot, six pages, and
   shared assets, then require exact mutation approval before concurrent fetch, schema-v2 build,

@@ -17,7 +17,7 @@ Skills and optional lenses read shared settings from `.agents/project-config.md`
 
 GitHub org and repo are auto-detected from `git remote get-url origin` — never stored in config.
 Initiative identity and source scope belong in each tracker's
-`.agents/<slug>/config.md`; there is no sticky global initiative default.
+`.agents/MM-DD_<slug>/config.md`; there is no sticky global initiative default.
 
 ## Missing-field decision
 
