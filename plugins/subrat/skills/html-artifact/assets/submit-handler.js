@@ -7,6 +7,7 @@
 //   submitToAgent(payload, options)  primary export
 //   submitToClaude(payload, options) alias, kept for familiarity
 //   copyToClipboard(text, options)   use for ANY clipboard write in an artifact
+//   artifactEnvelope(kind, data)     build the documented payload envelope
 //
 // Delivery modes, in order:
 //   1. receiver — the generating agent injected window.__SUBRAT_SUBMIT_URL__
@@ -62,6 +63,10 @@
     var url = options.url || window.__SUBRAT_SUBMIT_URL__;
     if (!url) return clipboardSubmit(json, options, note);
 
+    // Start clipboard access in the click gesture, before the callback can fail.
+    // ponytail: one shared copy path; split only if artifacts need distinct payloads.
+    var copied = copyToClipboard(json, { onResult: function () {} });
+
     var controller = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = setTimeout(function () {
       if (controller) controller.abort();
@@ -81,19 +86,31 @@
       ]);
     }
     return request.then(function (response) {
-      if (!response.ok) return submitFailure(json, options, note);
-      notify(options, (options.receiverMessage || 'Sent to the agent.') + note);
-      return 'receiver';
+      return copied.then(function (copyResult) {
+        if (!response.ok) return submitFailure(json, options, note, copyResult);
+        var message = (options.receiverMessage || 'Sent to the agent.') + note;
+        if (copyResult === 'copied') message += ' Payload copied.';
+        notify(options, message);
+        return 'receiver';
+      });
     }).catch(function () {
-      return submitFailure(json, options, note);
+      return copied.then(function (copyResult) {
+        return submitFailure(json, options, note, copyResult);
+      });
     }).then(function (result) {
       clearTimeout(timer);
       return result;
     });
   }
 
-  function submitFailure(json, options, note) {
-    if (options.clipboardFallback !== false) return clipboardSubmit(json, options, note);
+  function submitFailure(json, options, note, copyResult) {
+    if (options.clipboardFallback !== false) {
+      if (copyResult === 'copied') {
+        notify(options, (options.clipboardMessage || 'Copied — paste it back into the agent thread.') + note);
+        return Promise.resolve('clipboard');
+      }
+      return clipboardSubmit(json, options, note);
+    }
     var message = (options.failureMessage || 'Send failed. Copy feedback and paste it into the agent thread.')
       + (note || '');
     if (typeof options.onFailure === 'function') options.onFailure(message, json);
@@ -207,7 +224,25 @@
     setTimeout(function () { area.focus(); area.select(); }, 0);
   }
 
+  // One place builds the envelope. Both collectors used to assemble it
+  // independently, which is how the inspect collector drifted to reporting
+  // kind 'digest' and the document title instead of the generated path.
+  function artifactEnvelope(kind, data, doc) {
+    doc = doc || document;
+    var root = doc.querySelector('[data-artifact]');
+    return {
+      skill: 'html-artifact',
+      kind: (doc.body && doc.body.dataset && doc.body.dataset.kind) || kind,
+      artifact: (doc.body && doc.body.dataset && doc.body.dataset.artifact)
+        || (root && root.dataset.artifact)
+        || doc.title,
+      version: 1,
+      data: data
+    };
+  }
+
   window.submitToAgent = submitToAgent;
   window.submitToClaude = submitToAgent;
   window.copyToClipboard = copyToClipboard;
+  window.artifactEnvelope = artifactEnvelope;
 })();

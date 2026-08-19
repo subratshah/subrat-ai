@@ -7,7 +7,7 @@
 | Receiver | the pre-flight below returns a loopback URL; inject it verbatim as `window.__SUBRAT_SUBMIT_URL__` | a local session with shell access and Node available — the default for every artifact kind |
 | Clipboard | nothing; omit the URL | the pre-flight reported `UNAVAILABLE` or `ERROR`, or the POST fails at click time — a capability fallback, not a mode choice |
 
-Every artifact kind — digest and inspect — submits through the same receiver and
+Every artifact kind — digest, inspect, and wireframe — submits through the same receiver and
 the same `submitToAgent` fallback chain. Prefer the receiver whenever it is reachable; drop to
 clipboard only when the environment cannot support it, never because of which agent or session mode
 produced the artifact.
@@ -42,14 +42,25 @@ guarantee is "cannot leave this machine," not "cannot POST."
 
 ## Payload envelope
 
+`submit-handler.js` exposes `artifactEnvelope(kind, data)` and every collector uses it, so the
+envelope has one implementation. It reads `kind` and `artifact` from `body[data-kind]` and
+`body[data-artifact]` — bake both in at generation time — and falls back to the `kind` argument and
+the document title only when they are missing.
+
 ```js
-submitToAgent({
+submitToAgent(artifactEnvelope('matrix', { /* shaped per inspect.md */ }));
+```
+
+That produces:
+
+```js
+{
   skill: 'html-artifact',
   kind: 'matrix',
-  artifact: '<absolute path of this file, baked in at generation time>',
+  artifact: '<path of this file, baked in at generation time>',
   data: { /* shaped per inspect.md */ },
   version: 1
-});
+}
 ```
 
 Pass `{ redactSecrets: true }` as the second argument for config- or env-shaped editors. That is a

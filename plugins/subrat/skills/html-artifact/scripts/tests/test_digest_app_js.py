@@ -54,6 +54,11 @@ class DigestAppTests(unittest.TestCase):
         self.assertIn("data-digest-general-feedback", source)
         self.assertIn("generalFeedback", source)
 
+    def test_delegates_clipboard_delivery_to_the_shared_handler(self):
+        source = APP_JS.read_text(encoding="utf-8")
+        self.assertIn("view.submitToAgent(payload", source)
+        self.assertNotIn("view.copyToClipboard", source)
+
     def test_copy_payload_includes_current_general_feedback(self):
         result = self.run_script(r"""
           const section={dataset:{feedbackSection:'summary',feedbackTitle:'Summary'},matches:()=>true,value:'Same'};

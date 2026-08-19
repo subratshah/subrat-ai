@@ -1,5 +1,5 @@
 // Inspect behaviour shared by inspect artifacts.
-// Pairs with theme.css (.artifact-shell/.artifact-sidebar/.toc/.artifact-card/.chip/.submitbar) and with
+// Pairs with theme.css (.artifact-shell/.artifact-sidebar/.toc/.artifact-card/.chip) and with
 // submit-handler.js, which must be inlined ahead of this file.
 //
 // Contract with the renderer:
@@ -132,17 +132,11 @@
         return;
       }
 
-      var payload = {
-        skill: 'html-artifact',
-        kind: document.body.dataset.kind || 'digest',
-        artifact: document.title,
-        version: 1,
-        data: {
-          source: document.body.dataset.source || '',
-          overall: overall ? overall.value.trim() : '',
-          sections: sections
-        }
-      };
+      var payload = window.artifactEnvelope('inspect', {
+        source: document.body.dataset.source || '',
+        overall: overall ? overall.value.trim() : '',
+        sections: sections
+      });
 
       setStatus('Sending…', false);
       window.submitToAgent(payload, {

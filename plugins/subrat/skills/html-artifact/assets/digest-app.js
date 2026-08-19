@@ -55,19 +55,28 @@
     return { sections: sections, answers: answers };
   }
 
+  // submit-handler.js owns the envelope in the browser. The local branch only
+  // exists so this file stays require-able for unit tests without a window.
+  function envelope(kind, data, doc) {
+    if (typeof window !== 'undefined' && window.artifactEnvelope) {
+      return window.artifactEnvelope(kind, data, doc);
+    }
+    var root = doc.querySelector('[data-artifact]');
+    return {
+      skill: 'html-artifact',
+      kind: (doc.body.dataset && doc.body.dataset.kind) || kind,
+      artifact: (doc.body.dataset && doc.body.dataset.artifact) || (root && root.dataset.artifact) || doc.title,
+      version: 1,
+      data: data
+    };
+  }
+
   function payloadFor(doc, initial) {
     var changes = collectChanges(doc, initial);
     var general = doc.querySelector('[data-digest-general-feedback]');
     var generalFeedback = general ? valueOf(general) : '';
     if (!changes.sections.length && !changes.answers.length && !generalFeedback) return null;
-    var root = doc.querySelector('.digest');
-    return {
-      skill: 'html-artifact',
-      kind: 'digest',
-      artifact: (doc.body.dataset && doc.body.dataset.artifact) || (root && root.dataset.artifact) || doc.title,
-      version: 1,
-      data: Object.assign(changes, generalFeedback ? { generalFeedback: generalFeedback } : {})
-    };
+    return envelope('digest', Object.assign(changes, generalFeedback ? { generalFeedback: generalFeedback } : {}), doc);
   }
 
   function initialize(doc, view) {
@@ -95,10 +104,6 @@
         return;
       }
       show('Copying feedback and sending…', false);
-      view.copyToClipboard(JSON.stringify(payload, null, 2), {
-        onResult: function () {},
-        message: 'Feedback copied. Sending to the agent…'
-      });
       view.submitToAgent(payload, {
         redactSecrets: true,
         clipboardFallback: false,

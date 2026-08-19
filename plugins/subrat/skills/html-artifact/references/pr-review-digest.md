@@ -19,6 +19,6 @@ Use this composition for a PR review draft. It is a digest, not a GitHub write.
 
 ## Visual thesis
 
-Use a bounded up-to-1720px warm workbench. Put the quality gate in an embedded window, use red only for
+Use the bounded `--workbench` warm workbench. Put the quality gate in an embedded window, use red only for
 blocking/risk findings, olive for verified strengths, terracotta for the review action, and dark
 panels only for minimal code/diff excerpts. Keep every finding visible; collapse only supporting logs.
