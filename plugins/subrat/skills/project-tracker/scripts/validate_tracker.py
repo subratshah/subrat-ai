@@ -15,7 +15,7 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import parse_qs, urlparse
 
 
-SOURCE_TYPES = {"github", "slack", "jira", "confluence"}
+SOURCE_TYPES = {"github", "slack", "jira", "confluence", "office"}
 RENDERABLE_COLLECTIONS = (
     "tickets", "prs", "open_items", "decisions", "risks", "meetings", "memory",
     "changelog", "config_entries",

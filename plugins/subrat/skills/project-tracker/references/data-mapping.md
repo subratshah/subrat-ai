@@ -79,8 +79,9 @@ Card details never repeat `Source:`. They render `Summary:`, optional `Author:`,
 in that order. Include `Author:` only when the snapshot contains an evidence-backed author; omit
 the whole line otherwise. Keep `source_timestamp` unchanged in `<time datetime="...">` and show
 its date as `DD-Mmm` using a three-letter English month abbreviation (for example, `03-Aug`).
-`data-source` is always one of `github`/`slack`/`jira`/`confluence` — a ticket is always `jira`,
-a PR is always `github`; an `open_items[]` entry varies by where it originated. Disclosure and
+`data-source` is always one of `github`/`slack`/`jira`/`confluence`/`office` — a ticket is always
+`jira`, a PR is always `github`; an `open_items[]` entry varies by where it originated. `office`
+covers Outlook/Microsoft 365 email evidence. Disclosure and
 filtering behavior are handled entirely by `assets/app.js` — never add a per-page `<script>`.
 At load, `app.js` replaces the visual chevron with a native full-row disclosure button, including
 an item-specific accessible name, `aria-expanded`, and an `aria-controls` link to the body. Every
@@ -190,7 +191,7 @@ rows when clicked; do not prune the list per page.
 
 ## Source filter tab markup (status/tasks/open-items only)
 
-A second, independent `{{SOURCE_FILTER_SECTION}}` — GitHub / Slack / Jira / Confluence — appears
+A second, independent `{{SOURCE_FILTER_SECTION}}` — GitHub / Slack / Jira / Confluence / Office — appears
 above the Status group on status.html, tasks.html, and open-items.html. Memory, Meetings, and
 Config omit the entire Source group. Its container carries `data-facet="source"` (the Status
 container carries `data-facet="status"`) so `assets/app.js` can select the matching row attribute:
@@ -203,13 +204,15 @@ container carries `data-facet="status"`) so `assets/app.js` can select the match
     <button class="filter-tab" data-filter="slack"><span class="filter-icon" aria-hidden="true"></span>Slack</button>
     <button class="filter-tab" data-filter="jira"><span class="filter-icon" aria-hidden="true"></span>Jira</button>
     <button class="filter-tab" data-filter="confluence"><span class="filter-icon" aria-hidden="true"></span>Confluence</button>
+    <button class="filter-tab" data-filter="office"><span class="filter-icon" aria-hidden="true"></span>Office</button>
   </div>
 </div>
 ```
 
 On a fresh URL with no facet query state, no Source filter is selected. Button order is always
-**GitHub, Slack, Jira, Confluence** — fixed, not alphabetical, and not pruned to sources present.
-Source and Status combine via **AND**; e.g. Blocked + Jira shows only blocked Jira records.
+**GitHub, Slack, Jira, Confluence, Office** — fixed, not alphabetical, and not pruned to sources
+present. `office` covers Outlook/Microsoft 365 email evidence and reuses the `source-microsoft.svg`
+icon. Source and Status combine via **AND**; e.g. Blocked + Jira shows only blocked Jira records.
 
 Navigation icons and Jira/Confluence/Microsoft source icons are local SVGs in `assets/icons/`,
 copied to `docs/icons/` on render. Navigation uses ordinary CSS background images—not masks—so

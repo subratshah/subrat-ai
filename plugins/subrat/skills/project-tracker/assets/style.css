@@ -24,6 +24,7 @@
   --source-slack: #FF5C8A;
   --source-jira: #579DFF;
   --source-confluence: #79B8FF;
+  --source-office: #5EB89A;
   --page-glow: radial-gradient(1200px 600px at 78% -10%, #12243340 0%, transparent 60%);
 
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -83,6 +84,7 @@
     --source-slack: #A70B3B;
     --source-jira: #0052CC;
     --source-confluence: #0B57D0;
+    --source-office: #157A6E;
     --github-icon-filter: none;
     --nav-icon-filter: none;
     --page-glow: none;
@@ -110,6 +112,7 @@ html.theme-light {
   --source-slack: #A70B3B;
   --source-jira: #0052CC;
   --source-confluence: #0B57D0;
+  --source-office: #157A6E;
   --github-icon-filter: none;
   --nav-icon-filter: none;
   --page-glow: none;
@@ -134,6 +137,7 @@ html.theme-dark {
   --source-slack: #FF5C8A;
   --source-jira: #579DFF;
   --source-confluence: #79B8FF;
+  --source-office: #5EB89A;
   --github-icon-filter: invert(1) grayscale(1) brightness(1.35);
   --nav-icon-filter: invert(1);
   --page-glow: radial-gradient(1200px 600px at 78% -10%, #12243340 0%, transparent 60%);
@@ -533,6 +537,7 @@ body {
 .filter-tab[data-filter="slack"] { color: var(--source-slack); }
 .filter-tab[data-filter="jira"] { color: var(--source-jira); }
 .filter-tab[data-filter="confluence"] { color: var(--source-confluence); }
+.filter-tab[data-filter="office"] { color: var(--source-office); }
 
 .filter-icon {
   display: inline-block;
@@ -581,6 +586,7 @@ body {
 .filter-tab[data-filter="slack"] .filter-icon { background-image: var(--icon-slack); }
 .filter-tab[data-filter="jira"] .filter-icon { background-image: var(--icon-jira); }
 .filter-tab[data-filter="confluence"] .filter-icon { background-image: var(--icon-confluence); }
+.filter-tab[data-filter="office"] .filter-icon { background-image: var(--icon-microsoft); }
 
 .filter-tab[data-filter="blocked"].active { background-color: rgba(255, 95, 87, 0.1); border-left-color: var(--red); }
 .filter-tab[data-filter="open"].active { background-color: rgba(245, 166, 35, 0.1); border-left-color: var(--amber); }
@@ -595,6 +601,7 @@ body {
 .filter-tab[data-filter="slack"].active { background-color: rgba(224, 30, 90, 0.12); border-left-color: var(--source-slack); }
 .filter-tab[data-filter="jira"].active { background-color: rgba(38, 132, 255, 0.12); border-left-color: var(--source-jira); }
 .filter-tab[data-filter="confluence"].active { background-color: rgba(87, 157, 255, 0.12); border-left-color: var(--source-confluence); }
+.filter-tab[data-filter="office"].active { background-color: rgba(94, 184, 154, 0.12); border-left-color: var(--source-office); }
 
 /* ==========================================================================
    Status chips — outlined mono chips
@@ -1178,6 +1185,7 @@ a[href*="slack.com"]::before { background-image: var(--icon-slack); }
 .entry-row[data-source="confluence"] .entry-src::before { background-image: var(--icon-confluence); }
 [data-source-icon="microsoft"]::before,
 a[href*="teams.microsoft.com"]::before { background-image: var(--icon-microsoft); }
+[data-source-icon="office"]::before { background-image: var(--icon-microsoft); }
 
 :focus-visible {
   outline: 2px solid var(--accent);
