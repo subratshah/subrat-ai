@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 status <plugin-root> | install <plugin-root> <YYYY-MM-DD> --approved | restore <plugin-root> <backup-id> --approved | host-status <plugin-root> | local-hosts <plugin-root> <YYYY-MM-DD> --approved | catalog-status <plugin-root> | catalog-sync <plugin-root> --approved" >&2
+  echo "Usage: $0 status <plugin-root> | install <plugin-root> <YYYY-MM-DD> --approved | restore <plugin-root> <backup-id> --approved | host-status <plugin-root> | local-hosts <plugin-root> <YYYY-MM-DD> --approved" >&2
   exit 64
 }
 
@@ -97,33 +97,35 @@ host_status() {
       echo "$host=missing"
     fi
   done
-  echo "claude_local=claude --plugin-dir $plugin_root"
+  echo "claude_local=persistent subrat@subrat-ai from the local directory marketplace; claude --plugin-dir $plugin_root for live sessions"
   echo "codex_local=remove and re-add subrat@subrat-ai from the local marketplace"
   echo "copilot_local=copilot --plugin-dir $plugin_root"
-  echo "cursor_local=local plugin link plus $home_root/.cursor/skills symlinks"
+  echo "cursor_local=local plugin link"
   echo "published=https://github.com/<owner>/subrat-ai"
 }
 
 install_local_hosts() {
-  local plugin_root=$1 date=$2 cursor_target cursor_link skill_path stale_path stale_link
+  local plugin_root=$1 date=$2 cursor_target cursor_link repository_root marketplace_link marketplace_listing
   cursor_target="$home_root/.cursor/plugins/local/subrat"
   cursor_link="$plugin_root"
+  repository_root=$(absolute_path "$plugin_root/../..")
+  marketplace_link="$home_root/.agents/marketplaces/subrat-ai"
   install_one "$cursor_target" "$cursor_link" "$date"
-  # Cursor CLI does not register plugin-bundled skills, so link canonical skill directories.
-  for skill_path in "$plugin_root"/skills/*; do
-    [ -f "$skill_path/SKILL.md" ] || continue
-    install_one "$home_root/.cursor/skills/$(basename "$skill_path")" "$skill_path" "$date"
-    install_one "$home_root/.agents/skills/$(basename "$skill_path")" "$skill_path" "$date"
-  done
-  for stale_path in "$home_root"/.cursor/skills/*; do
-    [ -L "$stale_path" ] || continue
-    stale_link=$(readlink "$stale_path")
-    case "$stale_link" in
-      "$plugin_root"/skills/*)
-        [ -e "$stale_path" ] || { unlink "$stale_path"; echo "removed_stale=cursor:$stale_path"; }
-        ;;
-    esac
-  done
+  install_one "$marketplace_link" "$repository_root" "$date"
+  if command -v claude >/dev/null 2>&1; then
+    marketplace_listing=$(claude plugin marketplace list)
+    if printf '%s\n' "$marketplace_listing" | grep -q '^subrat-ai$'; then
+      printf '%s\n' "$marketplace_listing" | grep -Fq "Source: Directory ($marketplace_link)" || fail "refusing to replace non-local Claude marketplace: subrat-ai"
+    else
+      claude plugin marketplace add --scope user "$marketplace_link"
+    fi
+    if claude plugin list --json | grep -q '"id"[[:space:]]*:[[:space:]]*"subrat@subrat-ai"'; then
+      claude plugin uninstall --scope user subrat@subrat-ai
+    fi
+    claude plugin install --scope user subrat@subrat-ai
+  else
+    echo "skipped=claude command not found"
+  fi
   if command -v codex >/dev/null 2>&1; then
     if codex plugin list | grep -q '^subrat@subrat-ai'; then
       codex plugin remove subrat@subrat-ai --json
@@ -166,16 +168,7 @@ case "$action" in
     require_host_plugin_root "$plugin_root"
     install_local_hosts "$plugin_root" "$date"
     ;;
-  catalog-status)
-    [ "$#" = 2 ] || usage
-    plugin_root=$(absolute_path "$2")
-    python3 "$(dirname "$0")/skill_catalog.py" catalog-status "$plugin_root"
-    ;;
-  catalog-sync)
-    [ "$#" = 3 ] && [ "$3" = "--approved" ] || usage
-    plugin_root=$(absolute_path "$2")
-    python3 "$(dirname "$0")/skill_catalog.py" catalog-sync "$plugin_root" --approved
-    ;;
+
   restore)
     [ "$#" = 4 ] && [ "$4" = "--approved" ] || usage
     plugin_root=$(absolute_path "$2") backup_id=$3

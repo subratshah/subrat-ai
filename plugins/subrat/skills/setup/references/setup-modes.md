@@ -1,13 +1,16 @@
 # Setup modes
 
+Setup owns only initial Subrat plugin discovery, native guidance, and project configuration. Ongoing
+cross-host skill catalog management belongs to `plugin-force-update` mode `skill catalog`.
+
 ## Global guidance (`--global-guidance`)
 
 Use only macOS/Linux shells. The canonical sources are this plugin's `AGENTS.user.md` and
-`references/agent-artifacts.md`; never copy them or link an entire host directory. Resolve the plugin root and run `status <plugin-root>`; preview
-every native target and expected single-file link; then, after explicit approval, run `install
-<plugin-root> <YYYY-MM-DD> --approved`. Restore only after showing the exact backup set with
-`restore <plugin-root> <backup-id> --approved`. Replacements move to
-`<target>.backup-YYYY-MM-DD` (then `-2`, `-3`); never overwrite a backup. Start fresh sessions to
+`references/agent-artifacts.md`; never copy them or link an entire host directory. Resolve the plugin
+root and run `status <plugin-root>`; preview every native target and expected single-file link; then,
+after explicit approval, run `install <plugin-root> <YYYY-MM-DD> --approved`. Restore only after
+showing the exact backup set with `restore <plugin-root> <backup-id> --approved`. Replacements move
+to `<target>.backup-YYYY-MM-DD` (then `-2`, `-3`); never overwrite a backup. Start fresh sessions to
 verify.
 
 ## Local hosts (`--local-hosts`)
@@ -24,25 +27,19 @@ After approval:
 plugins/subrat/skills/setup/scripts/setup-guidance.sh local-hosts plugins/subrat YYYY-MM-DD --approved
 ```
 
-It maintains the Cursor local-plugin and native skill links, and re-adds Codex from its marketplace snapshot. Claude and Copilot can launch one live session through
-their native `--plugin-dir` flag. Codex has no live-link mode, so refresh its marketplace after
-source changes and start a fresh session.
+This is initial Subrat plugin discovery only. It links `~/.agents/marketplaces/subrat-ai` to the local
+repository, verifies that Claude's registered `subrat-ai` marketplace is that directory rather than a
+GitHub source, and installs/reinstalls user-scoped `subrat@subrat-ai` from it. It also maintains the
+Cursor local-plugin link and re-adds Codex from the local marketplace snapshot. Refuse to replace a
+Claude marketplace registered from another source. Claude and Copilot can launch a live development
+session through their native `--plugin-dir` flag. Cached plugin installations need an explicit refresh
+after source changes, followed by a fresh session.
 
-## Central skill catalog
-
-Preview the catalog without changing any host directory:
-
-```sh
-plugins/subrat/skills/setup/scripts/setup-guidance.sh catalog-status plugins/subrat
-```
-
-After reviewing the preview and explicitly approving it:
-
-```sh
-plugins/subrat/skills/setup/scripts/setup-guidance.sh catalog-sync plugins/subrat --approved
-```
-
-The catalog sources enabled Claude plugin skills, canonical Subrat skills from a clean local `main` checkout, and existing standalone `~/.agents/skills` entries. It preserves that central directory and creates individual links into Claude, Codex, Copilot, and Cursor. It distributes only skills; plugin commands, hooks, MCP, and other capabilities remain host-specific.
+`--local-hosts` does not create, remove, repair, or reconcile entries under `~/.agents/skills` or any
+host's native `skills/` directory. The former `symlink directory` wording is legacy shorthand for
+Subrat plugin discovery through the Cursor local-plugin link; it does not own the central skill
+catalog. Route skill fan-out, topology migration, repair, and rollback requests to
+`plugin-force-update` mode `skill catalog`. There are no catalog actions in `setup-guidance.sh`.
 
 ## Project configuration
 

@@ -89,8 +89,8 @@ _Generated from `skills/*/SKILL.md`; run `plugin_maintenance.py docs --write` af
 | `help` | List the plugin skills by workflow family and explain how to invoke them. |
 | `html-artifact` | Use for substantial plans, specs, LLDs, execution/parity/ticket/PR/design reviews, investigations, comparisons, timelines, status, questionnaires, wireframes, or editable reports that benefit from a local HTML surface. Use the warm bounded workbench; draft PR reviews before GitHub posting. Skip simple answers, ordinary implementation, and explicit chat/Markdown requests. |
 | `parallel-agents` | Partition independent work across subagents with disjoint ownership and live progress. |
-| `plugin-force-update` | Refresh the installed Subrat plugin across hosts so newly added skills are discoverable, only when the user explicitly requests an update. |
-| `setup` | Configure project identifiers or install approved native guidance links. |
+| `plugin-force-update` | Refresh Subrat plugin installations or preview and apply the central cross-host skill catalog, only when the user explicitly requests an update. |
+| `setup` | Perform initial Subrat plugin, guidance, or project configuration without owning skill catalog reconciliation. |
 | `ship` | Deliver one approved local repository change through focused verification and one repair pass. |
 | `treehouse` | Acquire, release, and reuse pooled worktrees for isolated concurrent tasks. |
 
@@ -116,9 +116,9 @@ No installer may copy or wrap skill bodies, expose the removed command surface, 
 | -------------- | --------------------------- | ---------------------------------------------------- | ------------------------- |
 | Claude         | Native manifest             | Native                                               | Supported                 |
 | Codex          | Native manifest             | Native                                               | Supported                 |
-| Cursor         | Local plugin link plus native skill symlinks | Host-native support varies               | Fresh session             |
-| GitHub Copilot | Registered skills directory | Existing profiles require host-runtime certification | Native skill registration |
-| Zed Agent      | Native `~/.agents/skills` links | Zed-native; external threads use their host config | Live |
+| Cursor         | Central catalog through a whole-directory link; optional local plugin link | Host-native support varies | Fresh session |
+| GitHub Copilot | Central catalog through a whole-directory link | Existing profiles require host-runtime certification | Fresh session |
+| Zed Agent      | Real central `~/.agents/skills` directory | Zed-native; external threads use their host config | Fresh session after reconciliation |
 
 All MCP-dependent workflows additionally require the relevant host MCP server and credentials.
 
@@ -144,12 +144,31 @@ Bootstrap without prior skill discovery by running:
 plugins/subrat/skills/setup/scripts/setup-guidance.sh host-status plugins/subrat
 ```
 
-For live local development, run `local-hosts plugins/subrat YYYY-MM-DD --approved`. It creates the
-Cursor local-plugin and native `~/.cursor/skills` links, and re-adds Codex from its local
-marketplace snapshot. Claude and Copilot support one-shot sessions with `--plugin-dir plugins/subrat`.
-Cursor uses symlinks, not copied skill bodies, because its CLI does not register plugin-bundled skills. Codex has no live-link mode and requires a
-marketplace refresh after changes.
-Zed Agent reads the same canonical skills through live `~/.agents/skills` symlinks.
+For initial live local plugin discovery, run `local-hosts plugins/subrat YYYY-MM-DD --approved`. It
+creates only the Cursor local-plugin link and re-adds Codex from the already-local marketplace
+snapshot. Claude and Copilot support one-shot sessions with `--plugin-dir plugins/subrat`. Codex has
+no live-link mode and requires a local marketplace refresh after changes. `local-hosts` does not
+create or reconcile per-skill links.
+
+For ongoing cross-host skill discovery, invoke `plugin-force-update` mode `skill catalog`. It sources
+only enabled Claude plugins, canonical Subrat from a clean local `main` checkout, and real standalone
+directories already under `~/.agents/skills`; local `main` remains authoritative when it differs from
+origin, and cached Subrat plugin copies are excluded.
+It automatically previews bootstrap, reconcile, repair, or an explicitly requested rollback and
+requires `approve <fingerprint>` for that exact plan.
+
+`~/.agents/skills` remains the real central directory. Codex, Copilot, and Cursor link their whole
+`skills` directories to it. Claude keeps a real `~/.claude/skills` directory and receives only
+standalone skills as individual links because enabled Claude plugins already expose plugin skills.
+Managed plugin entries use `<plugin>:<skill>`. Disabled-plugin entries are removed only after preview;
+failed sources and unmanaged state are preserved. Migrations are transactionally backed up and
+recorded for requested rollback. Start fresh host sessions after apply.
+
+The catalog distributes skills only. Full Subrat plugin behavior remains enabled in Claude from the
+already-local directory marketplace, while local plugin cache refresh remains the existing
+`plugin-force-update` `remote plugin` behavior. Wrapper/frontmatter UI deduplication is deferred, so a
+host may display both a plugin-provided skill and its catalog entry or show the source frontmatter
+name.
 
 GitHub distribution uses the repository marketplaces for Claude, Codex, Cursor, and Copilot.
 
@@ -157,10 +176,10 @@ GitHub distribution uses the repository marketplaces for Claude, Codex, Cursor, 
 
 | Host | Manifest | Local checkout | Published plugin |
 | --- | --- | --- | --- |
-| Claude | `.claude-plugin/plugin.json` | `claude --plugin-dir plugins/subrat` | Install `subrat` from the `subrat-ai` marketplace and start a new session. |
-| Codex | `.codex-plugin/plugin.json` | Run `local-hosts` after source changes. Codex has no live-link mode. | `codex plugin add subrat@subrat-ai` after adding the marketplace. |
-| Copilot | `.plugin/plugin.json` | `copilot --plugin-dir plugins/subrat` | `copilot plugin marketplace add https://github.com/<owner>/subrat-ai`, then `copilot plugin install subrat@subrat-ai`. |
-| Cursor | `.cursor-plugin/plugin.json` | Run `local-hosts` to link the plugin and skills into `~/.cursor/skills`. | Add the repository marketplace and install `subrat` in Cursor. |
+| Claude | `.claude-plugin/plugin.json` | Run `local-hosts` for a persistent install from the local directory marketplace; use `claude --plugin-dir plugins/subrat` for a live development session. | Install `subrat` from the `subrat-ai` marketplace and start a new session. |
+| Codex | `.codex-plugin/plugin.json` | Run `local-hosts` after plugin source changes; use `skill catalog` for central skills. Codex has no live plugin-link mode. | `codex plugin add subrat@subrat-ai` after adding the marketplace. |
+| Copilot | `.plugin/plugin.json` | `copilot --plugin-dir plugins/subrat`; use `skill catalog` for central skills. | `copilot plugin marketplace add https://github.com/<owner>/subrat-ai`, then `copilot plugin install subrat@subrat-ai`. |
+| Cursor | `.cursor-plugin/plugin.json` | Run `local-hosts` for the local plugin link; use `skill catalog` for the whole-directory central skills link. | Add the repository marketplace and install `subrat` in Cursor. |
 
 Start a fresh session after installing or refreshing a plugin. Specialist profiles use the shared
 direct-profile fallback where a host does not support their native schema.

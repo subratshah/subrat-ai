@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Configure project identifiers or install approved native guidance links.
+description: Perform initial Subrat plugin, guidance, or project configuration without owning skill catalog reconciliation.
 ---
 
 # Setup
@@ -8,10 +8,11 @@ description: Configure project identifiers or install approved native guidance l
 | Request | Action |
 | --- | --- |
 | `--global-guidance` | Install approved single-file native guidance links. |
-| `--local-hosts` | Bootstrap Subrat-only live local-plugin discovery after explicit approval. |
-| `catalog-status` / `catalog-sync` | Preview or apply the central cross-host skill catalog. |
+| `--local-hosts` | Bootstrap Subrat-only local plugin discovery after explicit approval. |
 | Setup or reconfigure a project | Collect and write validated non-sensitive project identifiers once. |
-| Neither | Explain the modes and ask which is needed. |
+| Skill catalog or cross-host skill fan-out | Route to `plugin-force-update` mode `skill catalog`; setup does not preview, dispatch, or apply it. |
+| Neither | Explain the setup modes and ask which is needed. |
 
 Read [the applicable setup mode](references/setup-modes.md) before acting. Never overwrite existing
-project configuration without explicit confirmation (unless `--reset` was passed).
+project configuration without explicit confirmation (unless `--reset` was passed). `--local-hosts`
+must not create, remove, or reconcile per-skill links in any host directory.

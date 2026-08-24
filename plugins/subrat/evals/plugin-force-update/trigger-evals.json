@@ -22,5 +22,9 @@
   {
     "query": "I added a new skill but Claude still doesn't see it; refresh the installed plugin.",
     "should_trigger": true
+  },
+  {
+    "query": "Mirror every compatible plugin I have installed in Claude into Codex and Copilot.",
+    "should_trigger": true
   }
 ]

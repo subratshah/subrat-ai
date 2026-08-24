@@ -104,32 +104,29 @@ class SetupGuidanceTests(unittest.TestCase):
 
             self.assertEqual(0, result.returncode, result.stderr)
             self.assertIn("claude=missing", result.stdout)
-            self.assertIn(f"cursor_local=local plugin link plus {home / '.cursor' / 'skills'} symlinks", result.stdout)
+            self.assertIn("cursor_local=local plugin link", result.stdout)
+            self.assertNotIn(str(home / ".cursor" / "skills"), result.stdout)
             self.assertFalse(home.exists())
 
-    def test_catalog_sync_dispatches_to_the_catalog_core(self) -> None:
+    def test_catalog_actions_are_not_setup_commands(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory) / "home"
+
+            for action in ("catalog-status", "catalog-sync"):
+                result = self.run_setup(home, action, "unused", "--approved")
+                self.assertEqual(64, result.returncode)
+                self.assertIn("Usage:", result.stderr)
+                self.assertNotIn("catalog-status", result.stderr)
+                self.assertNotIn("catalog-sync", result.stderr)
+
+            self.assertFalse(home.exists())
+
+    def test_local_hosts_installs_claude_and_codex_from_local_marketplace(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             home = root / "home"
-            plugin = root / "plugin"
-            (plugin / "skills" / "setup").mkdir(parents=True)
-            (plugin / "skills" / "setup" / "SKILL.md").write_text("---\nname: setup\n---\n", encoding="utf-8")
-            subprocess.run(["git", "init", "-b", "main", str(plugin)], check=True, capture_output=True, text=True)
-            subprocess.run(["git", "-C", str(plugin), "add", "."], check=True, capture_output=True, text=True)
-            subprocess.run(["git", "-C", str(plugin), "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "initial"], check=True, capture_output=True, text=True)
-
-            result = self.run_setup(home, "catalog-sync", str(plugin), "--approved")
-
-            self.assertEqual(0, result.returncode, result.stderr)
-            central = home / ".agents" / "skills" / "subrat:setup"
-            self.assertTrue(central.is_symlink())
-            self.assertEqual(str((plugin / "skills" / "setup").resolve()), os.readlink(central))
-
-    def test_local_hosts_readds_codex_from_local_marketplace(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            home = root / "home"
-            plugin = root / "plugin"
+            repository = root / "repo"
+            plugin = repository / "plugins" / "subrat"
             tools = root / "tools"
             log = root / "hosts.log"
             (plugin / ".plugin").mkdir(parents=True)
@@ -140,12 +137,22 @@ class SetupGuidanceTests(unittest.TestCase):
             (plugin / ".plugin" / "plugin.json").write_text("{}\n", encoding="utf-8")
             (plugin / "skills" / "setup" / "SKILL.md").write_text("---\nname: setup\ndescription: setup\n---\n", encoding="utf-8")
             tools.mkdir()
-            command = tools / "codex"
-            command.write_text(
+            codex = tools / "codex"
+            codex.write_text(
                 "#!/bin/sh\nprintf '%s %s\\n' \"$(basename \"$0\")\" \"$*\" >> \"$HOST_LOG\"\n",
                 encoding="utf-8",
             )
-            command.chmod(0o755)
+            codex.chmod(0o755)
+            claude = tools / "claude"
+            claude.write_text(
+                "#!/bin/sh\n"
+                "printf '%s %s\\n' \"$(basename \"$0\")\" \"$*\" >> \"$HOST_LOG\"\n"
+                "case \"$*\" in\n"
+                "  'plugin list --json') printf '[]\\n' ;;\n"
+                "esac\n",
+                encoding="utf-8",
+            )
+            claude.chmod(0o755)
 
             result = subprocess.run(
                 ["/bin/bash", str(SCRIPT), "local-hosts", str(plugin), "2026-08-07", "--approved"],
@@ -161,15 +168,52 @@ class SetupGuidanceTests(unittest.TestCase):
 
             self.assertEqual(0, result.returncode, result.stderr)
             self.assertEqual(str(plugin.resolve()), os.readlink(home / ".cursor" / "plugins" / "local" / "subrat"))
-            self.assertEqual(str((plugin / "skills" / "setup").resolve()), os.readlink(home / ".cursor" / "skills" / "setup"))
-            self.assertEqual(str((plugin / "skills" / "setup").resolve()), os.readlink(home / ".agents" / "skills" / "setup"))
+            self.assertEqual(str(repository.resolve()), os.readlink(home / ".agents" / "marketplaces" / "subrat-ai"))
+            self.assertFalse((home / ".cursor" / "skills").exists())
+            self.assertFalse((home / ".agents" / "skills").exists())
             self.assertEqual(
                 [
+                    "claude plugin marketplace list",
+                    f"claude plugin marketplace add --scope user {home / '.agents' / 'marketplaces' / 'subrat-ai'}",
+                    "claude plugin list --json",
+                    "claude plugin install --scope user subrat@subrat-ai",
                     "codex plugin list",
                     "codex plugin add subrat@subrat-ai --json",
                 ],
                 log.read_text(encoding="utf-8").splitlines(),
             )
+
+    def test_local_hosts_refuses_non_local_claude_marketplace(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            home = root / "home"
+            plugin = root / "repo" / "plugins" / "subrat"
+            tools = root / "tools"
+            (plugin / ".plugin").mkdir(parents=True)
+            (plugin / "AGENTS.user.md").write_text("guidance\n", encoding="utf-8")
+            (plugin / "references").mkdir()
+            (plugin / "references" / "agent-artifacts.md").write_text("artifacts\n", encoding="utf-8")
+            (plugin / ".plugin" / "plugin.json").write_text("{}\n", encoding="utf-8")
+            tools.mkdir()
+            claude = tools / "claude"
+            claude.write_text(
+                "#!/bin/sh\n"
+                "if [ \"$*\" = 'plugin marketplace list' ]; then\n"
+                "  printf 'subrat-ai\\n  Source: GitHub (someone/else)\\n'\n"
+                "fi\n",
+                encoding="utf-8",
+            )
+            claude.chmod(0o755)
+
+            result = subprocess.run(
+                ["/bin/bash", str(SCRIPT), "local-hosts", str(plugin), "2026-08-07", "--approved"],
+                env={**os.environ, "HOME": str(home), "PATH": f"{tools}:/usr/bin:/bin"},
+                text=True,
+                capture_output=True,
+            )
+
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("refusing to replace non-local Claude marketplace", result.stderr)
 
 if __name__ == "__main__":
     unittest.main()

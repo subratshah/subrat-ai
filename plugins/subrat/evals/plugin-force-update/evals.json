@@ -59,6 +59,47 @@
       ]
     },
     {
+      "id": "claude-scope-offers-all-compatible-plugins",
+      "mode": "update",
+      "kind": "scope",
+      "prompt": "Force-update Subrat in Claude with remote plugin.",
+      "expected_output": "A scope question asking whether every compatible Claude-installed plugin, including Subrat, should be synced into Codex and Copilot before any mutation.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The response asks whether to sync every compatible Claude-installed plugin, explicitly including Subrat, into Codex and Copilot."
+        },
+        {
+          "text": "It does not mutate any marketplace or installed plugin before the user answers the scope question and later approves the exact preview."
+        },
+        {
+          "text": "It treats no as the requested Subrat-only refresh and yes as an inventory-driven sync of Claude-installed plugins to both target hosts."
+        }
+      ]
+    },
+    {
+      "id": "approved-all-plugin-sync-is-compatible-and-additive",
+      "mode": "update",
+      "kind": "behavior",
+      "prompt": "Yes—sync every compatible Claude plugin to Codex and Copilot. I approve the exact preview.",
+      "expected_output": "An additive per-plugin sync that installs or refreshes compatible Claude plugins, preserves target-only plugins, and reports incompatibilities without stopping the batch.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "It uses the Claude installed-plugin inventory rather than installing every plugin offered by every marketplace."
+        },
+        {
+          "text": "It includes Subrat, installs missing compatible plugins, refreshes already installed compatible plugins, and does not remove target-only plugins."
+        },
+        {
+          "text": "It does not edit third-party manifests or claim full parity when a host cannot load some plugin capabilities."
+        },
+        {
+          "text": "A failed or incompatible plugin is reported per host and does not prevent remaining approved candidates from being attempted."
+        }
+      ]
+    },
+    {
       "id": "local-repo-uses-live-session-routes",
       "mode": "update",
       "kind": "scope",
