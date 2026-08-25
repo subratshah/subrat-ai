@@ -88,6 +88,7 @@ When `memory` is available:
 - Reuse a clearly matching plan. Keep completed plans in their initiative directory; mark complete only when validation is recorded and Next action is `None`.
 - Ask before expanding a plan’s scope. Document overlapping work and validate against the combined workspace state.
 - When the host provides a task/plan UI (for example, Zed’s task window), publish and maintain the live plan there. Use stable IDs: top-level `1`, `2`; children `1.1`, `1.2`. Never renumber or reuse IDs; report only additions and material changes.
+- During long multi-step execution, promptly start dependency-ready work so active tasks stay visible. Keep blocked or dormant work in the durable `.agents` plan, update it immediately after task results, and do not launch placeholder agents solely to simulate future task cards; use the `parallel-agents` workflow for detailed coordination.
 - When the host provides a question UI, use it for material decisions after resolving discoverable facts from context. Ask independent questions together; ask dependent questions in sequence.
 
 ## Task lifecycle

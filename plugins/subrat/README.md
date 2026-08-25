@@ -38,6 +38,7 @@ _Generated from `skills/*/SKILL.md`; run `plugin_maintenance.py docs --write` af
 | `pr-raise` | Verify a branch, run specialist review, and raise a pull request after approval. |
 | `pr-rebase` | Restack a branch stack onto trunk with explicit conflict and push gates. |
 | `pr-review` | Review a pull request or local diff with needed specialist lenses and evidence-based findings. |
+| `pr-review-stack` | Coordinate stacked, dependent, or chained pull-request reviews; review batches or waves; parent-base review requests; and multi-PR review planning. Use for two or more related PRs; route an ordinary one-PR review to pr-review. |
 | `pr-status` | Report branch-stack health, verification state, reviews, and conflicts. |
 | `pr-sync-desc` | Draft a work-item-backed pull-request description and update it only after approval. |
 

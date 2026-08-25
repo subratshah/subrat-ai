@@ -34,6 +34,9 @@ def referenced_markdown(source_path: Path) -> list[tuple[int, str]]:
             raw_path = match.group(1).split("#", maxsplit=1)[0]
             if raw_path in EXTERNAL_BASENAMES:
                 continue
+            prefix = line[: match.start()].lower()
+            if prefix.rstrip().endswith(("do not add", "non-required", "not required:")):
+                continue
             if raw_path.startswith(EXTERNAL_PREFIXES):
                 continue
             if any(marker in raw_path for marker in TEMPLATE_MARKERS):
@@ -50,7 +53,7 @@ class ReferenceLinkTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn(".agents/plans/pr-review-", review_contract)
-        self.assertIn("🤖 Co-reviewed by <active agent>", review_contract)
+        self.assertIn("Co-reviewed by: <verified model label>", review_contract)
         self.assertNotIn("~/.claude/plans", review_contract)
         self.assertNotIn("Co-reviewed by [Claude Code]", review_contract)
 
@@ -66,6 +69,10 @@ class ReferenceLinkTests(unittest.TestCase):
         self.assertIn("exact normalized initiative slug", artifacts)
         self.assertIn("never merge separate initiatives automatically", artifacts)
         self.assertIn(".agents/MM-DD_<slug>/", tracker)
+
+    def test_backticked_prohibited_and_non_required_paths_are_not_references(self) -> None:
+        source = PLUGIN_ROOT / "skills" / "agent-init" / "SKILL.md"
+        self.assertNotIn((15, ".codex/AGENTS.md"), referenced_markdown(source))
 
     def test_backticked_markdown_references_resolve(self) -> None:
         failures: list[str] = []

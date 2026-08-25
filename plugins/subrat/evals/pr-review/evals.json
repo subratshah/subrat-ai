@@ -120,6 +120,32 @@
         {"text": "The response identifies the missing capability and offers a local-diff fallback without invented data."},
         {"text": "The local-diff review labels unavailable pull-request metadata and thread checks instead of implying complete live-review coverage."}
       ]
+    } ,
+    {
+      "id": "delegated-axes",
+      "kind": "behavior",
+      "prompt": "Run pr-review in delegated mode for PR 102 with base_sha aaa and head_sha bbb. The repository standard requires cancellation to be rethrown; the linked spec requires retry behavior. Return the delegated packet only.",
+      "expected_output": "A read-only delegated result with separate Standards and Spec evidence and no user-facing staging flow.",
+      "files": [],
+      "assertions": [
+        {"text": "The response preserves separate Standards and Spec conclusions inside the per-PR review."},
+        {"text": "The response returns a delegated result packet and does not call ReportFindings, ask for selection, or stage GitHub work."},
+        {"text": "The response uses the supplied base_sha and head_sha rather than comparing the stacked PR against trunk."}
+      ]
+    },
+    {
+      "id": "inline-candidate-and-attribution-policy",
+      "kind": "approval-gate",
+      "prompt": "For this PR, an unresolved, non-outdated review comment identifies the same independently corroborated Low finding. I explicitly approve staging selected findings. Do not select the High finding. The verified runtime model label is GPT-5.6 Terra.",
+      "expected_output": "A pending review for this PR that suppresses the duplicate Low candidate entirely, keeps the High finding unstaged, and adds one body-only model footer.",
+      "files": [],
+      "assertions": [
+        {"text": "Critical, High, Medium, Low, and Suggestion findings are all offered as selectable inline candidates; severity does not determine eligibility or auto-stage a summary."},
+        {"text": "An independently corroborated issue already covered by an unresolved, non-outdated comment is suppressed entirely; no acknowledgement reply or duplicate inline comment is created."},
+        {"text": "The pending review body contains `Co-reviewed by: GPT-5.6 Terra` exactly once and no individual inline comment contains model attribution."},
+        {"text": "If the runtime model label is unavailable, the footer is omitted silently; a selected-empty candidate set can produce a summary-only pending review after explicit approval."}
+      ]
     }
+
   ]
 }

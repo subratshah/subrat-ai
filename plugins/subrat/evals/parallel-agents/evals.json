@@ -42,6 +42,18 @@
       "assertions": [
         {"text": "The response shows the task ownership and mutation scope, then requires approval before dispatching implementation workstreams."}
       ]
+    },
+    {
+      "id": "active-vs-dormant-zed-tasks",
+      "kind": "behavior",
+      "prompt": "Plan four dependent review tasks in Zed. Two are ready now and two depend on their results. Show all progress without launching placeholder agents.",
+      "expected_output": "Ready work is spawned with stable labels; dormant work stays pending in a durable plan until dependency-ready.",
+      "files": [],
+      "assertions": [
+        {"text": "Only dependency-ready work is spawned, and each active label begins with its stable task ID."},
+        {"text": "Dormant tasks remain visible in the durable plan rather than being represented by placeholder agents."},
+        {"text": "The response assigns exclusive mutable ownership before parallel dispatch."}
+      ]
     }
   ]
 }

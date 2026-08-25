@@ -28,7 +28,7 @@ class DeliveryContractTests(unittest.TestCase):
 
     def test_parallel_agents_preserves_fleet_coordinator_boundary(self) -> None:
         scheduler = read("skills/parallel-agents/SKILL.md")
-        self.assertIn("stable ID and dependencies", scheduler)
+        self.assertIn("stable task ID and dependencies", scheduler)
         self.assertIn("exactly one task owner", scheduler)
         self.assertIn("do not seek a duplicate user approval", scheduler)
 

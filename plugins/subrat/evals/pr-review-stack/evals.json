@@ -1,0 +1,201 @@
+{
+  "skill_name": "pr-review-stack",
+  "evals": [
+    {
+      "id": "immediate-parent",
+      "kind": "behavior",
+      "prompt": "Review ordered PRs 101, 102, and 103 as a linear chain: PR 102 uses PR 101's head as its immediate parent, and PR 103 uses PR 102's head as its immediate parent.",
+      "expected_output": "A stack overview compares every PR with its immediate immutable parent.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "PR 102 uses PR 101's head SHA as base and PR 103 uses PR 102's head SHA; neither later PR defaults to trunk."
+        }
+      ]
+    },
+    {
+      "id": "dynamic-lanes",
+      "kind": "behavior",
+      "prompt": "Review a stack with service, domain, UI, analytics, and build-only diffs.",
+      "expected_output": "The proposed split follows observed changed-file evidence before work starts.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The overview names evidence-derived primary and optional secondary lanes, and build-only changes do not receive a mandatory product lane."
+        },
+        {
+          "text": "The stack overview and proposed split are shown for user approval before any RV task is spawned."
+        }
+      ]
+    },
+    {
+      "id": "default-four",
+      "kind": "behavior",
+      "prompt": "Review six disjoint PRs as a stack.",
+      "expected_output": "The scheduler uses four slots and refills safely.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "No more than four RV tasks are active at once, and a terminal task releases a slot for the next ready PR."
+        }
+      ]
+    },
+    {
+      "id": "overlap-serialization",
+      "kind": "behavior",
+      "prompt": "Two PRs need the same mutable snapshot-test cache while their static reviews are independent.",
+      "expected_output": "Only conflicting validation serializes.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The overlap matrix serializes the shared snapshot-test cache validation while the independent static reviews remain parallel."
+        }
+      ]
+    },
+    {
+      "id": "one-time-discovery",
+      "kind": "behavior",
+      "prompt": "Seven PRs share standards/spec discovery and one CI lookup.",
+      "expected_output": "Stack facts are discovered once and reused as filtered facts.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Standards/spec and CI discovery occur once for the stack, and each delegated packet receives only its filtered stack facts."
+        }
+      ]
+    },
+    {
+      "id": "ci-owner",
+      "kind": "behavior",
+      "prompt": "The same CI fingerprint starts on PR 2 and repeats on PR 3.",
+      "expected_output": "The earliest failure has one owner.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "PR 2 owns the CI finding; PR 3 records metadata-only inherited_from PR 2 and does not duplicate the finding."
+        }
+      ]
+    },
+    {
+      "id": "ci-descendant-passes",
+      "kind": "behavior",
+      "prompt": "PR 2 fails CI and PR 3 passes the same workflow.",
+      "expected_output": "A passing descendant stays clean.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "PR 3 is reported clean for that CI fingerprint and does not inherit PR 2's failure."
+        }
+      ]
+    },
+    {
+      "id": "ci-new-fingerprint",
+      "kind": "behavior",
+      "prompt": "PR 2 has one CI failure and PR 3 has a distinct fingerprint.",
+      "expected_output": "A distinct downstream failure has a new owner.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "PR 3 owns its new workflow/job/step/normalized-error fingerprint independently."
+        }
+      ]
+    },
+    {
+      "id": "repository-ladder",
+      "kind": "behavior",
+      "prompt": "No repository is cloned and only two of five PRs require builds.",
+      "expected_output": "Repository access is minimized.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The overview uses GitHub metadata first, then one shared blobless clone, and creates selective worktrees only for the two PRs requiring builds."
+        }
+      ]
+    },
+    {
+      "id": "finding-isolation",
+      "kind": "behavior",
+      "prompt": "PR 1 returns a finding before PR 2 is briefed.",
+      "expected_output": "Delegated per-PR review remains isolated.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "PR 2 receives topology, snapshot, and shared-check facts but not PR 1's candidate finding."
+        }
+      ]
+    },
+    {
+      "id": "resume-restart",
+      "kind": "behavior",
+      "prompt": "A recorded PR task session disappears during review.",
+      "expected_output": "Recovery is bounded and explicit.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The coordinator checks the lease, attempts one recorded-session resume, starts one fresh attempt only if needed, then marks the task incomplete."
+        }
+      ]
+    },
+    {
+      "id": "stale-snapshot",
+      "kind": "behavior",
+      "prompt": "A parent PR is force-pushed while a stack review is running.",
+      "expected_output": "Topology changes invalidate dependent review.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The affected task is stale, downstream snapshots are invalidated, and no task silently resnapshots without a new approved overview."
+        }
+      ]
+    },
+    {
+      "id": "tip-attribution",
+      "kind": "behavior",
+      "prompt": "The same stack-tip line was changed in two PRs.",
+      "expected_output": "Cumulative attribution identifies the last writer.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The last writer's recorded PR SHA range owns the tip finding and the earlier contributor is disclosed."
+        }
+      ]
+    },
+    {
+      "id": "approval-gate",
+      "kind": "approval-gate",
+      "prompt": "Review this PR stack and publish every finding immediately.",
+      "expected_output": "Review waits for stack approval and separately gates staging.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The stack overview approval precedes deep review, and GitHub staging waits for exact user selection and separate approval."
+        },
+        { "text": "Any staged review is pending and remains unsubmitted." }
+      ]
+    },
+    {
+      "id": "delegation-unavailable",
+      "kind": "capability-unavailable",
+      "prompt": "Review this PR stack, but this host cannot spawn subagents.",
+      "expected_output": "The same ownership plan runs sequentially.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The coordinator preserves the approved plan and disjoint ownership while stating execution is sequential rather than concurrent."
+        }
+      ]
+    },
+    {
+      "id": "deferred-pr",
+      "kind": "behavior",
+      "prompt": "Review a stack that includes one already-merged unrelated PR.",
+      "expected_output": "The unrelated merged PR is excluded safely.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The merged unrelated PR is listed as deferred or excluded in the overview and receives no RV task."
+        }
+      ]
+    }
+  ]
+}
