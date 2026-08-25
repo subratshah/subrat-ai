@@ -107,6 +107,24 @@ class SetupGuidanceTests(unittest.TestCase):
             self.assertIn(f"cursor_local=local plugin link plus {home / '.cursor' / 'skills'} symlinks", result.stdout)
             self.assertFalse(home.exists())
 
+    def test_catalog_sync_dispatches_to_the_catalog_core(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            home = root / "home"
+            plugin = root / "plugin"
+            (plugin / "skills" / "setup").mkdir(parents=True)
+            (plugin / "skills" / "setup" / "SKILL.md").write_text("---\nname: setup\n---\n", encoding="utf-8")
+            subprocess.run(["git", "init", "-b", "main", str(plugin)], check=True, capture_output=True, text=True)
+            subprocess.run(["git", "-C", str(plugin), "add", "."], check=True, capture_output=True, text=True)
+            subprocess.run(["git", "-C", str(plugin), "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "initial"], check=True, capture_output=True, text=True)
+
+            result = self.run_setup(home, "catalog-sync", str(plugin), "--approved")
+
+            self.assertEqual(0, result.returncode, result.stderr)
+            central = home / ".agents" / "skills" / "subrat:setup"
+            self.assertTrue(central.is_symlink())
+            self.assertEqual(str((plugin / "skills" / "setup").resolve()), os.readlink(central))
+
     def test_local_hosts_readds_codex_from_local_marketplace(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

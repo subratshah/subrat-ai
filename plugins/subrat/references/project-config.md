@@ -12,8 +12,8 @@ Skills and optional lenses read shared settings from `.agents/project-config.md`
 | `slack_standup_channel_id` | daily-standup | Slack channel ID for the standup thread |
 | `github_reviewer` | pr-raise | optional — auto-added as PR reviewer |
 | `android_gradle_path` | pr-ci-check, pr-ci-fix, pr-rebase, pr-branch-size | dir to run `./gradlew` from; defaults to repo root |
-| `figma_file_key` | plan-parity | optional — from the Figma URL |
-| `ios_path`, `android_path` | plan-parity | optional — cross-platform parity paths |
+| `figma_file_key` | plan-platform-parity | optional — from the Figma URL |
+| `ios_path`, `android_path` | plan-platform-parity | optional — cross-platform parity paths |
 
 GitHub org and repo are auto-detected from `git remote get-url origin` — never stored in config.
 Initiative identity and source scope belong in each tracker's

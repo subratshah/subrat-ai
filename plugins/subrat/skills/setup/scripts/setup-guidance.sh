@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 status <plugin-root> | install <plugin-root> <YYYY-MM-DD> --approved | restore <plugin-root> <backup-id> --approved | host-status <plugin-root> | local-hosts <plugin-root> <YYYY-MM-DD> --approved" >&2
+  echo "Usage: $0 status <plugin-root> | install <plugin-root> <YYYY-MM-DD> --approved | restore <plugin-root> <backup-id> --approved | host-status <plugin-root> | local-hosts <plugin-root> <YYYY-MM-DD> --approved | catalog-status <plugin-root> | catalog-sync <plugin-root> --approved" >&2
   exit 64
 }
 
@@ -165,6 +165,16 @@ case "$action" in
     [[ "$date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || fail "backup date must use YYYY-MM-DD"
     require_host_plugin_root "$plugin_root"
     install_local_hosts "$plugin_root" "$date"
+    ;;
+  catalog-status)
+    [ "$#" = 2 ] || usage
+    plugin_root=$(absolute_path "$2")
+    python3 "$(dirname "$0")/skill_catalog.py" catalog-status "$plugin_root"
+    ;;
+  catalog-sync)
+    [ "$#" = 3 ] && [ "$3" = "--approved" ] || usage
+    plugin_root=$(absolute_path "$2")
+    python3 "$(dirname "$0")/skill_catalog.py" catalog-sync "$plugin_root" --approved
     ;;
   restore)
     [ "$#" = 4 ] && [ "$4" = "--approved" ] || usage

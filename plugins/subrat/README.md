@@ -49,7 +49,7 @@ _Generated from `skills/*/SKILL.md`; run `plugin_maintenance.py docs --write` af
 | `plan-execution` | Turn requirements and designs into durable execution context for future sessions. |
 | `plan-handoff` | Update the live task plan with decisions, state, and next actions. |
 | `plan-lld` | Resolve requirement gaps and produce a low-level design before implementation. |
-| `plan-parity` | Compare platform implementations, designs, and requirements to identify parity gaps. |
+| `plan-platform-parity` | Compare platform implementations, designs, and requirements to identify parity gaps. |
 | `plan-spec` | Interview the user and write a decision-complete feature specification. |
 | `plan-ticket` | Break a parent Jira item into evidence-backed, independently reviewable child stories after approval. |
 

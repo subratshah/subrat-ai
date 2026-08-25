@@ -1,5 +1,5 @@
 ---
-name: plan-parity
+name: plan-platform-parity
 description: Compare platform implementations, designs, and requirements to identify parity gaps.
 ---
 

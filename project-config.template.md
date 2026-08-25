@@ -49,12 +49,12 @@ Used by:
 ### figma_file_key: XXXXXXXXXXXXXXX
 Hint: from Figma URL — figma.com/design/<KEY>/...
 Used by:
-- /subrat:plan-parity
+- /subrat:plan-platform-parity
 
 ### ios_path: /path/to/ios/packages/
 Used by:
-- /subrat:plan-parity
+- /subrat:plan-platform-parity
 
 ### android_path: path/to/android/views/
 Used by:
-- /subrat:plan-parity
+- /subrat:plan-platform-parity

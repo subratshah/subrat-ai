@@ -14,6 +14,8 @@ Honor an explicit method in the request. When none is named, ask the user to cho
 `remote plugin`, `local repo`, or `symlink directory`, then proceed to the method-specific
 preflight. The existing remote-plugin requirements below apply only to `remote plugin`.
 
+The setup-owned central skill catalog is a separate per-skill fan-out operation. It does not change the meanings of `remote plugin`, `local repo`, or `symlink directory`.
+
 | Host | Install source | Refresh (no version bump needed) |
 | --- | --- | --- |
 | Cursor | working-tree symlink | New session only |

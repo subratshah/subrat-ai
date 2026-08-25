@@ -28,6 +28,22 @@ It maintains the Cursor local-plugin and native skill links, and re-adds Codex f
 their native `--plugin-dir` flag. Codex has no live-link mode, so refresh its marketplace after
 source changes and start a fresh session.
 
+## Central skill catalog
+
+Preview the catalog without changing any host directory:
+
+```sh
+plugins/subrat/skills/setup/scripts/setup-guidance.sh catalog-status plugins/subrat
+```
+
+After reviewing the preview and explicitly approving it:
+
+```sh
+plugins/subrat/skills/setup/scripts/setup-guidance.sh catalog-sync plugins/subrat --approved
+```
+
+The catalog sources enabled Claude plugin skills, canonical Subrat skills from a clean local `main` checkout, and existing standalone `~/.agents/skills` entries. It preserves that central directory and creates individual links into Claude, Codex, Copilot, and Cursor. It distributes only skills; plugin commands, hooks, MCP, and other capabilities remain host-specific.
+
 ## Project configuration
 
 If `.agents/project-config.md` exists without `--reset`, show it and stop. Otherwise collect

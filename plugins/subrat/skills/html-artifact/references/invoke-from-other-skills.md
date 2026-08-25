@@ -12,7 +12,7 @@ render for the same feature without colliding:
 
 - `plan-spec` -> `spec-<feature>`
 - `plan-lld` -> `lld-<feature>`
-- `plan-parity` -> `parity-<scope>`
+- `plan-platform-parity` -> `parity-<scope>`
 - `plan-execution` -> `execution-plan` (single fixed file, no dynamic name needed)
 - `plan-ticket` -> `ticket-<parent>` preview before Jira writes
 - `pr-review` -> `pr-review-<id>` draft before GitHub posting
