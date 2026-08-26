@@ -23,6 +23,12 @@ must preserve Done parity. Copy authoritative CSS, JS, theme, and SVG assets unc
 dynamic text, allow safe HTTPS links only, and validate JSON, pages, links, tokens, provenance,
 timestamps, row uniqueness, status parity, filtering hooks, icons, and approved remote favicon URLs:
 
+Every rendered tracker contains `tracker/config.md` as the single canonical configuration file,
+stored beside the six HTML pages.
+
 ```sh
-python3 scripts/validate_tracker.py --snapshot <snapshot.json> --docs <docs-dir>
+python3 scripts/validate_tracker.py \
+  --snapshot <snapshot.json> \
+  --tracker <tracker-dir> \
+  --config <tracker-dir>/config.md
 ```

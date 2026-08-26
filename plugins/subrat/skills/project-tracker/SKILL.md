@@ -16,13 +16,16 @@ never merge them.
 
 ## Modes
 
-- **read**: Read only the resolved `.agents/MM-DD_<slug>/config.md` and
-  `.agents/MM-DD_<slug>/.cache/snapshot.json`; report
-  freshness from cached facts. A missing cache is `blocked` and suggests initialize.
-- **initialize**: Collect source configuration, preview the exact config, snapshot, six pages, and
-  shared assets, then require exact mutation approval before concurrent fetch, schema-v2 build,
-  render, validation, and atomic write.
-- **refresh**: Preview source/artifact scope and require exact approval; lock with
+- **read**: Read only the resolved `.agents/MM-DD_<slug>/tracker/config.md` and
+  `.agents/MM-DD_<slug>/.cache/snapshot.json`; report freshness from cached facts.
+  `tracker/config.md` is the sole canonical configuration file, stored beside the six HTML pages.
+  A missing cache is `blocked` and suggests initialize.
+- **initialize**: Collect source configuration, preview the canonical
+  `.agents/MM-DD_<slug>/tracker/config.md`, snapshot, six pages, and shared assets, then require
+  exact mutation approval before concurrent fetch, schema-v2 build, render to
+  `.agents/MM-DD_<slug>/tracker/`, validation, and atomic write.
+- **refresh**: Preview source/artifact scope and require exact approval; render output remains
+  `.agents/MM-DD_<slug>/tracker/`, including the canonical `config.md`; lock with
   `scripts/refresh_lock.py`; version-check and fetch changed sources concurrently; preserve stale
   last-known-good records; preview delta; then atomically render and validate before releasing the
   owned lock. A fresh competing lock returns cache; stale-lock recovery needs a preview and approval.

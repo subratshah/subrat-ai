@@ -341,17 +341,26 @@ def _validate_row(page: str, row: Node, record: dict) -> list[str]:
     return errors
 
 
-def _validate_shared_assets(docs_dir: Path) -> list[str]:
+def _validate_tracker_config(tracker_dir: Path, config_path: Path) -> list[str]:
+    expected = tracker_dir / "config.md"
+    if config_path != expected:
+        return ["config must be tracker/config.md"]
+    if not config_path.is_file():
+        return [f"missing tracker config: {config_path}"]
+    return []
+
+
+def _validate_shared_assets(tracker_dir: Path) -> list[str]:
     errors: list[str] = []
     authoritative = Path(__file__).resolve().parents[1] / "assets"
     for name in REQUIRED_SHARED_ASSETS:
-        expected, rendered = authoritative / name, docs_dir / name
+        expected, rendered = authoritative / name, tracker_dir / name
         if not rendered.is_file():
             errors.append(f"missing shared asset: {rendered}")
         elif rendered.read_bytes() != expected.read_bytes():
             errors.append(f"shared asset drifted from project-tracker skill: {name}")
     for name in REQUIRED_ICONS:
-        expected, rendered = authoritative / "icons" / name, docs_dir / "icons" / name
+        expected, rendered = authoritative / "icons" / name, tracker_dir / "icons" / name
         if not rendered.is_file():
             errors.append(f"missing local icon: {rendered}")
             continue
@@ -370,7 +379,7 @@ def _validate_shared_assets(docs_dir: Path) -> list[str]:
             for attribute, value in element.attrib.items():
                 if attribute.rsplit("}", 1)[-1] == "href" and urlparse(value).scheme:
                     errors.append(f"icons/{name} must not load external resources")
-    style_path = docs_dir / "style.css"
+    style_path = tracker_dir / "style.css"
     if style_path.is_file():
         style = style_path.read_text(encoding="utf-8")
         for _, reference in re.findall(r"url\(\s*(['\"]?)([^)'\"]+)\1\s*\)", style):
@@ -383,7 +392,7 @@ def _validate_shared_assets(docs_dir: Path) -> list[str]:
             path = PurePosixPath(parsed.path)
             if path.is_absolute() or ".." in path.parts:
                 errors.append(f"style.css contains unsafe local asset path: {reference}")
-            elif parsed.path and not (docs_dir / Path(*path.parts)).is_file():
+            elif parsed.path and not (tracker_dir / Path(*path.parts)).is_file():
                 errors.append(f"style.css references missing local asset: {reference}")
     return errors
 
@@ -490,11 +499,15 @@ def _validate_status_tiles(snapshot: dict, root: Node) -> list[str]:
     return errors
 
 
-def validate_docs(snapshot: dict, docs_dir: Path) -> list[str]:
-    errors = _validate_shared_assets(docs_dir)
+def validate_tracker(
+    snapshot: dict, tracker_dir: Path, config_path: Path | None = None
+) -> list[str]:
+    errors = _validate_shared_assets(tracker_dir)
+    if config_path is not None:
+        errors.extend(_validate_tracker_config(tracker_dir, config_path))
     roots: dict[str, Node] = {}
     for page in (*PAGE_COLLECTIONS, "status.html"):
-        path = docs_dir / page
+        path = tracker_dir / page
         if not path.is_file():
             errors.append(f"missing rendered page: {path}")
             continue
@@ -551,14 +564,17 @@ def validate_docs(snapshot: dict, docs_dir: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--snapshot", type=Path, required=True)
-    parser.add_argument("--docs", type=Path, required=True)
+    parser.add_argument("--tracker", type=Path, required=True)
+    parser.add_argument("--config", type=Path, required=True)
     args = parser.parse_args()
     try:
         snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         print(f"ERROR: unable to read snapshot: {exc}", file=sys.stderr)
         return 2
-    errors = validate_snapshot(snapshot) + validate_docs(snapshot, args.docs)
+    errors = validate_snapshot(snapshot) + validate_tracker(
+        snapshot, args.tracker, args.config
+    )
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)

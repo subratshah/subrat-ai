@@ -1,5 +1,7 @@
 import importlib.util
+import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -166,7 +168,36 @@ class TrackerValidatorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.render(root, data)
-            self.assertEqual([], validate_tracker.validate_docs(data, root))
+            self.assertEqual([], validate_tracker.validate_tracker(data, root))
+
+    def test_cli_validates_a_rendered_tracker_directory(self):
+        data = snapshot()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tracker_dir = root / "tracker"
+            tracker_dir.mkdir()
+            self.render(tracker_dir, data)
+            snapshot_path = root / "snapshot.json"
+            snapshot_path.write_text(json.dumps(data), encoding="utf-8")
+            config_path = tracker_dir / "config.md"
+            config_path.write_text("# Canonical config\n", encoding="utf-8")
+
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPT),
+                    "--snapshot",
+                    str(snapshot_path),
+                    "--tracker",
+                    str(tracker_dir),
+                    "--config",
+                    str(config_path),
+                ],
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(0, result.returncode, result.stderr)
 
     def test_rejects_missing_or_blank_required_metadata(self):
         for key in ("source", "source_ref", "source_timestamp", "summary"):
@@ -206,7 +237,7 @@ class TrackerValidatorTests(unittest.TestCase):
                 data["prs"][0]["summary"], "A copied summary that drifted from canonical data", 1
             )
             (root / "status.html").write_text(status, encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("canonical summary" in error for error in errors), errors)
 
     def test_rejects_divergent_status_title(self):
@@ -217,7 +248,7 @@ class TrackerValidatorTests(unittest.TestCase):
             status = (root / "status.html").read_text(encoding="utf-8")
             status = status.replace(data["prs"][0]["title"], "Drifted copied title", 1)
             (root / "status.html").write_text(status, encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("canonical title" in error for error in errors), errors)
 
     def test_rejects_shared_asset_drift(self):
@@ -226,8 +257,27 @@ class TrackerValidatorTests(unittest.TestCase):
             root = Path(directory)
             self.render(root, data)
             (root / "app.js").write_text("// drifted", encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("shared asset drifted" in error for error in errors), errors)
+
+    def test_rejects_missing_tracker_config(self):
+        data = snapshot()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.render(root, data)
+            errors = validate_tracker.validate_tracker(data, root, root / "config.md")
+            self.assertTrue(any("missing tracker config" in error for error in errors), errors)
+
+    def test_rejects_config_outside_tracker_directory(self):
+        data = snapshot()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.render(root, data)
+            (root / "config.md").write_text("# Canonical config\n", encoding="utf-8")
+            config_path = root / "_external-config.md"
+            config_path.write_text("# Different config\n", encoding="utf-8")
+            errors = validate_tracker.validate_tracker(data, root, config_path)
+            self.assertTrue(any("config must be tracker/config.md" in error for error in errors), errors)
 
     def test_rejects_unapproved_remote_css_asset(self):
         data = snapshot()
@@ -240,7 +290,7 @@ class TrackerValidatorTests(unittest.TestCase):
                 "https://unapproved.example/icon.svg",
             )
             (root / "style.css").write_text(style, encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("must not load remote asset" in error for error in errors), errors)
 
     def test_rejects_source_filter_on_memory(self):
@@ -254,7 +304,7 @@ class TrackerValidatorTests(unittest.TestCase):
                 '<div data-facet="source"></div><div data-facet="status">',
             )
             (root / "memory.html").write_text(memory, encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("0 Source filter" in error for error in errors), errors)
 
     def test_rejects_row_level_outline_link(self):
@@ -265,7 +315,7 @@ class TrackerValidatorTests(unittest.TestCase):
             tasks = (root / "tasks.html").read_text(encoding="utf-8")
             tasks = tasks.replace('href="#tasks-section"', 'href="#T2.1"')
             (root / "tasks.html").write_text(tasks, encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("outline links" in error for error in errors), errors)
 
     def test_allows_omitted_author_and_rejects_source_in_details(self):
@@ -274,7 +324,7 @@ class TrackerValidatorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.render(root, data)
-            self.assertEqual([], validate_tracker.validate_docs(data, root))
+            self.assertEqual([], validate_tracker.validate_tracker(data, root))
             tasks = (root / "tasks.html").read_text(encoding="utf-8")
             tasks = tasks.replace(
                 "<div class=\"bullet\">Timestamp:",
@@ -282,7 +332,7 @@ class TrackerValidatorTests(unittest.TestCase):
                 1,
             )
             (root / "tasks.html").write_text(tasks, encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("must not repeat Source" in error for error in errors), errors)
 
     def test_rejects_iso_date_as_visible_text(self):
@@ -297,7 +347,7 @@ class TrackerValidatorTests(unittest.TestCase):
                 1,
             )
             (root / "tasks.html").write_text(tasks, encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("visible timestamp must be DD-Mmm" in error for error in errors), errors)
 
     def test_rejects_non_link_status_callout(self):
@@ -312,7 +362,7 @@ class TrackerValidatorTests(unittest.TestCase):
                 1,
             )
             (root / "status.html").write_text(status, encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("Blocked tile must be a link" in error for error in errors), errors)
             self.assertTrue(any("data-status-filter=blocked" in error for error in errors), errors)
 
@@ -328,7 +378,7 @@ class TrackerValidatorTests(unittest.TestCase):
                 1,
             )
             (root / "status.html").write_text(status, encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("Open tile must use data-status-filter" in error for error in errors), errors)
 
     def test_rejects_status_callout_that_carries_another_filter(self):
@@ -343,7 +393,7 @@ class TrackerValidatorTests(unittest.TestCase):
                 1,
             )
             (root / "status.html").write_text(status, encoding="utf-8")
-            errors = validate_tracker.validate_docs(data, root)
+            errors = validate_tracker.validate_tracker(data, root)
             self.assertTrue(any("Blocked tile must link only" in error for error in errors), errors)
 
     def test_rejects_task_identity_map_missing_a_canonical_record(self):

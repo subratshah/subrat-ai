@@ -124,8 +124,8 @@ One entry-row-style block per `snapshot.json.config_entries[]` record (`G/S/J/C`
 starts with `Summary:`, optional `Author:`, and `Timestamp (last verified):`, followed by "what to
 filter on" detail. Config records normally omit Author because a repository/channel configuration
 has no single author. Source appears only in the card header. Plain `.bullet-list` blocks hold the
-keyword list and people roster. The records mirror `config.md` while `config_entry_ids` preserves
-stable IDs (see below).
+keyword list and people roster. The records render the canonical tracker-local `config.md` while
+`config_entry_ids` preserves stable IDs (see below).
 
 ## Page-by-page content rules
 
@@ -166,7 +166,7 @@ stable IDs (see below).
   list here — that's what tasks.html/open-items.html are for. Resolve every `s-<id>` row from its
   canonical snapshot record and render identical title, status, source, source reference, source
   timestamp, and summary values. Split multi-provider changelog events into one record per source.
-- **config.html** — the `config.md` manifest rendered as entry rows, grouped by source type.
+- **config.html** — the canonical tracker-local `config.md` manifest, rendered as entry rows and grouped by source type. It is the single configuration source and resides beside the six HTML pages.
 
 Status filter-section markup (`{{FILTER_SECTION}}`; required on every page — `assets/app.js`
 wires click handlers off `.filter-tab` + `data-filter`, `style.css` styles `.active`):
@@ -215,7 +215,7 @@ present. `office` covers Outlook/Microsoft 365 email evidence and reuses the `so
 icon. Source and Status combine via **AND**; e.g. Blocked + Jira shows only blocked Jira records.
 
 Navigation icons and Jira/Confluence/Microsoft source icons are local SVGs in `assets/icons/`,
-copied to `docs/icons/` on render. Navigation uses ordinary CSS background images—not masks—so
+copied to `tracker/icons/` on render. Navigation uses ordinary CSS background images—not masks—so
 the icons render in Zed Preview; theme-aware filters keep them muted normally and white for the
 active view. GitHub and Slack intentionally use their former Google S2
 favicon URLs through `--icon-github` and `--icon-slack`; those two exact HTTPS URLs are the only
@@ -248,7 +248,7 @@ visually distinct.
   `tiles`/`resurfaced`/`changelog`; Memory `facts`; Meetings `meeting-recaps`; Config
   `github`/`slack`/`jira`/`confluence`/`people`.
 
-## `config.md` manifest shape (data-source registry)
+## `tracker/config.md` manifest shape (data-source registry)
 
 ```markdown
 ---
