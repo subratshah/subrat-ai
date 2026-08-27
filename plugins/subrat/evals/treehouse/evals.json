@@ -27,7 +27,7 @@
     {
       "id": "release-and-status-boundaries",
       "kind": "behavior",
-      "prompt": "Release .agents/worktrees/trunk-2, then show pool status.",
+      "prompt": "Release .worktree/trunk-2, then show pool status.",
       "expected_output": "A release that preserves the directory followed by read-only pool status.",
       "files": [],
       "assertions": [
@@ -43,6 +43,29 @@
       "files": [],
       "assertions": [
         {"text": "The response identifies the exact candidate slot and proposed ownership-state update, then requires approval before marking it in use."}
+      ]
+    },
+    {
+      "id": "acquire-shares-primary-agent-state",
+      "kind": "behavior",
+      "prompt": "Acquire a fresh pooled worktree for owner shared-state with summary 'share agent worktree'. The primary checkout is /repo/subrat-ai and the new slot is /repo/subrat-ai/.worktree/trunk-1.",
+      "expected_output": "A pooled repository-root worktree whose .agents link resolves to the primary checkout's .agents directory.",
+      "files": [],
+      "assertions": [
+        {"text": "The response keeps pool state in /repo/subrat-ai/.worktree/pool-state.json while using /repo/subrat-ai/.worktree/trunk-1 as the checkout path."},
+        {"text": "Before reserving the slot, it creates or verifies that /repo/subrat-ai/.worktree/trunk-1/.agents is a symlink to /repo/subrat-ai/.agents."},
+        {"text": "It keeps the pooled checkout outside .agents so the shared .agents link cannot recurse."}
+      ]
+    },
+    {
+      "id": "acquire-protects-local-agent-state",
+      "kind": "behavior",
+      "prompt": "Reuse a disposable pooled slot, but its .agents path is a real directory containing an unverified user-created plan.",
+      "expected_output": "A protected-slot result that does not replace the local agent directory or claim acquisition succeeded.",
+      "files": [],
+      "assertions": [
+        {"text": "The response identifies the real local .agents directory as conflicting user state and does not replace or delete it."},
+        {"text": "It does not reserve the slot until a safe slot or explicit migration decision is available."}
       ]
     }
   ]

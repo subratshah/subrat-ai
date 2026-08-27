@@ -3,7 +3,8 @@ __pycache__/
 .pytest_cache/
 graphify-out/
 
-.agents/
+.agents
+.worktree
 .claude
 .cursor
 .copilot
