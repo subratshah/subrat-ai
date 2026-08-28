@@ -65,6 +65,12 @@ class SharedContractDocsTests(unittest.TestCase):
         ):
             self.assertIn(rule, source)
 
+    def test_completion_uses_zed_clickable_loopback_link(self):
+        source = SKILL.read_text(encoding="utf-8")
+        self.assertIn("scripts/artifact-url.sh", source)
+        self.assertIn("BROWSER_URL", source)
+        self.assertNotIn("absolute `file:///…`", source)
+
     def test_type_references_do_not_repeat_shared_lifecycle_rules(self):
         duplicated = (
             ".agents/.tmp/MM-DD_<initiative>",

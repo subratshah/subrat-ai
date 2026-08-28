@@ -40,6 +40,20 @@ Consume it in-process: keep it out of chat, logs, and committed files. This is a
 security boundary is scoped to loopback origins rather than banning network calls outright — the
 guarantee is "cannot leave this machine," not "cannot POST."
 
+## Browser link
+
+After writing and validating the artifact, derive its Zed-clickable browser URL from the running
+receiver:
+
+```sh
+bash plugins/subrat/skills/html-artifact/scripts/artifact-url.sh <absolute-artifact-path>
+```
+
+Use the printed `BROWSER_URL` verbatim in the completion Markdown link. It contains only the loopback
+origin and percent-encoded artifact path; it deliberately omits the submission token. The receiver
+serves only real `.html` files beneath the current workspace's `.agents/.tmp/` directory and sets
+`Cache-Control: no-store`.
+
 ## Payload envelope
 
 `submit-handler.js` exposes `artifactEnvelope(kind, data)` and every collector uses it, so the
