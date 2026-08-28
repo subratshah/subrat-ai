@@ -6,7 +6,7 @@
   "author": {
     "name": "Subrat Shah"
   },
-  "license": "MIT",
+  "hooks": "./hooks/hooks.json",
   "keywords": [
     "engineering",
     "planning",

@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "python3 \"${PLUGIN_ROOT}/hooks/scripts/block_network_writes.py\"",
+        "timeoutSec": 10
+      }
+    ],
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "python3 \"${PLUGIN_ROOT}/hooks/scripts/grant_network_writes.py\"",
+        "timeoutSec": 10
+      },
+      {
+        "type": "command",
+        "bash": "python3 \"${PLUGIN_ROOT}/hooks/scripts/style_reminder.py\"",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

@@ -31,10 +31,11 @@ name is judged).
 Local work is untouched — `git commit`, `fetch`, `pull`, read-only `gh`/`curl`,
 builds and tests all pass through.
 
-To authorise a write, the operator either types `!allow-writes:<scope>` in a
-prompt — granting that scope for 30 minutes in this session — or exports
-`SUBRAT_ALLOW_NETWORK_WRITES=1` before starting the CLI for a blanket grant. A
-denial names the scope that would unlock it.
+After a write is blocked, the operator can reply with exactly `yes` to approve
+one identical retry in that session; the approval is consumed immediately. For
+a broader grant, the operator can type `!allow-writes:<scope>` to allow that
+scope for 30 minutes, or export `SUBRAT_ALLOW_NETWORK_WRITES=1` before starting
+the CLI. A denial names the blocked scope.
 
 Agents cannot self-authorise. Do not write the consent file, do not emit the
 directive on the user's behalf, and do not attempt an inline
