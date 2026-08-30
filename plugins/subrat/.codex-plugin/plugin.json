@@ -5,6 +5,7 @@
   "author": {
     "name": "Subrat Shah"
   },
+
   "hooks": "./hooks/hooks.json",
   "keywords": [
     "engineering",
@@ -27,6 +28,7 @@
       "Interactive",
       "Write"
     ],
+
     "defaultPrompt": [
       "Ask Captain to route this request through the smallest safe Subrat workflow."
     ],

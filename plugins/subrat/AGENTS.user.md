@@ -138,9 +138,6 @@ When `memory` is available:
 
 ## Office 365 / email / calendar / Teams requests
 
-For Outlook mail, calendar, Teams, or SharePoint requests, use `tool_search`
-against the internal gateway to find `office365-mcp-server` tools
-rather than assuming no email/calendar access exists. It requires one-time
-Microsoft OAuth (valid 30 days); if a tool call returns "Authentication
-Required", surface the auth URL to the operator and wait for confirmation
-before retrying.
+For Outlook mail, calendar, Teams, or SharePoint requests, use the available
+Office 365 MCP tools. If authentication is required, surface the provider's
+authorization URL to the operator and wait for confirmation before retrying.

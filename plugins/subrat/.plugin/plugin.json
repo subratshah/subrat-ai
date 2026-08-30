@@ -5,6 +5,7 @@
   "author": {
     "name": "Subrat Shah"
   },
+
   "hooks": "./hooks/copilot-hooks.json",
   "skills": "./skills/",
   "keywords": [

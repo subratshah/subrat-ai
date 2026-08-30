@@ -127,7 +127,7 @@ class TrackerValidatorTests(unittest.TestCase):
         self.assertEqual(
             "#264",
             validate_tracker._source_label(
-                record("O2.1", source_ref="One/det-ai PRs #264, #263, and #260")
+                record("O2.1", source_ref="ExampleOrg/mobile-app PRs #264, #263, and #260")
             ),
         )
         self.assertEqual(

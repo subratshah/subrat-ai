@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I'm wrapping up for the day. Please generate a structured handoff document capturing what we accomplished, the decisions made, and what needs to happen next in this session on the card redesign.",
+      "prompt": "I'm wrapping up for the day. Please generate a structured handoff document capturing what we accomplished, the decisions made, and what needs to happen next in this session on the mobile card redesign.",
       "expected_output": "The skill selects the named or newest active plan under .agents/plans/, inspects Git state and other active plans' planned paths, then updates the live plan's todo, current state, changed paths, validation, conflicts, decisions, and next action. It does not create .agents/handoff.md or read .agents/tasks/.",
       "files": [],
       "assertions": [

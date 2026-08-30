@@ -101,7 +101,7 @@ host_status() {
   echo "codex_local=remove and re-add subrat@subrat-ai from the local marketplace"
   echo "copilot_local=copilot --plugin-dir $plugin_root"
   echo "cursor_local=local plugin link"
-  echo "published=https://github.com/<owner>/subrat-ai"
+
 }
 
 install_local_hosts() {

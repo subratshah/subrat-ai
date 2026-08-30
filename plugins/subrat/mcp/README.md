@@ -1,21 +1,21 @@
 # Shared MCP connections
 
-One registry, one complete MCP hub, every agent host. `servers.json` is the single source of truth;
-a small stdio bridge exposes the hub to Claude Code, Codex, Copilot CLI, and Cursor, so
-the connection is defined once instead of four times.
+One registry for supported MCP connections across agent hosts. `servers.json` is the single source
+of truth; a small stdio bridge exposes compatible upstream servers to Claude Code, Codex, Copilot
+CLI, and Cursor, so each connection is defined once instead of four times.
 
 This capability was introduced in the 3.1.2 release.
 
 ## Why a bridge
 
-Hosts disagree on config format (JSON vs TOML). The bridge solves that: hosts only ever launch
-`node bridge.mjs --server `, and the complete upstream MCP surface is forwarded.
+Hosts disagree on config format (JSON vs TOML). The bridge normalizes those differences and
+forwards the complete upstream MCP surface for bridged entries.
 
 ## Two ways a connection reaches a host
 
-The hub is **bridged**: the host launches the bridge, which holds the upstream connection.
-Slack, Atlassian, and Datadog are **native** (`"delivery": "native"`): the registry still owns the
-definition, but `apply` writes the vendor URL straight into host config.
+GitHub and local memory are **bridged**: the host launches the bridge, which holds the upstream
+connection. Slack, Atlassian, and Datadog are **native** (`"delivery": "native"`): the registry still
+owns the definition, but `apply` writes the vendor URL straight into host config.
 
 Native delivery exists because those vendors pin OAuth redirect URIs to a registered client.
 A localhost bridge is not one of those clients, so its callback is rejected outright:
@@ -25,9 +25,7 @@ redirect_uri did not match any configured URIs. Passed URI: http://localhost:481
 ```
 
 Those servers therefore have to be spoken to by the host itself, which authorizes with its own
-registered client. Hosts without native remote-OAuth support (Copilot CLI) use the
-`` gateway instead, which authenticates through browser SSO via the corp
-`mcp-remote` wrapper.
+registered client. Hosts without native remote-OAuth support omit those connections.
 
 ## Servers
 
@@ -37,7 +35,7 @@ registered client. Hosts without native remote-OAuth support (Copilot CLI) use t
 | `atlassian`        | native   | Official Atlassian MCP, full Jira + Confluence |
 | `github`           | bridge   | Official GitHub MCP, 47 tools                  |
 | `datadog`          | native   | Official Datadog MCP (US1); host-owned OAuth   |
-| ``           | bridge   | Complete MCP hub, including Office 365 (calendar, Teams transcripts, mail, SharePoint) |
+
 | `memory`           | bridge   | Claude Mem search MCP for Cursor (stdio → local worker) |
 
 Copilot CLI omits `github` because it ships its own GitHub MCP server.
@@ -76,39 +74,6 @@ declared under `secrets`.
 }
 ```
 
-Hub auth is **browser SSO**, not a user API key. Do not put a hub token in headers or the
-keychain — the Hub rejects deprecated user keys with `MCP error -32001`.
-
-## Hub SSO (via ``)
-
-The bridged `` entry launches the corp `mcp-remote` wrapper, which opens SSO and
-caches the session under `~/.mcp-auth`. Set both the hub URL and the package name in gitignored
-`servers.local.json` (the package stays out of the committed registry):
-
-```json
-{
-  "settings": {
-  }
-}
-```
-
-Then run `python3 scripts/mcp_sync.py apply --approved` and restart the agent session (or reload
-MCP). Complete the browser SSO prompt when the host connects `subrat-`.
-
-Follow the internal MCP Server User Guide (Confluence space `AI4Tech`, page `2702808191`) for
-Cursor / Claude Code / Codex. If SSO fails, the troubleshooting section there pins a specific
-`@corp/mcp-remote` version — put that pin in `_MCP_REMOTE` instead of `@latest`.
-
-## Office 365 (via ``)
-
-Office 365 tools are not a separate registry entry. They come through the same bridged ``
-hub (`subrat-`) once Hub SSO is working. Tools appear as `office_365_*` (calendar, Teams
-transcripts, mail, SharePoint, and related).
-
-(search “office”). If a call says auth expired, run `aiproxy_auth_manager` with server
-`office 365` and complete the OAuth URL it returns.
-
-Example prompts once connected: “List my meetings today”, “Get the Teams transcript for …”.
 
 ## Memory (bridged `memory`, Cursor)
 
@@ -133,7 +98,7 @@ shipped URL is the US1 endpoint:
 After `apply`, restart the agent session and complete Datadog OAuth when the host prompts
 (`mcp_auth` / browser login). The existing `dd-dashboard-check` skill uses whatever Datadog MCP
 the host has available — prefer `subrat-datadog` and remove any duplicate unmanaged entry
-(for example a leftover `datadog-<service>`) so the agent does not see two Datadog servers.
+(for example a leftover `datadog-old`) so the agent does not see two Datadog servers.
 
 ## Adding a connection
 

@@ -132,9 +132,9 @@ python3 plugins/subrat/scripts/mcp_sync.py status
 python3 plugins/subrat/scripts/mcp_sync.py apply --approved
 ```
 
-The bridged `subrat-` entry exposes the complete upstream MCP surface; the bridge does not
-filter tools or other operations. Slack and Atlassian are delivered natively for OAuth compatibility.
-See [`mcp/README.md`](mcp/README.md) for secret handling and audit commands.
+GitHub and local memory connections use the shared bridge, while Slack, Atlassian, and Datadog
+are delivered natively for OAuth compatibility. See [`mcp/README.md`](mcp/README.md) for secret
+handling and audit commands.
 
 ## Setup and local development
 
@@ -178,7 +178,7 @@ GitHub distribution uses the repository marketplaces for Claude, Codex, Cursor, 
 | --- | --- | --- | --- |
 | Claude | `.claude-plugin/plugin.json` | Run `local-hosts` for a persistent install from the local directory marketplace; use `claude --plugin-dir plugins/subrat` for a live development session. | Install `subrat` from the `subrat-ai` marketplace and start a new session. |
 | Codex | `.codex-plugin/plugin.json` | Run `local-hosts` after plugin source changes; use `skill catalog` for central skills. Codex has no live plugin-link mode. | `codex plugin add subrat@subrat-ai` after adding the marketplace. |
-| Copilot | `.plugin/plugin.json` | `copilot --plugin-dir plugins/subrat`; use `skill catalog` for central skills. | `copilot plugin marketplace add https://github.com/<owner>/subrat-ai`, then `copilot plugin install subrat@subrat-ai`. |
+| Copilot | `.plugin/plugin.json` | `copilot --plugin-dir plugins/subrat`; use `skill catalog` for central skills. | Add this repository as a marketplace, then `copilot plugin install subrat@subrat-ai`. |
 | Cursor | `.cursor-plugin/plugin.json` | Run `local-hosts` for the local plugin link; use `skill catalog` for the whole-directory central skills link. | Add the repository marketplace and install `subrat` in Cursor. |
 
 Start a fresh session after installing or refreshing a plugin. Specialist profiles use the shared

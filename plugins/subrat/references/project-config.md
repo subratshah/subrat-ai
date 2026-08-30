@@ -8,7 +8,7 @@ Skills and optional lenses read shared settings from `.agents/project-config.md`
 | Field | Used by | Notes |
 |---|---|---|
 | `jira_project_key` | daily-standup, plan-* | e.g. `KAMIKAZE` |
-| `jira_cloud_id` | anything calling Jira/Confluence | defaults to `your-org.atlassian.net` |
+| `jira_cloud_id` | anything calling Jira/Confluence | required Atlassian site host |
 | `slack_standup_channel_id` | daily-standup | Slack channel ID for the standup thread |
 | `github_reviewer` | pr-raise | optional — auto-added as PR reviewer |
 | `android_gradle_path` | pr-ci-check, pr-ci-fix, pr-rebase, pr-branch-size | dir to run `./gradlew` from; defaults to repo root |

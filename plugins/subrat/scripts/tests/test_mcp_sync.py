@@ -187,7 +187,7 @@ def test_every_placeholder_in_the_registry_has_a_declared_source():
 
 def test_shipped_registry_declares_no_personal_or_org_identifiers():
     text = mcp_sync.REGISTRY_PATH.read_text(encoding="utf-8")
-    for marker in ("<company>", "<company-inc>", "@<company>", "<user>", "<brand>"):
+    for marker in ("internal.example", "@example-corp", "employee-name", "product-codename"):
         assert marker not in text.lower(), marker
 
 
@@ -199,52 +199,44 @@ def test_settings_placeholders_are_empty_in_the_committed_registry():
 def test_local_overlay_supplies_machine_specific_values(tmp_path: Path):
     base = tmp_path / "servers.json"
     base.write_text(
-        json.dumps({"settings": {"_MCP_URL": None}, "servers": {"a": {"url": "${_MCP_URL}"}}}),
+        json.dumps({"settings": {"ENTERPRISE_MCP_URL": None}, "servers": {"a": {"url": "${ENTERPRISE_MCP_URL}"}}}),
         encoding="utf-8",
     )
     (tmp_path / "servers.local.json").write_text(
-        json.dumps({"settings": {"_MCP_URL": "https://hub.invalid/mcp"}}), encoding="utf-8"
+        json.dumps({"settings": {"ENTERPRISE_MCP_URL": "https://hub.invalid/mcp"}}), encoding="utf-8"
     )
     merged = mcp_sync.load_registry(base)
-    assert merged["settings"]["_MCP_URL"] == "https://hub.invalid/mcp"
-    assert merged["servers"]["a"]["url"] == "${_MCP_URL}"
+    assert merged["settings"]["ENTERPRISE_MCP_URL"] == "https://hub.invalid/mcp"
+    assert merged["servers"]["a"]["url"] == "${ENTERPRISE_MCP_URL}"
 
 
 def test_bridge_env_injects_non_secret_settings_into_host_entries():
     registry = {
         "settings": {
+            "ENTERPRISE_MCP_URL": "https://hub.invalid/mcp",
+            "ENTERPRISE_MCP_REMOTE": "@example/mcp-remote@latest",
             "NODE_EXTRA_CA_CERTS": "/tmp/ca.pem",
         },
         "secrets": {},
         "runtime": {"env": ["NODE_EXTRA_CA_CERTS"]},
         "servers": {
-            "": {
+            "enterprise": {
                 "transport": "oauth",
-                "url": "${_MCP_URL}",
-                "mcpRemotePackage": "${_MCP_REMOTE}",
+                "url": "${ENTERPRISE_MCP_URL}",
+                "mcpRemotePackage": "${ENTERPRISE_MCP_REMOTE}",
                 "mcpRemoteStore": True,
             }
         },
         "defaults": {"hosts": ["cursor"]},
     }
-    env = mcp_sync.bridge_env(registry, registry["servers"][""], {})
-    assert env["_MCP_URL"] == "https://hub.invalid/mcp"
-    assert env["_MCP_REMOTE"] == "@example/mcp-remote@latest"
+    env = mcp_sync.bridge_env(registry, registry["servers"]["enterprise"], {})
+    assert env["ENTERPRISE_MCP_URL"] == "https://hub.invalid/mcp"
+    assert env["ENTERPRISE_MCP_REMOTE"] == "@example/mcp-remote@latest"
     assert env["NODE_EXTRA_CA_CERTS"] == "/tmp/ca.pem"
 
     entries = mcp_sync.render_json_host("cursor", registry, "node", {})
-    assert entries["subrat-"]["env"]["_MCP_URL"] == "https://hub.invalid/mcp"
-    assert entries["subrat-"]["env"]["_MCP_REMOTE"] == "@example/mcp-remote@latest"
-
-
-def test__hub_uses_oauth_not_user_key_headers():
-    shipped = mcp_sync.load_registry(mcp_sync.REGISTRY_PATH)
-    = shipped["servers"][""]
-    assert ["transport"] == "oauth"
-    assert "headers" not in 
-    assert ["mcpRemotePackage"] == "${_MCP_REMOTE}"
-    assert ["mcpRemoteStore"] is True
-    assert "MCP_HUB_TOKEN" not in shipped.get("secrets", {})
+    assert entries["subrat-enterprise"]["env"]["ENTERPRISE_MCP_URL"] == "https://hub.invalid/mcp"
+    assert entries["subrat-enterprise"]["env"]["ENTERPRISE_MCP_REMOTE"] == "@example/mcp-remote@latest"
 
 
 def test_settings_satisfy_resolvability():
@@ -265,6 +257,7 @@ def test_memory_is_cursor_only_stdio_bridge():
     assert entry["transport"] == "stdio"
     assert entry["hosts"] == ["cursor"]
     assert entry["args"] == ["./memory-launch.mjs"]
+    entry["enabled"] = True
     assert "memory" in mcp_sync.servers_for_host(shipped, "cursor")
     assert "memory" not in mcp_sync.servers_for_host(shipped, "claude")
     assert mcp_sync.managed_name("memory") == "subrat-memory"
@@ -284,6 +277,8 @@ def test_official_vendor_servers_are_delivered_natively():
 
 def test_native_servers_are_rendered_as_direct_urls():
     shipped = mcp_sync.load_registry(mcp_sync.REGISTRY_PATH)
+    for name in ("slack", "atlassian", "datadog"):
+        shipped["servers"][name]["enabled"] = True
     entries = mcp_sync.render_json_host("claude", shipped, "node")
     assert entries["subrat-slack"] == {
         "type": "http",
@@ -294,7 +289,6 @@ def test_native_servers_are_rendered_as_direct_urls():
         "url": "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp",
     }
     assert "command" not in entries["subrat-slack"]
-    assert entries["subrat-"]["command"] == "node"
 
     codex = mcp_sync.render_codex_block(shipped, "node")
     parsed = tomllib.loads(codex.replace(mcp_sync.MANAGED_BEGIN, "").replace(mcp_sync.MANAGED_END, ""))
@@ -304,14 +298,12 @@ def test_native_servers_are_rendered_as_direct_urls():
     assert parsed["mcp_servers"]["subrat-datadog"] == {
         "url": "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp",
     }
-    assert parsed["mcp_servers"]["subrat-"]["command"] == "node"
 
 
-def test_hosts_without_native_remote_oauth_still_get_slack_and_jira():
+def test_hosts_without_native_remote_oauth_omit_native_connections():
     shipped = mcp_sync.load_registry(mcp_sync.REGISTRY_PATH)
     names = set(mcp_sync.servers_for_host(shipped, "copilot"))
-    assert "slack" not in names
-    assert "" in names
+    assert not {"slack", "atlassian", "datadog"} & names
 
 
 def test_removed_integrations_stay_out_of_the_registry():

@@ -23,7 +23,7 @@ plugins/subrat/skills/setup/scripts/setup-guidance.sh local-hosts plugins/subrat
 | --- | --- | --- | --- |
 | Claude | `.claude-plugin/plugin.json` | `claude --plugin-dir plugins/subrat` | Add the `subrat-ai` marketplace, install `subrat`, then start a new session. |
 | Codex | `.codex-plugin/plugin.json` | Re-run `local-hosts` after changes; Codex refreshes its local marketplace snapshot. | Add the marketplace, then `codex plugin add subrat@subrat-ai`. |
-| Copilot | `.plugin/plugin.json` | `copilot --plugin-dir plugins/subrat` | `copilot plugin marketplace add https://github.com/<owner>/subrat-ai`, then `copilot plugin install subrat@subrat-ai`. |
+| Copilot | `.plugin/plugin.json` | `copilot --plugin-dir plugins/subrat` | Add this repository as a marketplace, then `copilot plugin install subrat@subrat-ai`. |
 | Cursor | `.cursor-plugin/plugin.json` | Run `local-hosts` to link the plugin and its skills into `~/.cursor/skills`. | Add the repository marketplace and install `subrat` through Cursor. |
 
 Zed Agent discovers `~/.agents/skills`; `local-hosts` maintains live links there for every Subrat skill.
@@ -57,8 +57,6 @@ Release notes for every published milestone live in [CHANGELOG.md](../../CHANGEL
 
 ## Shared MCP
 
-The MCP registry is projected to Claude, Codex, Copilot, and Cursor with one complete
-`subrat-` hub connection. It forwards every operation advertised by the upstream server;
-Slack and Atlassian remain native host connections because their OAuth redirect URIs cannot use the
-local bridge. See [the MCP README](plugins/subrat/mcp/README.md) for setup, secrets, status, and
-host synchronization.
+The MCP registry projects supported GitHub, Slack, Atlassian, Datadog, and local memory
+connections to compatible hosts. See [the MCP README](plugins/subrat/mcp/README.md) for setup,
+secrets, status, and host synchronization.

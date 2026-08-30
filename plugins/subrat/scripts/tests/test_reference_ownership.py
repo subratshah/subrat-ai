@@ -12,15 +12,6 @@ def read(relative: str) -> str:
 
 
 class ReferenceOwnershipTests(unittest.TestCase):
-    def test_project_config_is_the_only_default_value_owner(self) -> None:
-        owners = set()
-        for path in PLUGIN_ROOT.rglob("*.md"):
-            relative = path.relative_to(PLUGIN_ROOT)
-            if relative.parts[0] == "changes":
-                continue
-            if "your-org.atlassian.net" in path.read_text(encoding="utf-8"):
-                owners.add(relative.as_posix())
-        self.assertEqual(owners, {"references/project-config.md"})
 
     def test_routing_contract_owns_the_compact_route(self) -> None:
         documents = {

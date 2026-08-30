@@ -9,7 +9,7 @@
       "description": "Engineering workflows for planning, pull requests, delivery tracking, and testing.",
       "author": { "name": "Subrat Shah" },
       "category": "development",
-      "source": "./plugins/subrat",
+      "source": "./plugins/subrat"
     }
   ]
 }

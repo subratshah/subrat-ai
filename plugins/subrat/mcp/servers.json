@@ -18,11 +18,10 @@
       ]
     }
   },
-  "settings": {
-  },
+
   "servers": {
     "slack": {
-      "description": "Official Slack MCP server. Slack pins OAuth redirect URIs to registered clients, so it cannot be proxied through a localhost bridge: it is delivered natively and each host runs its own OAuth flow. Hosts without native remote-OAuth support use instead.",
+      "description": "Official Slack MCP server. Slack pins OAuth redirect URIs to registered clients, so it is delivered natively and each supported host runs its own OAuth flow.",
       "enabled": false,
       "delivery": "native",
       "transport": "http",
@@ -68,17 +67,7 @@
         "cursor"
       ]
     },
-    "": {
-      "description": "Complete MCP hub including Office 365 (Outlook calendar, Teams transcripts, mail, SharePoint), plus Jira, Confluence, Slack, SRE, and related operations. Set _MCP_URL and _MCP_REMOTE in servers.local.json; browser SSO authenticates (user keys are deprecated). Office 365 may still need aiproxy_auth_manager when prompted.",
-      "enabled": false,
-      "transport": "oauth",
-      "url": "${_MCP_URL}",
-      "mcpRemotePackage": "${_MCP_REMOTE}",
-      "mcpRemoteStore": true,
-      "tools": [
-        "*"
-      ]
-    },
+
     "datadog": {
       "description": "Official Datadog MCP server (metrics, logs, traces, RUM, dashboards). Delivered natively so each host owns its OAuth session. Site is US1 (mcp.datadoghq.com); override the URL in a fork if you need EU/US3/US5.",
       "enabled": false,
@@ -109,11 +98,5 @@
         "cursor"
       ]
     }
-  },
-  "runtime": {
-    "comment": "Environment variables rendered into every host entry so the bridge runs correctly even when the host does not inherit an interactive shell environment.",
-    "env": [
-      "NODE_EXTRA_CA_CERTS"
-    ]
   }
 }

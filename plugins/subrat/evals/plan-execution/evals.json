@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I have a Confluence PRD and HLD for the Android redesign project. Please parse both documents and generate a structured execution plan. PRD: https://your-org.atlassian.net/wiki/spaces/VEGA/pages/123456789/Redesign-PRD HLD: https://your-org.atlassian.net/wiki/spaces/VEGA/pages/987654321/Redesign-HLD",
+      "prompt": "I have a Confluence PRD and HLD for an Android redesign project. Please parse both documents and generate a structured execution plan. PRD: https://example.atlassian.net/wiki/spaces/MOBILE/pages/123456789/Redesign-PRD HLD: https://example.atlassian.net/wiki/spaces/MOBILE/pages/987654321/Redesign-HLD",
       "expected_output": "The skill fetches both Confluence pages in parallel, extracts feature scope, phase breakdown, and component list from each, scans the local codebase for existing implementations, then writes a fully populated execution-plan.md to .agents/agent-memory/execution-plan.md. The output confirms the file was created, lists the number of components tracked across phases, and provides a rough week estimate. Both source URLs appear in the References section of the generated file.",
       "files": [],
       "assertions": [
@@ -20,7 +20,7 @@
     },
     {
       "id": 2,
-      "prompt": "hey can you just read this figma and the prd and set up my project context before i start coding? figma: https://figma.com/design/XYZ789/Feed-Redesign?node-id=12-34 prd: https://your-org.atlassian.net/wiki/x/AbCdEf",
+      "prompt": "hey can you just read this figma and the prd and set up my project context before i start coding? figma: https://figma.com/design/XYZ789/Feed-Redesign?node-id=12-34 prd: https://example.atlassian.net/wiki/x/AbCdEf",
       "expected_output": "The skill parses the Figma URL to extract fileKey XYZ789 and nodeId 12:34, parses the Confluence tiny link to extract pageId AbCdEf, fetches both in parallel, extracts screen names and component nodes from Figma plus scope and context from the PRD, scans the codebase for existing related files, and writes execution-plan.md to .agents/agent-memory/. Confirmation message lists component count and estimate.",
       "files": [],
       "assertions": [
@@ -37,7 +37,7 @@
     },
     {
       "id": 3,
-      "prompt": "exec plan from HLD only, no figma, no prd — https://your-org.atlassian.net/wiki/spaces/KAMIKAZE/pages/555666777/Feed-v2-HLD",
+      "prompt": "exec plan from HLD only, no figma, no prd — https://example.atlassian.net/wiki/spaces/MOBILE/pages/555666777/Feed-v2-HLD",
       "expected_output": "The skill accepts the HLD-only input (treating PRD and Figma as skipped), fetches the Confluence HLD page, extracts milestone/phase breakdown, component list, architecture decisions, risks, and assumptions, then runs codebase searches based on component keywords. It writes execution-plan.md noting that PRD and Figma sections are sparse and should be filled in manually. The output confirms file creation and notes which sections are incomplete.",
       "files": [],
       "assertions": [

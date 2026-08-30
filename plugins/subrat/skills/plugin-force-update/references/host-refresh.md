@@ -220,7 +220,7 @@ its own live config (`~/.claude.json`, `~/.cursor/mcp.json`, `~/.codex/config.to
 skill cache and still have current MCP tool access, and vice versa — check and report these two
 surfaces separately. To confirm tool access, prefer inspecting already-connected sessions (for
 example the Cursor MCP tool catalog) over a cold smoke test through `bridge.mjs`, since OAuth-backed
-entries (``, and native `slack`/`atlassian`/`datadog`) need an interactive browser SSO step
+native `slack`/`atlassian`/`datadog` entries need an interactive browser SSO step
 the first time and will otherwise read as failed rather than merely unauthenticated. Treat process
 initialization, file presence, and a successful configuration write as wiring evidence only; verify
 usable MCP access by confirming the expected tool is exposed and, when feasible, making an

@@ -216,13 +216,13 @@ def test_gateway_execute_tool_is_judged_by_inner_tool_name():
     """The wrapper name is always benign, so the inner name must be inspected."""
     write = run(
         {
-            "tool_name": "-mcp-hub-zone1-execute_tool",
+            "tool_name": "enterprise-mcp-hub-zone1-execute_tool",
             "tool_input": {"tool_name": "createConfluencePage", "arguments": {}},
         }
     )
     read = run(
         {
-            "tool_name": "-mcp-hub-zone1-execute_tool",
+            "tool_name": "enterprise-mcp-hub-zone1-execute_tool",
             "tool_input": {"tool_name": "getConfluencePage", "arguments": {}},
         }
     )
@@ -370,7 +370,7 @@ def test_plain_yes_allows_each_blocked_shell_operation_once(command):
         },
         {
             "sessionId": "s1",
-            "tool_name": "-mcp-hub-zone1-execute_tool",
+            "tool_name": "enterprise-mcp-hub-zone1-execute_tool",
             "tool_input": {
                 "tool_name": "transitionJiraIssue",
                 "arguments": {"issueIdOrKey": "VEGA-1", "transition": {"id": "21"}},
@@ -444,6 +444,6 @@ def test_claude_and_codex_matcher_reaches_every_guarded_tool_shape():
         "execute_command",
         "terminal",
         "mcp__atlassian__transitionJiraIssue",
-        "-mcp-hub-zone1-execute_tool",
+        "enterprise-mcp-hub-zone1-execute_tool",
     ):
         assert re.fullmatch(matcher, tool_name), tool_name

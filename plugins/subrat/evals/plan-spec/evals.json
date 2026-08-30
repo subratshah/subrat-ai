@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I need to plan a new feature for the feed — we want to show a 'Recently Paid' section at the top of the home feed for returning users. No PRD yet. Can you help me think through the requirements before we start coding?",
+      "prompt": "I need to plan a new feature for the mobile app feed — we want to show a 'Recently Paid' section at the top of the home feed for returning users. No PRD yet. Can you help me think through the requirements before we start coding?",
       "expected_output": "The skill interviews the user with targeted questions covering: who the user is, what success looks like (testable criteria), edge cases (e.g. no recent payments, privacy settings), cross-platform parity, Figma availability, Jira ticket, dependencies, and explicit scope exclusions. After the interview, a spec is written to .agents/specs/recently-paid-feed-section.md containing a Problem section, Success Criteria checklist, Scope (In/Out), Technical Approach, Edge Cases, and Open Questions. The user is told to start a fresh session to implement.",
       "files": [],
       "assertions": [

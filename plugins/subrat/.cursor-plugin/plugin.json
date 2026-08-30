@@ -6,6 +6,7 @@
   "author": {
     "name": "Subrat Shah"
   },
+
   "hooks": "./hooks/hooks.json",
   "keywords": [
     "engineering",

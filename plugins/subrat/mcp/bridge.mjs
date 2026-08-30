@@ -183,9 +183,7 @@ function stdioUpstream(config) {
   };
 }
 
-// requires its corp package plus --store; set mcpRemotePackage / mcpRemoteStore
-// on the registry entry (package name lives in servers.local.json so the committed
-// registry stays free of org identifiers).
+// Registry entries may override the remote package and enable persistent OAuth storage.
 export function oauthLaunch(config) {
   const pkg =
     config.mcpRemotePackage || `mcp-remote@${config.mcpRemoteVersion || "latest"}`;

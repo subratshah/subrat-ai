@@ -96,7 +96,7 @@ row directly followed by its `.entry-body` so this relationship stays valid.
   <div class="entry-row" data-status="fyi" data-source="slack" id="M14">
     <span class="chevron"></span><span class="entry-id">M14</span>
     <span class="entry-title">One-line durable fact headline</span>
-    <a class="entry-src" data-source-icon="slack" href="https://.enterprise.slack.com/archives/CHANNEL/MESSAGE">#channel-name</a>
+    <a class="entry-src" data-source-icon="slack" href="https://workspace.slack.com/archives/CHANNEL/MESSAGE">#channel-name</a>
     <span class="chip fyi">Fact</span>
   </div>
   <div class="entry-body">

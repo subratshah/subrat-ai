@@ -19,7 +19,7 @@ Used by:
 - /subrat:plan-ticket
 
 ### jira_cloud_id: your-org.atlassian.net
-Hint: your Atlassian site host; defaults to your-org.atlassian.net if unset
+Hint: your Atlassian site host
 Used by:
 - anything calling Jira or Confluence (plan-*, daily-*, pr-raise, pr-sync-desc)
 
