@@ -1,7 +1,0 @@
-[
-  {"query":"Fact-check this technical proposal against the latest official documentation.","should_trigger":true},
-  {"query":"Verify whether this CLI command and configuration path really exist in the current release.","should_trigger":true},
-  {"query":"Challenge the assumptions in this architecture answer and cite authoritative evidence.","should_trigger":true},
-  {"query":"Correct the grammar in this sentence without reviewing facts or external evidence.","should_trigger":false},
-  {"query":"Implement the solution described in this plan.","should_trigger":false}
-]

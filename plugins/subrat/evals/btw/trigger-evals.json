@@ -1,6 +1,0 @@
-[
-  {"query":"BTW, while you continue the migration, separately inspect the old analytics event naming and report back later.","should_trigger":true},
-  {"query":"As an aside, research this unrelated flaky test without interrupting the primary task.","should_trigger":true},
-  {"query":"Stop the main task and investigate this issue instead.","should_trigger":false},
-  {"query":"Explain what agent workflows are without invoking one.","should_trigger":false}
-]

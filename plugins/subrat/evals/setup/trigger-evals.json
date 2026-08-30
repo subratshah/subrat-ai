@@ -1,6 +1,0 @@
-[
-  {"query":"Set up this project with Jira, Slack, GitHub reviewer, and Android paths.","should_trigger":true},
-  {"query":"Run setup --global-guidance and link my existing Claude guidance to Codex.","should_trigger":true},
-  {"query":"Explain the configuration fields without changing or creating configuration.","should_trigger":false},
-  {"query":"Create a project status dashboard for checkout-redesign.","should_trigger":false}
-]
