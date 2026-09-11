@@ -89,3 +89,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - Share unrestricted MCP hub across agent hosts *(mcp)*
+
+## [3.2.0] - 2026-09-12
+
+### Added
+- Add one-shot network write approval *(hooks)*
+- Open generated artifacts in browser *(html-artifact)*
+- Add claude-mem diagnostics *(session-insights)*
+
+### Fixed
+- Validate tracker render output *(project-tracker)*
+
+### Changed
+- Share agent state across pooled worktrees *(treehouse)*
+- Remove company-specific repository details *(sanitize)*
+- Prune development-only files *(distribution)*
+- Improve agent invocation *(parallel-agents)*
