@@ -44,6 +44,11 @@ State: active | blocked | complete
 Keep decisions and tasks in the plan. Do not create separate decision or task
 documents.
 
+The tasks checklist token is `#### Tasks:` with `- [ ]` items. The legacy
+`#### Todo:` token is deprecated; a plan that says `Todo` should be repaired to
+`Tasks`. The `State: active | blocked | complete` enum applies to the Plan,
+Analysis, and Review templates alike.
+
 ## Supporting agent document
 
 Location: `.agents/MM-DD_<initiative>/MM-DD_<type>_<slug>.md`

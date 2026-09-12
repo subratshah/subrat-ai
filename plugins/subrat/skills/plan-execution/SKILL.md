@@ -15,8 +15,8 @@ Build one durable execution plan from a PRD, HLD, Figma design, or any combinati
 4. Inspect the codebase for each component and mark it implemented, partial, or missing with evidence.
 5. Derive a rough phase estimate from component count and documented complexity; label it as an estimate.
 6. Present the proposed plan and any sparse or uncertain sections.
-7. Create the execution plan as a self-contained digest; show phases, dependencies, risks, assumptions, and shipped-vs-plan for review.
-8. After approval, update the durable execution record without making a Markdown source the user-facing workflow. Follow `../html-artifact/references/invoke-from-other-skills.md` for the HTML contract.
+7. Write the execution plan as an `md-artifact` **Plan** (`.agents/MM-DD_<initiative>/MM-DD_plan_execution-plan.md`); show phases, dependencies, risks, assumptions, and shipped-vs-plan for review. Follow `../md-artifact/references/invoke-from-other-skills.md`.
+8. After approval, update the durable execution record in the same Markdown plan. A self-contained HTML digest remains an optional user-facing surface only, via `../html-artifact`.
 
 ## Output
 

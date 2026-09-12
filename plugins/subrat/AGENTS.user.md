@@ -53,13 +53,13 @@ Every chat reply, every model, including reports relayed from sub-agents. Cut wo
 
 ## State and context
 
-- Store durable agent-facing documents as Markdown in `.agents/MM-DD_<initiative>/` and long-form user-facing communication as HTML in `.agents/.tmp/MM-DD_<initiative>/`.
+- Store durable agent-facing documents as Markdown in `.agents/MM-DD_<initiative>/` and long-form user-facing communication as HTML in `.agents/.tmp/MM-DD_<initiative>/`. Route every durable Markdown file through the `md-artifact` skill.
 - Name both directories and artifacts with their creation date: directories use `MM-DD_<initiative>` and files use `MM-DD_<type>_<slug>.<extension>`. Normalize initiative names to lowercase kebab-case and strip the `MM-DD_` directory prefix before matching; reserve `.tmp` for user-facing HTML. Reuse one exact normalized initiative directory automatically. For similar names (one slug contains the other, or they share two whole hyphen-separated tokens), show candidates and ask before reusing; never merge initiatives automatically.
 - Keep `.agents/` local and untracked. Put caches, locks, transcripts, handoffs, previews, and other temporary/session files in the OS temporary directory.
 - Keep host-specific state in its native directory.
 - Use available preferences, memory, tasks, skills, and integrations; verify historical context against current files.
 - Use per-file compatibility links only when required. Do not relocate third-party plugin state.
-- For durable artifact templates, read `~/.agents/references/agent-artifacts.md` when creating or resuming one.
+- For any durable Markdown artifact, invoke the `md-artifact` skill before writing. Plan, Analysis, and Review use its structured templates from `~/.agents/references/agent-artifacts.md`; every other durable Markdown file still goes through the skill so naming, location, and safety stay consistent. Producing a listed-type Markdown file without the skill is a rework signal — repair it rather than leave an inconsistent artifact.
 
 ## Shared memory
 

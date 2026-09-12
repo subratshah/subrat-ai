@@ -19,7 +19,7 @@ Maintain one program-status file and one engineering-plan file per initiative.
 1. Search Jira, Confluence, Slack, and GitHub concurrently for changes since the last check using `../../references/four-source-search.md`.
 2. If a source is unavailable, retain its last known-good information and mark it stale. A successful empty result means no activity.
 3. Present a source-grouped delta before writing files.
-4. Update `.agents/plans/<slug>-plan.md` with context, source references, phases, priority-grouped engineering tasks, and verification.
+4. Update the engineering plan as an `md-artifact` **Plan** (`.agents/MM-DD_<initiative>/MM-DD_plan_<slug>.md`) with context, source references, phases, priority-grouped engineering tasks, and verification. Follow `../md-artifact/references/invoke-from-other-skills.md`.
 5. Update `.agents/status/<slug>-state.md` with program status, decisions, blockers, people, milestones, and newest-first changelog.
 6. Keep the load-bearing boundary: engineering detail belongs only in the plan; status points to it rather than duplicating it.
 7. Show the proposed file changes and obtain approval before writing.

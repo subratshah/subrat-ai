@@ -18,9 +18,8 @@ Accept a Jira ticket, requirements file, or user-supplied requirements. Load rel
 3. Inspect the codebase, using parallel read-only delegation where available, and map each requirement to exact existing files, classes, methods, tests, and gaps.
 4. Produce a current-state table: requirement, implemented/partial/missing, evidence, gap, affected files, and size.
 5. Produce a dependency-ordered change list with change type, exact path, module, intent, dependencies, and blast radius.
-6. Create a digest with Overview, Scope, Architecture Impact, Module Changes, Detailed Component Design, Data Flow, Dependency Injection, API Compatibility, Test Plan, Rollout, Open Questions, and Effort Summary.
-7. Present the document and resolve remaining decisions; retain the HTML as the user-facing review surface and persist approved durable state only after approval.
-8. Follow `../html-artifact/references/invoke-from-other-skills.md` for the self-contained HTML contract.
+6. Write the LLD as an `md-artifact` **Plan** (`.agents/MM-DD_<initiative>/MM-DD_plan_lld-<feature>.md`) with Overview, Scope, Architecture Impact, Module Changes, Detailed Component Design, Data Flow, Dependency Injection, API Compatibility, Test Plan, Rollout, Open Questions, and Effort Summary. Follow `../md-artifact/references/invoke-from-other-skills.md`.
+7. Present the document and resolve remaining decisions; after approval, persist the durable state in the same Markdown plan. An HTML digest remains an optional user-facing review surface only, via `../html-artifact`.
 
 ## Quality bar
 
