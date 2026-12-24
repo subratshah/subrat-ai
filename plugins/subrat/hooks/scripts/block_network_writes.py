@@ -21,8 +21,9 @@ process -- so the agent cannot grant itself permission. Inline `VAR=1 cmd`
 prefixes are matched by INLINE_OPT_OUT and blocked explicitly, so a
 circumvention attempt fails loudly instead of silently looking allowed.
 
-For a one-shot override, a denial records only a digest of the operation and
-the human can reply `yes`; the identical retry is then allowed once. The human
+A denial records a digest of the operation and its scope, and the human can
+reply in plain words (`yes`, `ok`, `go ahead`). That allows MCP writes for 30
+minutes, or the identical retry once for any other scope. The human
 can also type `!allow-writes:<scope>` for time-boxed scope consent. See
 `_consent.py`.
 
@@ -241,9 +242,12 @@ def emit_denial(scope, reason):
     """
     message = (
         "Blocked: " + reason + ". This repository forbids un-authorised network writes. "
-        "Ask the operator to confirm. Their next reply can be exactly 'yes' to allow "
-        "this operation once, or contain '!allow-writes:" + scope + "' to allow the "
-        "scope for 30 minutes. They can also restart the CLI with "
+        "Ask the operator to confirm. If their next reply starts with a plain approval "
+        "such as 'yes', 'ok' or 'go ahead', "
+        + ("MCP writes are allowed for 30 minutes. " if scope == "mcp"
+           else "this operation is allowed once; '!allow-writes:" + scope + "' allows the "
+           "scope for 30 minutes. ")
+        + "They can also restart the CLI with "
         + ALLOW_ENV + "=1 exported. Do not attempt to work around this hook yourself."
     )
     print(
@@ -279,7 +283,7 @@ def main():
     if scope != "inline" and _consent.consume_approved(session, payload):
         return 0
     if scope != "inline":
-        _consent.remember_pending(session, payload)
+        _consent.remember_pending(session, payload, scope)
     return emit_denial(scope, reason)
 
 

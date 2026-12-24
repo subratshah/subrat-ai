@@ -92,11 +92,12 @@ def grant(session_id, scopes):
     return record
 
 
-def remember_pending(session_id, payload):
+def remember_pending(session_id, payload, scope):
     record = {
+        "scope": scope,
         "digest": operation_digest(payload),
         "state": "pending",
-        "expires_at": time.time() + ONE_SHOT_TTL_SECONDS,
+        "expires_at": time.time() + TTL_SECONDS,
     }
     write_record(one_shot_path(session_id), record)
     return record
@@ -116,13 +117,21 @@ def read_one_shot(session_id):
 
 
 def approve_pending(session_id):
+    """Approve the blocked write. Return its scope, or None if nothing is waiting.
+
+    MCP edits usually take several calls, so they get the 30-minute scope grant;
+    every other scope is approved for the identical retry only.
+    """
     record = read_one_shot(session_id)
     if not record or record.get("state") != "pending":
-        return False
+        return None
+    if record.get("scope") == "mcp":
+        grant(session_id, {"mcp"})
+        return "mcp"
     record["state"] = "approved"
     record["expires_at"] = time.time() + ONE_SHOT_TTL_SECONDS
     write_record(one_shot_path(session_id), record)
-    return True
+    return record.get("scope")
 
 
 def consume_approved(session_id, payload):

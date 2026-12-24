@@ -10,8 +10,10 @@ Claude, Codex, and Cursor load `hooks.json`; GitHub Copilot loads `copilot-hooks
 
 ## Network-write consent
 
-After a write is blocked, reply `yes` to approve the exact pending operation once. For a scoped,
-30-minute grant, use one of these prompt directives:
+After a write is blocked, start your reply with a plain approval such as `yes`, `ok`, or `go ahead`.
+A blocked MCP write is then allowed for 30 minutes along with other MCP writes; any other blocked
+write is allowed once. A reply that also contains a refusal word such as `not` or `wait` approves
+nothing. For a scoped, 30-minute grant at any time, use one of these prompt directives:
 
 ```text
 !allow-writes

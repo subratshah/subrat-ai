@@ -13,7 +13,8 @@ makes it a reasonable place to accept a grant.
 
 Approvals
 ---------
-    yes                        allow the exact blocked operation once
+    yes / ok / go ahead ...    approve the blocked write: MCP writes for 30
+                               minutes, any other scope for that one retry
     !allow-writes              grant every scope for 30 minutes
     !allow-writes:push,gh      grant only those scopes
     !allow-writes:off          revoke immediately
@@ -41,6 +42,13 @@ import _consent  # noqa: E402
 
 DIRECTIVE = re.compile(r"!allow-writes(?::([A-Za-z,\-]+))?", re.IGNORECASE)
 OFF_WORDS = {"off", "none", "revoke", "stop"}
+
+APPROVAL = re.compile(
+    r"\s*(?:yes|yep|yeah|ok|okay|sure|approved?|allow|confirm(?:ed)?|proceed|go ahead|do it)\b"
+    r"(?![^.!?\n]*\?)",  # "ok what does this do?" is a question, not consent
+    re.IGNORECASE,
+)
+REFUSAL = re.compile(r"\b(?:no|not|don['\u2019]?t|never|stop|wait|cancel|hold on)\b", re.IGNORECASE)
 
 
 def read_payload():
@@ -91,14 +99,15 @@ def main():
     prompt = prompt_of(payload)
     session = _consent.session_of(payload)
 
-    if prompt.strip().casefold() == "yes":
-        if _consent.approve_pending(session):
+    action, scopes = parse(prompt)
+    if action is None and APPROVAL.match(prompt) and not REFUSAL.search(prompt):
+        scope = _consent.approve_pending(session)
+        if scope == "mcp":
+            print("Approved. MCP writes are allowed for 30 minutes.")
+        elif scope:
             print("Approved one network write. The identical retry is allowed once.")
-        else:
-            print("No blocked network write is awaiting approval.")
         return 0
 
-    action, scopes = parse(prompt)
     if action is None:
         _consent.clear_one_shot(session)
         return 0
