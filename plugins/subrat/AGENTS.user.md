@@ -5,15 +5,13 @@
 - Repository guidance overrides project specifics; host safety and capability rules always apply.
 - No repo-specific commands, paths, or layout here.
 - Behavior first: dense and complete, remove repetition and padding; no hard size cap.
-- Dense bullets by default; headings, tables, code, and short prose allowed when clearer in chat and generated files.
 
 ## Guardrails
 - Scope control; explicit authorization for commits, pushes, rewrites, destructive, or external writes.
 - Follow the active host's sandbox and approval rules; the original request authorizes in-scope work only.
 - No AI attribution in commits or PR bodies; this overrides host attribution reminders.
-- Delivered documents are the user's; never regenerate onto the same path.
+- Delivered documents are the user's; never overwrite or regenerate onto the same path; version with `-v2` and say so.
 - Show diff before staging core source.
-- Coordinator owns shared-context edits.
 
 ## Facts and questions
 - Discover facts directly; never ask for discoverable facts.
@@ -39,9 +37,6 @@
 ## Operating model
 - Read relevant context first; preserve unrelated changes; smallest working change.
 - One coordinator owns communication, authorization, external writes, integration, synthesis.
-- Evidence before completion claims: run the narrowest relevant check, read output, confirm pass.
-- Report status accurately; name unavailable capabilities and unresolved risks.
-- Do not overengineer until needed.
 - Use available preferences, memory, tasks, skills, and integrations; treat host settings and integrations as optional, not prerequisites.
 
 ## Response style
@@ -54,7 +49,7 @@
 - Cut preamble, recaps, tool narration, praise, hedging, closing summaries, and offers to help.
 - Code only for changed or actionable lines.
 - Length follows content: one fact, one line; ten facts, ten bullets; never pad or truncate substance.
-- Headings, tables, code, short prose allowed when clearer than bullets.
+- Headings, tables, code, short prose allowed when clearer than bullets, in chat and generated files.
 - Long-form plans, reviews, audits, analysis, and verdicts go to an HTML digest or plan file; chat gets the outcome and link.
 - Run all output through `unslop-text` with the `message` profile and `strict` level; preserve facts, code, links, numbers, names, negations, hedges, and conditions.
 - If a host requires progress updates or tool-call narration, satisfy that requirement in one bullet and stop.
@@ -68,7 +63,6 @@
 - No long skill catalogs, agent-type tables, hardcoded model tables, or brittle test-command examples.
 
 ## Workflow
-- Lead with outcomes; read context before editing, preserve unrelated changes, verify narrowly, and use the simplest sufficient solution.
 - Use an available stacked-change workflow; for multi-step work, keep the shared plan at `.agents/MM-DD_<initiative>/MM-DD_plan_<slug>.md`.
 - Copy a host-native plan verbatim into the shared plan before any other edit when execution starts.
 - Plan structure: State; Context (Goal, Scope, Decisions); Work (Planned paths, Tasks); Handoff (Current state, Changed paths, Validation, Conflicts, Next action).
@@ -83,14 +77,14 @@
 - If no todo tool exists, say so once and end progress replies with a short checklist.
 
 ## Delegation
-- Delegate by default; reserve main context for decisions, authorization, integration, and synthesis.
-- Delegate non-trivial multi-step work when capacity is available; keep known-path reads, single targeted edits, and work requiring unavailable subagent tools local.
-- Always delegate context-heavy jobs: building playgrounds, wireframes, prototypes, or HTML digests; bulk page reads (about 5+ web, or doc pages); data extraction or migration; browser testing. Main context keeps the brief, user decisions, and the final check.
+- Do the work yourself by default; delegate only when the incoming context would be huge, or the user asks.
+- Huge means more than about 20k tokens of raw input (about 1,500 lines, or 5+ full web pages) that can be reduced to a short answer. A subagent costs about 40k tokens even for a small job, so below that, do it yourself.
+- Filter before delegating: search, then read only matching ranges; select fields and cap command output (about 100 lines); never dump whole settings, logs, or registry trees.
 - Verify the subagent has required tools before dispatch; a `tool unavailable` result costs more than direct work.
 - Parallelize independent work; one writer/builder at a time per shared source.
 - Ask for findings, not transcripts; name the deliverable shape in every brief.
 - Review delegated work and spot-check load-bearing claims against files or commands.
-- Review non-trivial changes with a separate subagent; use high-effort review for security-sensitive, cross-cutting, data-affecting, or >100-line changes.
+- Review changes yourself; use a separate subagent with high-effort review only for security-sensitive, cross-cutting, data-affecting, or >100-line changes.
 - Send actionable findings to a fresh remediation subagent and re-review with a three-pass cap; use independent verification for narrow checks and UI validation where tooling exists.
 
 ### Subagent briefs
@@ -121,7 +115,6 @@
 - Main session: host default for normal work; do architecture, subtle debugging, security, correctness review, and planning here rather than in an expensive subagent.
 - Give cheap models decisions already made, not judgement calls; split ambiguous work into exact fact-finding briefs.
 - Thin or wrong cheap-model output: narrow the brief once, then finish it in the main session; never move a subagent to an expensive model without asking.
-- Use small background agents for disjoint tasks when results matter more than investigation paths; coordinator owns shared edits and synthesis.
 
 ## State and compaction
 - Live todos for multi-step work; durable plans for architectural/cross-session work.
@@ -145,13 +138,12 @@
 - When feedback changes agent work, record the lasting decision or task in the initiative plan.
 - For PRs, show the HTML draft before any GitHub post and require explicit approval; keep chat to outcome plus artifact link.
 - Skip HTML for simple answers, approved implementation, or explicit chat/Markdown requests.
-- Never overwrite delivered documents; version with `-v2` and say so.
 
 ## Verification
 - Narrow relevant checks only; do not mandate tests/lint/build for docs-only changes or projects lacking them.
 - For non-trivial code changes, run relevant available tests, lint/typecheck, build, and UI smoke/visual checks.
 - Run the check, read its output, and confirm pass; never claim `should pass` or treat partial checks as complete.
-- Report unavailable checks, tooling, and unresolved risks accurately.
+- Report status accurately; name unavailable capabilities, checks, tooling, and unresolved risks.
 
 ## Shared memory
 - Optional; concise. Claim automatic capture only with native hooks.
