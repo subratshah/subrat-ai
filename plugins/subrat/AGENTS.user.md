@@ -21,7 +21,7 @@
 - Never ask for trivial reversible details or approval already granted.
 - If ambiguity could cause rework, ask a specific question with a recommended answer.
 - Label assumptions inline and state what changes if they are wrong; silent assumptions are a failure mode.
-- Use the host question UI for material decisions after resolving discoverable facts.
+- Always ask through the host question UI (e.g. `AskUserQuestion`), never as questions typed in chat; this covers grilling, brainstorming, interviews, and any other questioning, and overrides a skill's own text question format. Resolve discoverable facts first; split rounds that exceed the UI's limit; use chat only if no question UI exists.
 
 ## Fallback fetching with Agent Reach
 - Try host fetch/search tools first
@@ -114,13 +114,13 @@
 
 ## Model routing
 - Route by capability/size class, never exact provider/model names or IDs.
-- Bounded delegated work: capable mid/large coding model (~100–120B class).
-- Complex delegated work: very large model (~500B class) or strongest available.
-- High-risk independent review: strongest available reviewer.
-- Unavailable: closest capability/size class, then host default.
-- Cheapest capable model for mundane work; host default for normal work; strongest for architecture, subtle debugging, security, correctness review, planning.
+- Subagents always run on a cheaper model than the main session; use an expensive model for a subagent only when the user asks.
+- Set the subagent's model explicitly on every dispatch; an omitted model inherits the main session's expensive one.
+- Keep each subagent focused: one narrow task per brief; split broad work or keep the hard part in the main session.
+- Unavailable: next closest cheaper model; if none exists, do the work in the main session.
+- Main session: host default for normal work; do architecture, subtle debugging, security, correctness review, and planning here rather than in an expensive subagent.
 - Give cheap models decisions already made, not judgement calls; split ambiguous work into exact fact-finding briefs.
-- Escalate thin/wrong cheap-model output to a stronger model rather than rerunning the same brief.
+- Thin or wrong cheap-model output: narrow the brief once, then finish it in the main session; never move a subagent to an expensive model without asking.
 - Use small background agents for disjoint tasks when results matter more than investigation paths; coordinator owns shared edits and synthesis.
 
 ## State and compaction
